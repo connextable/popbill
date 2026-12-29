@@ -14,8 +14,8 @@ test('every public operation has its own path and every provider variant has an 
   for (const service of services) {
     const group = contracts.filter((c) => c.service === service)
     const methods = (pkg: string, name: string) =>
-      [...readFileSync('packages/' + pkg + '/src/services/' + name + '/methods.ts', 'utf8').matchAll(/(?:^|[\s,\[])'([\w]+)'/gm)]
-        .map((m) => m[1])
+      [...readFileSync('packages/' + pkg + '/src/services/' + name + '/methods.ts', 'utf8').matchAll(/(?:^|[\s,[])'([\w]+)'/gm)]
+        .map((m) => m[1]!)
         .sort()
     expect(methods('popbill', service)).toEqual(group.map((c) => c.method).sort())
     const provider = service.replaceAll('-', '').replace('hometax', 'ht')

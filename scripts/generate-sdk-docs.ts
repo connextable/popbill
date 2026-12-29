@@ -457,7 +457,7 @@ function writePopbillDocs({
     lines.push(`sdk: popbill`)
     lines.push(`service: ${config.modernService}`)
     lines.push(`method: ${methodName}`)
-    if (method.path) lines.push(`path: ${method.path}`)
+    if (method.path) lines.push(`path: ${JSON.stringify(method.path)}`)
     if (method.compatMethodNames) lines.push(`compat_methods: [${method.compatMethodNames.join(', ')}]`)
     lines.push(`group: ${group}`)
     lines.push(`---`)

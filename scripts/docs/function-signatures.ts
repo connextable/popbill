@@ -8,11 +8,11 @@ const namedInputs: Record<string, string> = {
   'message.checkSenderNumber': 'CheckSenderNumberInput',
 }
 
-export function readOperations(root: string, rows: OperationContract[] = contracts, entry = 'index') {
+export function readOperations(root: string, rows: OperationContract[] = contracts) {
   const services = [...new Set(rows.map((r) => r.service))]
   const source = (dir: string, file: string) => path.join(root, 'packages/popbill/src/services', dir, file + '.ts')
   const program = ts.createProgram(
-    services.map((d) => source(d, entry)),
+    services.map((d) => source(d, 'index')),
     {
       module: ts.ModuleKind.ESNext,
       moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -32,7 +32,7 @@ export function readOperations(root: string, rows: OperationContract[] = contrac
   return new Map(
     services.map((service) => {
       const items = rows.filter((r) => r.service === service)
-      const methods = exportsOf(source(service, entry)).filter((e) => e.symbol.flags & ts.SymbolFlags.Function)
+      const methods = exportsOf(source(service, 'index')).filter((e) => e.symbol.flags & ts.SymbolFlags.Function)
       const extras = methods.filter((m) => !items.some((i) => i.method === m.name))
       if (extras.length) throw new Error('Unexpected public function ' + service + '.' + extras[0]!.name)
       return [

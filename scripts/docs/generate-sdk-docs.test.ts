@@ -53,9 +53,20 @@ test('documents optional call cancellation without changing input or response co
   expect(fixture.read('popbill/common/methods/get-company-info.md')).toContain('options?: PopbillCallOptions')
   expect(fixture.read('popbill/common/methods/get-company-info.md')).toContain('request: CommonBusinessInput')
   const index = JSON.parse(fixture.read('generated/method-index.json')) as {
-    methods: { sdk: string; service: string; signature: string }[]
+    methods: { sdk: string; service: string; methodName: string; group: string; path: string; signature: string; compatMethodNames: string[] }[]
   }
   const clientMethods = index.methods.filter((method) => method.sdk === 'popbill' && method.service !== 'webhook')
+  expect(index.methods).toHaveLength(610)
+  expect(clientMethods).toHaveLength(contracts.length)
+  const byPath = new Map(clientMethods.map((method) => [method.path, method]))
+  for (const row of contracts) {
+    const entry = '@connextable/popbill/' + row.service + '/' + row.slug
+    expect(byPath.get(entry)).toMatchObject({ methodName: row.method, group: row.group, compatMethodNames: row.requests })
+    const doc = fixture.read('popbill/' + row.service + '/methods/' + row.slug + '.md')
+    // A YAML plain scalar cannot start with the @ in the scoped package name.
+    expect(doc.split('---')[1]).toContain('path: ' + JSON.stringify(entry))
+    expect(doc).toContain('import { ' + row.method + " } from '" + entry + "'")
+  }
   expect(new Set(clientMethods.map((method) => method.service)).size).toBe(13)
   expect(clientMethods.every((method) => method.signature.includes('options?: PopbillCallOptions'))).toBe(true)
 })
