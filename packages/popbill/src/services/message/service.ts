@@ -1,6 +1,19 @@
 import type { MessagePromiseService } from '@connextable/popbill-compat/factory'
 import type { PopbillApiError } from '@/errors'
-import { mapMessageRecipient } from './mappers/document'
+import type { MessageRecipient } from '@connextable/popbill-compat/factory'
+import type { MessageRecipientInput } from './types'
+function mapMessageRecipient(input: MessageRecipientInput): MessageRecipient {
+  return {
+    Receiver: input.receiverNumber,
+    ReceiverName: input.receiverName,
+    Sender: input.senderNumber,
+    SenderName: input.senderName,
+    Subject: input.subject,
+    Contents: input.body,
+    interOPRefKey: input.referenceKey,
+  }
+}
+
 import { mapMessageSearch, mapSentMessage } from './mappers/response'
 import { invokeMessageMethod } from './adapters/error'
 import type * as Types from './types'

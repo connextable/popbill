@@ -56,3 +56,7 @@ export interface MessageSearchRequest extends MessageBusinessRequest {
   pageNumber?: number
   pageSize?: number
 }
+
+export interface CheckSenderNumberInput extends MessageBusinessRequest {
+  senderNumber: string
+}

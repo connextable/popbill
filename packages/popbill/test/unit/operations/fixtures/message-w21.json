@@ -1,0 +1,416 @@
+[
+  {
+    "name": "getSenderNumberRegistrationURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/?TG=SENDER",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSenderNumbers",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/SenderNumber",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "checkSenderNumber",
+    "input": {
+      "businessNumber": "1234567890",
+      "senderNumber": "01012345678"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/CheckSenderNumber/01012345678",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getDenyNumberInfo",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/AutoDenyNumberInfo",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getDeniedNumbers",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/Denied",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "sendShortMessage",
+    "input": {
+      "senderNumber": "01012345678",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "body": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/SMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}"
+    }
+  },
+  {
+    "name": "sendLongMessage",
+    "input": {
+      "senderNumber": "01012345678",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "body": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/LMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}"
+    }
+  },
+  {
+    "name": "sendAutoLengthMessage",
+    "input": {
+      "senderNumber": "01012345678",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "body": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/XMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}"
+    }
+  },
+  {
+    "name": "sendImageMessage",
+    "input": {
+      "image": {
+        "filePath": "__file__"
+      },
+      "senderNumber": "01012345678",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "body": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/MMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "sendImageMessage#binary",
+    "input": {
+      "image": {
+        "fileName": "fixture.txt",
+        "fileData": "__bytes__"
+      },
+      "senderNumber": "01012345678",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "body": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/MMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "cancelScheduledMessagesByReceiptNumber",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/1234567890/Cancel",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "cancelScheduledMessagesByRequestNumber",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/Cancel/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "cancelScheduledRecipientByReceiptNumber",
+    "input": {
+      "receiverNumber": "01012345678",
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/1234567890/Cancel",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"receiveNum\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "cancelScheduledRecipientByRequestNumber",
+    "input": {
+      "receiverNumber": "01012345678",
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/Cancel/1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"receiveNum\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "getMessagesByReceiptNumber",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMessagesByRequestNumber",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/Get/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMessageStatesByReceiptNumbers",
+    "input": {
+      "receiptNumbers": ["1234567890"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/States",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "[\"1234567890\"]"
+    }
+  },
+  {
+    "name": "searchMessages",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCodes": ["fixture"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/Search?SDate=20260101&EDate=20260101&State=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSentMessageListURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/?TG=BOX",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getUnitCost",
+    "input": {
+      "messageType": "SMS",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/UnitCost?Type=SMS",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getChargeInfo",
+    "input": {
+      "messageType": "SMS",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/ChargeInfo?Type=SMS",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]
