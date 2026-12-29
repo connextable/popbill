@@ -3,7 +3,40 @@ import { createInputValidationError } from '@connextable/popbill-compat/errors'
 import { isValidCalendarDate8 } from '@connextable/popbill-utils'
 import { PopbillErrorStage, type PopbillApiError } from '@/errors'
 import { invokeFaxMethod } from './adapters/error'
-import { mapFaxResendInput, mapFaxSendInput } from './mappers/document'
+import type { FaxReceiver, FaxResendOptions, FaxSendOptions } from '@connextable/popbill-compat/factory'
+import type { FaxRecipient, FaxResendOverrides, FaxSendInput } from './types'
+
+function mapFaxRecipients(recipients: readonly FaxRecipient[]): FaxReceiver[] {
+  return recipients.map((recipient) => ({
+    receiveNum: recipient.phoneNumber,
+    receiveName: recipient.name,
+    interOPRefKey: recipient.partnerReferenceKey,
+  }))
+}
+function mapFaxSendInput(input: FaxSendInput, userId: string): FaxSendOptions {
+  return {
+    RequestNum: input.requestNumber,
+    SenderNum: input.senderPhoneNumber,
+    SenderName: input.senderName,
+    Receiver: mapFaxRecipients(input.recipients),
+    Title: input.title,
+    AdsYN: input.isAdvertisement,
+    ReserveDT: input.scheduledAt,
+    UserID: userId,
+  }
+}
+function mapFaxResendInput(input: FaxResendOverrides, userId: string): FaxResendOptions {
+  return {
+    RequestNum: input.newRequestNumber,
+    SenderNum: input.senderPhoneNumber,
+    SenderName: input.senderName,
+    Receiver: input.recipients === undefined ? undefined : mapFaxRecipients(input.recipients),
+    Title: input.title,
+    ReserveDT: input.scheduledAt,
+    UserID: userId,
+  }
+}
+
 import { mapFaxResult, mapFaxSearchResult, mapFaxSenderNumber } from './mappers/response'
 import type { FaxService, SearchFaxesInput } from './types'
 

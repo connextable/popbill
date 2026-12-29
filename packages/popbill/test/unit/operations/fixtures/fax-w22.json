@@ -1,0 +1,303 @@
+[
+  {
+    "name": "getFaxSenderRegistrationURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/?TG=SENDER",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSenderNumbers",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/SenderNumber",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "checkSenderNumber",
+    "input": {
+      "senderPhoneNumber": "01012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/CheckSenderNumber/01012345678",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "sendFaxFromPaths",
+    "input": {
+      "filePaths": ["__file__"],
+      "senderPhoneNumber": "01012345678",
+      "recipients": [
+        {
+          "phoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"fCnt\":1}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "sendFaxFromBinary",
+    "input": {
+      "files": [
+        {
+          "fileName": "fixture.bin",
+          "fileData": "__bytes__"
+        }
+      ],
+      "senderPhoneNumber": "01012345678",
+      "recipients": [
+        {
+          "phoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"fCnt\":1}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "resendFaxByReceipt",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{}"
+    }
+  },
+  {
+    "name": "resendFaxByRequest",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Resend/1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{}"
+    }
+  },
+  {
+    "name": "cancelScheduledFaxByReceipt",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/1234567890/Cancel",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "cancelScheduledFaxByRequest",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Cancel/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getFaxResultsByReceipt",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getFaxResultsByRequest",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Get/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "searchFaxes",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Search?SDate=20260101&EDate=20260101&Order=D&Page=1&PerPage=500",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSentFaxListURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/?TG=BOX",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getFaxPreviewURL",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Preview/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getUnitCost",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/UnitCost?receiveNumType=%EC%9D%BC%EB%B0%98",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getChargeInfo",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/ChargeInfo?receiveNumType=%EC%9D%BC%EB%B0%98",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]
