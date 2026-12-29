@@ -30,7 +30,7 @@ GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 G
 1. 배포할 변경을 `main`에 반영하고 해당 커밋의 CI가 통과했는지 확인한다.
 2. GitHub Actions에서 **Release → Run workflow**를 선택한다. 브랜치는 `main`으로 둔다.
 3. 정식 버전은 `prerelease-id`를 비워 실행한다. 시험 배포는 `rc`나 `beta` 같은 식별자를 넣는다.
-4. 실행 요약에서 결정된 버전·태그와 패키지별 npm 발행 결과, GitHub Packages 미러 결과를 확인한다.
+4. 실행 요약에서 버전과 태그를 확인하고 npm 발행 표에서 패키지별 결과를 살펴본다. GitHub Packages 미러 결과는 `Mirror public tarballs to GitHub Packages` 단계의 로그에서 확인한다.
 
 정식 버전은 npm `latest`, 시험 버전은 `next`를 사용한다. 현재 `latest`보다 낮은 정식 버전에 발행 태그를 명시하지 않으면 Releaseway가 발행을 거부한다.
 

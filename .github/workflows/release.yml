@@ -32,17 +32,17 @@ jobs:
 
       - name: Plan release
         id: plan
-        uses: releaseway/actions/prepare@b6f17f2ffe2c8fd92bdf6be4729e1e56d151bef3 # v0.8.0
+        uses: releaseway/actions/prepare@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           mode: plan
           prerelease-id: ${{ inputs.prerelease-id }}
           plan-path: ${{ runner.temp }}/release-plan.json
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
           cache: pnpm
@@ -99,20 +99,20 @@ jobs:
 
       - name: Create or resume source tag
         id: release
-        uses: releaseway/actions/prepare@b6f17f2ffe2c8fd92bdf6be4729e1e56d151bef3 # v0.8.0
+        uses: releaseway/actions/prepare@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           mode: resume
           plan-path: ${{ runner.temp }}/release-build/release-plan.json
 
       - name: Publish npm packages
         id: npm
-        uses: releaseway/npm-actions@9f054e6aa942e473d18817056f296ad5f560117b # v0.9.0
+        uses: releaseway/npm-actions@3e04daa3d970c88bd21af16ac397975d8c5e08cf # v0.10.1
         with:
           release-tag: ${{ steps.release.outputs.tag }}
           publish-concurrency: '2'
 
       - name: Configure GitHub Packages authentication
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           registry-url: https://npm.pkg.github.com
