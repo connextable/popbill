@@ -1,0 +1,665 @@
+[
+  {
+    "name": "issueStatementImmediately",
+    "input": {
+      "document": {
+        "documentTypeCode": 121
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121}"
+    }
+  },
+  {
+    "name": "registerStatement",
+    "input": {
+      "document": {
+        "documentTypeCode": 121
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121}"
+    }
+  },
+  {
+    "name": "updateStatement",
+    "input": {
+      "document": {
+        "documentTypeCode": 121
+      },
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "PATCH",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121}"
+    }
+  },
+  {
+    "name": "issueStatement",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{}"
+    }
+  },
+  {
+    "name": "cancelIssuedStatement",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "CANCEL",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{}"
+    }
+  },
+  {
+    "name": "deleteStatement",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "DELETE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getStatementInfo",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getStatementsInfo",
+    "input": {
+      "managementKeys": ["fixture"],
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "[\"fixture\"]"
+    }
+  },
+  {
+    "name": "getStatementDetailInfo",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture?Detail",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "checkStatementManagementKeyInUse",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "searchStatements",
+    "input": {
+      "searchDateType": "R",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/Search?DType=R&SDate=20260101&EDate=20260101&Order=D&Page=1&PerPage=100",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getStatementLogs",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/Logs",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getStatementBoxURL",
+    "input": {
+      "statementBoxScope": "TBOX",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement?TG=TBOX",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getStatementPopupURL",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture?TG=POPUP",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getStatementViewURL",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture?TG=VIEW",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSenderStatementPrintURL",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture?TG=PRINT",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getReceiverStatementPrintURL",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture?TG=EPRINT",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getBulkStatementPrintURL",
+    "input": {
+      "managementKeys": ["fixture"],
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121?Print",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "[\"fixture\"]"
+    }
+  },
+  {
+    "name": "getStatementMailURL",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture?TG=MAIL",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSealAndAttachmentRegistrationURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Member?TG=SEAL",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "attachFileFromPath",
+    "input": {
+      "filePath": "__file__",
+      "displayName": "fixture",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/Files",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"DisplayName\":\"fixture\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"Filedata\"; filename=\"fixture\"\r\nContent-Type: Application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "attachFileFromBinary",
+    "input": {
+      "fileName": "fixture.bin",
+      "fileData": "__bytes__",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/Files",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"Filedata\"; filename=\"fixture.bin\"\r\nContent-Type: Application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "deleteAttachedFile",
+    "input": {
+      "fileIdentifier": "fixture",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/Files/fixture",
+      "verb": "POST",
+      "override": "DELETE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getAttachedFiles",
+    "input": {
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/Files",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "resendStatementEmail",
+    "input": {
+      "receiverEmailAddress": "test@example.invalid",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "EMAIL",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"receiver\":\"test@example.invalid\"}"
+    }
+  },
+  {
+    "name": "resendStatementSMS",
+    "input": {
+      "messageBody": "fixture",
+      "senderPhoneNumber": "01012345678",
+      "receiverPhoneNumber": "01012345678",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "SMS",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\",\"contents\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "resendStatementFAX",
+    "input": {
+      "senderPhoneNumber": "01012345678",
+      "receiverPhoneNumber": "01012345678",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "FAX",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "sendStatementFAX",
+    "input": {
+      "senderPhoneNumber": "01012345678",
+      "receiverPhoneNumber": "01012345678",
+      "document": {
+        "documentTypeCode": 121
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement",
+      "verb": "POST",
+      "override": "FAX",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121,\"sendNum\":\"01012345678\",\"receiveNum\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "attachStatement",
+    "input": {
+      "attachedDocumentTypeCode": 121,
+      "attachedManagementKey": "fixture",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/AttachStmt",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"ItemCode\":121,\"MgtKey\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "detachStatement",
+    "input": {
+      "attachedDocumentTypeCode": 121,
+      "attachedManagementKey": "fixture",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture/DetachStmt",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"ItemCode\":121,\"MgtKey\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "getEmailSendSettings",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/EmailSendConfig",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "updateEmailSendSettings",
+    "input": {
+      "emailTypeCode": "SMT_ISSUE",
+      "sendEnabled": true,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/EmailSendConfig?EmailType=SMT_ISSUE&SendYN=true",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getChargeInfo",
+    "input": {
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/ChargeInfo/121",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getUnitCost",
+    "input": {
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121?cfg=UNITCOST",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]
