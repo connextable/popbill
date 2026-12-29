@@ -17,6 +17,7 @@ const require = createRequire(import.meta.url)
 async function preview() {
   fs.rmSync(dir, { force: true, recursive: true })
   fs.mkdirSync(sdk, { recursive: true })
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'preview-consumer', type: 'module' }))
   for (const kind of ['runtime', 'utils', 'spec']) {
     const id = name + '-' + kind
     const manifest = require.resolve(id + '/package.json')
