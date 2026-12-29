@@ -1,0 +1,333 @@
+[
+  {
+    "name": "getInvoiceInfo",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getInvoicesInfo",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKeys": ["fixture"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "[\"fixture\"]"
+    }
+  },
+  {
+    "name": "getInvoiceDetailInfo",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?Detail",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "checkInvoiceManagementKeyInUse",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getInvoiceXML",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?XML",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "downloadInvoicePDF",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?PDF",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "searchInvoices",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "searchDateType": "R",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "invoiceStateCodes": ["3**"],
+      "invoiceTypeCodes": ["N"],
+      "taxationTypeCodes": ["T"],
+      "lateIssueOnly": true,
+      "sortOrder": "D",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL?DType=R&SDate=20260101&EDate=20260101&State=3**&Type=N&TaxType=T&LateOnly=1&Order=D&Page=1&PerPage=1",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getInvoiceLogs",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture/Logs",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getTaxInvoiceBoxURL",
+    "input": {
+      "taxInvoiceBoxScope": "TBOX",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice?TG=TBOX",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getInvoicePopupURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=POPUP",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getInvoiceViewURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=VIEW",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSupplierInvoicePrintURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=PRINT",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getBuyerInvoicePrintURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=EPRINT",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getLegacyInvoicePrintURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=PRINTOLD",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getBulkInvoicePrintURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKeys": ["fixture"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL?Print",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "[\"fixture\"]"
+    }
+  },
+  {
+    "name": "getInvoiceMailURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=MAIL",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getInvoicePDFURL",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture?TG=PDF",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]
