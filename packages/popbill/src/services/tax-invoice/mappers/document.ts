@@ -9,7 +9,7 @@ import type * as Spec from '@connextable/popbill-spec'
 import { removeUndefinedProperties } from '@connextable/popbill-utils'
 
 /**
- * modern 세금계산서 문서 입력을 compat 세금계산서 API 모델로 변환합니다.
+ * 세금계산서 문서 입력을 팝빌 API 모델로 변환합니다.
  */
 export function mapTaxInvoiceDocument(taxInvoiceDocumentInput: TaxInvoiceDocumentInput): Spec.TaxInvoiceApiModel {
   return removeUndefinedProperties({
@@ -46,7 +46,7 @@ export function mapTaxInvoiceDocument(taxInvoiceDocumentInput: TaxInvoiceDocumen
 }
 
 /**
- * modern 세금계산서 문서 입력 목록을 compat 세금계산서 API 모델 목록으로 변환합니다.
+ * 세금계산서 문서 입력 목록을 팝빌 API 모델 목록으로 변환합니다.
  */
 export function mapTaxInvoiceDocuments(taxInvoiceDocumentInputs: TaxInvoiceDocumentInput[]): Spec.TaxInvoiceApiModel[] {
   return taxInvoiceDocumentInputs.map(mapTaxInvoiceDocument)

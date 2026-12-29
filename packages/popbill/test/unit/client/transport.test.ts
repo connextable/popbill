@@ -1,7 +1,6 @@
 import { getErrorDefinition } from '@/error-codes'
-import { getCompanyInfo, getMemberPointBalance } from '@/services/common'
+import { getCompanyInfo, getMemberPointBalance, listContacts } from '@/services/common'
 import { downloadInvoicePDF } from '@/services/tax-invoice'
-import * as common from '@/services/common'
 import { once } from 'node:events'
 import { createServer, type Server, type ServerResponse } from 'node:http'
 import { createPopbillClient } from '@/index'
@@ -113,14 +112,14 @@ describe('client transport and call options', () => {
   })
 
   test.each([
-    { method: 'getCompanyInfo', response: null },
-    { method: 'listContacts', response: {} },
-  ] as const)('does not label invalid $method responses as caller input errors', async ({ method, response }) => {
+    { name: 'getCompanyInfo', method: getCompanyInfo, response: null },
+    { name: 'listContacts', method: listContacts, response: {} },
+  ] as const)('does not label invalid $name responses as caller input errors', async ({ method, response }) => {
     const fetch = vi
       .fn<typeof globalThis.fetch>()
       .mockImplementation(async (target) => (urlOf(target).pathname.endsWith('/Token') ? tokenResponse() : Response.json(response)))
     const client = createPopbillClient({ ...config, fetch })
-    const error: unknown = await common[method](client, business).catch((failure: unknown) => failure)
+    const error: unknown = await method(client, business).catch((failure: unknown) => failure)
     expect(error).toMatchObject({ type: 'unknown', stage: 'unknown', retriable: false, raw: expect.any(TypeError) })
     expect(fetch).toHaveBeenCalledTimes(2)
   })

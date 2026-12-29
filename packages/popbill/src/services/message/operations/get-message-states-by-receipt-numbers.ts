@@ -5,7 +5,7 @@ import type { PopbillClient, PopbillCallOptions } from '@/core/client'
 import { execute, type CallContext } from '@/core/execute'
 import type * as DTO from '../types'
 
-/** . The provider response is undocumented and returned unchanged. */
+/** 공급자가 응답 구조를 명시하지 않아 원본을 그대로 반환합니다. */
 export function getMessageStatesByReceiptNumbers(
   client: PopbillClient,
   request: DTO.MessageReceiptNumbersRequest,

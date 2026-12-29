@@ -23,8 +23,8 @@ test.each(['getFaxResultsByReceipt', 'getFaxResultsByRequest'] as const)(
     const { client } = mockClient([[raw]])
     const value =
       method === 'getFaxResultsByReceipt'
-        ? await api[method](client, { businessNumber, receiptNumber: 'RECEIPT-1' })
-        : await api[method](client, { businessNumber, requestNumber: 'REQ-1' })
+        ? await api.getFaxResultsByReceipt(client, { businessNumber, receiptNumber: 'RECEIPT-1' })
+        : await api.getFaxResultsByRequest(client, { businessNumber, requestNumber: 'REQ-1' })
     expect(value).toMatchObject([
       {
         stateCode: 3,

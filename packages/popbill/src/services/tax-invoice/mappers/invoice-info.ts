@@ -3,7 +3,7 @@ import type { TaxInvoiceInfo } from '@/services/tax-invoice/types'
 import type * as Spec from '@connextable/popbill-spec'
 
 /**
- * compat `getInfo` 응답을 modern TaxInvoiceInfo로 변환합니다.
+ * 팝빌 조회 응답을 TaxInvoiceInfo로 변환합니다.
  */
 export function mapTaxInvoiceInfo(response: Spec.TaxInvoiceGetInfoApiResponse): TaxInvoiceInfo {
   return {

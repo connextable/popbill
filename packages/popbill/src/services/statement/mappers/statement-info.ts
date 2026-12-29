@@ -2,7 +2,7 @@ import type * as Spec from '@connextable/popbill-spec'
 import type { StatementInfo } from '../types'
 import { compactOptionalObject, preserveBooleanResponse, preserveNumericCode, removeUndefinedProperties } from '@connextable/popbill-utils'
 
-/** compat `getInfo` 응답을 modern StatementInfo로 변환합니다. */
+/** 팝빌 조회 응답을 StatementInfo로 변환합니다. */
 export function mapStatementInfo(response: Spec.StatementInfo): StatementInfo {
   return removeUndefinedProperties({
     documentTypeCode: preserveNumericCode(response.itemCode),

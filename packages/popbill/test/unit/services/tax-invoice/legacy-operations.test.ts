@@ -42,16 +42,16 @@ afterEach(() => {
 
 describe('tax invoice SDK legacy operations through the modern public client', () => {
   const lifecycleCases = [
-    ['sendInvoice', 'SEND'],
-    ['cancelInvoiceSend', 'CANCELSEND'],
-    ['acceptInvoice', 'ACCEPT'],
-    ['denyInvoice', 'DENY'],
+    ['sendInvoice', taxInvoice.sendInvoice, 'SEND'],
+    ['cancelInvoiceSend', taxInvoice.cancelInvoiceSend, 'CANCELSEND'],
+    ['acceptInvoice', taxInvoice.acceptInvoice, 'ACCEPT'],
+    ['denyInvoice', taxInvoice.denyInvoice, 'DENY'],
   ] as const
 
-  test.each(lifecycleCases)('%s preserves document identity, memo and provider verb', async (method, verb) => {
+  test.each(lifecycleCases)('%s preserves document identity, memo and provider verb', async (name, method, verb) => {
     const fetchMock = createFetchMock(operationResponse)
     const client = createPopbillClient(configuration)
-    await expect(taxInvoice[method](client, { ...documentInput, historyMemo: '검토 이력' })).resolves.toEqual({
+    await expect(method(client, { ...documentInput, historyMemo: '검토 이력' })).resolves.toEqual({
       resultCode: 1,
       resultMessage: '처리 완료',
     })
@@ -61,7 +61,7 @@ describe('tax invoice SDK legacy operations through the modern public client', (
     expect(request.headers.get('X-HTTP-Method-Override')).toBe(verb)
     expect(request.headers.get('X-PB-UserID')).toBe('configured-user')
     expect(request.body).toEqual({ memo: '검토 이력' })
-    expect(TAX_INVOICE_METHODS).toContain(method)
+    expect(TAX_INVOICE_METHODS).toContain(name)
   })
 
   test('send maps email subject without shifting the configured user slot', async () => {

@@ -152,6 +152,7 @@ describe('cashbill modern contracts', () => {
 
     expect(calls[1]?.url).toContain('PerPage=1001')
   })
+  const revocations = { revokeCashbill: cashbill.revokeCashbill, registerCashbillRevocation: cashbill.registerCashbillRevocation }
   it.each(['revokeCashbill', 'registerCashbillRevocation'] as const)('attributes invalid partial cancellation to %s', async (method) => {
     const { client } = mockClient()
     const input = {
@@ -161,7 +162,7 @@ describe('cashbill modern contracts', () => {
       partialCancellation: true,
     } as Parameters<(typeof cashbill)[typeof method]>[1]
 
-    await expect(cashbill[method](client, input)).rejects.toMatchObject({
+    await expect(revocations[method](client, input)).rejects.toMatchObject({
       operation: `cashbill.${method}`,
       stage: 'validate_input',
     })

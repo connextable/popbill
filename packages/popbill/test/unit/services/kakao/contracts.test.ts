@@ -4,6 +4,11 @@ import { createPopbillClient, PopbillErrorStage, PopbillErrorType } from '@/inde
 import * as kakao from '@/services/kakao'
 import { KAKAO_METHODS } from '@/services/kakao/methods'
 import type { SendBrandTemplateMessagesRequest } from '@/services/kakao/types'
+const imageSends = {
+  sendFriendImageMessage: kakao.sendFriendImageMessage,
+  sendFriendImageMessages: kakao.sendFriendImageMessages,
+  sendIdenticalFriendImageMessages: kakao.sendIdenticalFriendImageMessages,
+}
 const filePath = fileURLToPath(new URL('../../../../README.md', import.meta.url))
 const config = { linkId: 'TEST', secretKey: Buffer.from('secret').toString('base64'), isTest: true }
 const receiver = {
@@ -270,7 +275,7 @@ describe('modern Kakao client contracts', () => {
     async (method) => {
       const fetchMock = stub({ receiptNum: 'IMAGE' })
       await expect(
-        kakao[method](client(), {
+        imageSends[method](client(), {
           ...request,
           referenceKey: 'image-ref',
           imageLink: 'https://www.popbill.com/',
@@ -311,7 +316,7 @@ describe('modern Kakao client contracts', () => {
     async (method) => {
       const fetchMock = vi.fn<typeof fetch>()
       vi.stubGlobal('fetch', fetchMock)
-      await expect(kakao[method](client(), { ...request, filePath: undefined as unknown as string })).rejects.toMatchObject({
+      await expect(imageSends[method](client(), { ...request, filePath: undefined as unknown as string })).rejects.toMatchObject({
         type: PopbillErrorType.InputValidation,
         stage: PopbillErrorStage.ValidateInput,
         operation: `kakao.${method}`,
@@ -421,7 +426,11 @@ describe('modern Kakao client contracts', () => {
     '%s uses the current HTTP object body',
     async (method) => {
       const fetchMock = stub(raw)
-      await kakao[method](client(), request)
+      const cancel =
+        method === 'cancelReservedRecipientByReceiptNumber'
+          ? kakao.cancelReservedRecipientByReceiptNumber
+          : kakao.cancelReservedRecipientByRequestNumber
+      await cancel(client(), request)
       expect(JSON.parse(fetchMock.mock.calls[1]![1]!.body as string)).toEqual({ receiveNum: request.receiverPhoneNumber })
     }
   )
