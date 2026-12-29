@@ -1,0 +1,76 @@
+[
+  {
+    "name": "checkAccountHolderName",
+    "input": {
+      "businessNumber": "1234567890",
+      "bankCode": "0004",
+      "accountNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/AccountCheck?c=0004&n=1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "182", "183"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "verifyAccountHolderIdentity",
+    "input": {
+      "identityNumberType": "P",
+      "identityNumber": "1234567890",
+      "businessNumber": "1234567890",
+      "bankCode": "0004",
+      "accountNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/DepositorCheck?c=0004&n=1234567890&t=P&p=1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "182", "183"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getChargeInfo",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/AccountCheck/ChargeInfo",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "182", "183"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getUnitCost",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/AccountCheck/UnitCost",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "182", "183"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]
