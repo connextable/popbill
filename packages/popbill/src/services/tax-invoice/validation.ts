@@ -1,4 +1,5 @@
-export { validateCorpNum, validateSearchDate } from '@/core/validation'
+import { validateMgtKey } from '@/core/validation'
+export { validateCorpNum, validateSearchDate, validateMgtKey, validateSubmitId } from '@/core/validation'
 import { isBlank } from '@connextable/popbill-utils'
 import { invalid, type InputError } from '@/core/error'
 import type * as Spec from '@connextable/popbill-spec'
@@ -33,14 +34,6 @@ export function validateTaxInvoiceKeyType(keyType: string): InputError | undefin
   return undefined
 }
 
-export function validateMgtKey(mgtKey: unknown): InputError | undefined {
-  if (typeof mgtKey !== 'string' || isBlank(mgtKey)) {
-    return invalid('문서번호가 입력되지 않았습니다.')
-  }
-
-  return undefined
-}
-
 export function validateMgtKeyList(mgtKeyList: string[]): InputError | undefined {
   if (!Array.isArray(mgtKeyList) || mgtKeyList.length === 0) {
     return invalid('문서번호배열이 입력되지 않았습니다.')
@@ -65,18 +58,6 @@ export function validateTaxinvoicePayload(taxinvoice: unknown): InputError | und
 export function validateTaxinvoiceList(taxinvoiceList: unknown): InputError | undefined {
   if (!Array.isArray(taxinvoiceList) || taxinvoiceList.length === 0) {
     return invalid('세금계산서 정보가 입력되지 않았습니다.')
-  }
-
-  return undefined
-}
-
-export function validateSubmitId(submitID: unknown): InputError | undefined {
-  if (typeof submitID !== 'string' || isBlank(submitID)) {
-    return invalid('제출아이디가 입력되지 않았습니다.')
-  }
-
-  if (!/^[A-Za-z0-9-]{1,36}$/.test(submitID)) {
-    return invalid('제출아이디가 올바르지 않습니다.')
   }
 
   return undefined

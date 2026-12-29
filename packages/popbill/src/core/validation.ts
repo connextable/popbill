@@ -19,3 +19,19 @@ export function validateSearchDate(value: string, missingMessage: string, invali
 
   return undefined
 }
+
+export function validateMgtKey(key: unknown): InputError | undefined {
+  return typeof key === 'string' && key.trim() ? undefined : invalid('문서번호가 입력되지 않았습니다.')
+}
+
+export function validateSubmitId(submitID: unknown): InputError | undefined {
+  if (typeof submitID !== 'string' || isBlank(submitID)) {
+    return invalid('제출아이디가 입력되지 않았습니다.')
+  }
+
+  if (!/^[A-Za-z0-9-]{1,36}$/.test(submitID)) {
+    return invalid('제출아이디가 올바르지 않습니다.')
+  }
+
+  return undefined
+}
