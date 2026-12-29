@@ -1,6 +1,6 @@
 # 패키지 릴리스
 
-GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 Git 태그를 기준으로 버전을 정하고 공개 패키지 6개를 npm에 발행한다. GitHub Packages에는 npm에 공개된 tarball을 그대로 미러링한다.
+GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 Git 태그를 기준으로 버전을 정하고 공개 패키지 6개를 npm에 발행한다. GitHub Packages에 같은 tarball을 미러링한 뒤 [GitHub Releases](https://github.com/connextable/popbill/releases)에 릴리스 노트를 게시한다.
 
 `main` push는 CI 검증만 실행한다. 로컬에서 버전을 올리거나 릴리스 커밋·태그를 만들 필요는 없다.
 
@@ -23,7 +23,7 @@ GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 G
 
 ### GitHub 권한
 
-워크플로 실행자는 `main`의 `Release`를 실행할 권한이 필요하다. 워크플로는 태그 생성에 `contents: write`, GitHub Packages 미러링에 `packages: write`를 사용한다. 각 GitHub 패키지에서도 이 저장소의 Actions 쓰기 권한을 허용한다.
+워크플로 실행자는 `main`의 `Release`를 실행할 권한이 필요하다. 워크플로는 태그 생성과 GitHub Release 게시에 `contents: write`, GitHub Packages 미러링에 `packages: write`를 사용한다. 각 GitHub 패키지에서도 이 저장소의 Actions 쓰기 권한을 허용한다. 저장소의 릴리스 불변성 설정(Immutable releases)을 활성화한다.
 
 ## 릴리스 실행
 
@@ -31,6 +31,7 @@ GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 G
 2. GitHub Actions에서 **Release → Run workflow**를 선택한다. 브랜치는 `main`으로 둔다.
 3. 정식 버전은 `prerelease-id`를 비워 실행한다. 시험 배포는 `rc`나 `beta` 같은 식별자를 넣는다.
 4. 실행 요약에서 버전과 태그를 확인하고 npm 발행 표에서 패키지별 결과를 살펴본다. GitHub Packages 미러 결과는 `Mirror public tarballs to GitHub Packages` 단계의 로그에서 확인한다.
+5. `release-notes` 작업의 실행 요약에서 GitHub Release를 열어 태그, 시험 배포 여부와 본문을 확인한다.
 
 정식 버전은 npm `latest`, 시험 버전은 `next`를 사용한다. 현재 `latest`보다 낮은 정식 버전에 발행 태그를 명시하지 않으면 Releaseway가 발행을 거부한다.
 
@@ -51,6 +52,8 @@ GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 G
 npm 발행은 내부 의존성의 공개 조건을 충족한 패키지를 최대 2개까지 병렬로 처리한다. 패키지별 준비·pack·npm 명령·공개 확인의 진행 상태와 경과 시간을 로그로 표시하고, npm 명령과 공개 확인이 길어지면 30초마다 대기 상태를 출력한다.
 
 GitHub Packages 미러는 npm 발행 뒤 공개 레지스트리에서 받은 tarball을 사용한다. SRI를 확인하며, 이미 같은 버전·내용이 있으면 건너뛰고 내용이 다르면 실패한다. 레지스트리별로 다시 빌드하지 않는다.
+
+`publish`가 성공하면 `release-notes`가 같은 태그와 커밋으로 GitHub Release를 만든다. 정식 버전과 시험 배포 구분, 최신 릴리스 지정 정책은 버전 계획을 그대로 따른다. Releaseway의 `standard` 형식은 커밋 메시지를 변경 유형별로 묶고 이전 릴리스가 있으면 비교 링크를 붙인다. 태그 주석은 재실행 검증에 사용하므로 수정하지 않는다.
 
 로컬에서 패키지 검사만 하려면 빌드 후 다음 명령을 실행한다. 임시 pack과 정리를 자동으로 수행하며 태그 생성·원격 푸시·발행은 하지 않는다.
 
@@ -80,6 +83,10 @@ pnpm check:packages
 원래 실행의 모든 작업을 재실행한다. npm 발행을 마친 경우에도 공개된 원본 tarball을 다시 받아 미러링을 재개한다. 이미 동일한 내용이 있는 GitHub Packages 버전은 건너뛴다.
 
 npm의 최신 채널이 이미 다른 버전을 가리키면 `mirror-<version>` 복구 태그로 등록해 GitHub Packages의 `latest`·`next`를 되돌리지 않는다.
+
+### 릴리스 노트 게시 실패
+
+`publish`가 성공했다면 원래 실행에서 `release-notes` 작업만 다시 실행한다. 이 작업은 패키지를 발행하지 않는다. 기존 초안이 있으면 생성한 본문과 일치해야 게시를 재개할 수 있다. 이미 게시된 릴리스는 기존 본문을 유지한다. 생성한 Markdown과 진단 보고서는 `release-notes-<실행 ID>-<시도 번호>` artifact에서 확인할 수 있다.
 
 ### 진단과 원본 보관
 

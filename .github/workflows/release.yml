@@ -74,6 +74,11 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      commit: ${{ steps.release.outputs.commit }}
+      prerelease: ${{ steps.release.outputs.prerelease }}
+      latest: ${{ steps.release.outputs.latest }}
     permissions:
       contents: write
       id-token: write
@@ -135,5 +140,41 @@ jobs:
             ${{ steps.npm.outputs.report-path }}
             ${{ steps.npm.outputs.diagnostics-path }}
             ${{ steps.npm.outputs.execution-report-path }}
+          if-no-files-found: ignore
+          retention-days: 7
+
+  release-notes:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout released commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+          fetch-depth: 0
+
+      - name: Publish GitHub Release with generated notes
+        id: notes
+        uses: releaseway/actions@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
+        with:
+          tag: ${{ needs.publish.outputs.tag }}
+          commit: ${{ needs.publish.outputs.commit }}
+          prerelease: ${{ needs.publish.outputs.prerelease }}
+          latest: ${{ needs.publish.outputs.latest }}
+          notes: standard
+
+      - name: Preserve release notes and diagnostics
+        if: always() && (steps.notes.outputs.notes-path != '' || steps.notes.outputs.notes-report != '' || steps.notes.outputs.diagnostics-path != '')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.notes.outputs.notes-path }}
+            ${{ steps.notes.outputs.notes-report }}
+            ${{ steps.notes.outputs.diagnostics-path }}
           if-no-files-found: ignore
           retention-days: 7
