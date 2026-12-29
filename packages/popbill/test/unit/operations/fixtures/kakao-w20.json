@@ -1,0 +1,582 @@
+[
+  {
+    "name": "sendNotificationMessage",
+    "input": {
+      "messageBody": "fixture",
+      "templateCode": "fixture",
+      "businessNumber": "1234567890",
+      "receiverPhoneNumber": "01012345678"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/ATS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"templateCode\":\"fixture\",\"content\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\",\"msg\":\"fixture\"}],\"btns\":[]}"
+    }
+  },
+  {
+    "name": "sendNotificationMessages",
+    "input": {
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "templateCode": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/ATS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"templateCode\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"btns\":[]}"
+    }
+  },
+  {
+    "name": "sendIdenticalNotificationMessages",
+    "input": {
+      "messageBody": "fixture",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "templateCode": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/ATS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"templateCode\":\"fixture\",\"content\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"btns\":[]}"
+    }
+  },
+  {
+    "name": "sendFriendTextMessage",
+    "input": {
+      "channelSearchId": "fixture",
+      "businessNumber": "1234567890",
+      "messageBody": "fixture",
+      "receiverPhoneNumber": "01012345678"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FTS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"content\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\",\"msg\":\"fixture\"}],\"btns\":[]}"
+    }
+  },
+  {
+    "name": "sendFriendTextMessages",
+    "input": {
+      "recipients": [
+        {
+          "messageBody": "fixture",
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "channelSearchId": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FTS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\",\"msg\":\"fixture\"}],\"btns\":[]}"
+    }
+  },
+  {
+    "name": "sendIdenticalFriendTextMessages",
+    "input": {
+      "messageBody": "fixture",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "channelSearchId": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FTS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"content\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"btns\":[]}"
+    }
+  },
+  {
+    "name": "sendFriendImageMessage",
+    "input": {
+      "channelSearchId": "fixture",
+      "businessNumber": "1234567890",
+      "messageBody": "fixture",
+      "receiverPhoneNumber": "01012345678",
+      "filePath": "__file__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"plusFriendID\":\"fixture\",\"content\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\",\"msg\":\"fixture\"}],\"btns\":[]}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "sendFriendImageMessages",
+    "input": {
+      "recipients": [
+        {
+          "messageBody": "fixture",
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "channelSearchId": "fixture",
+      "businessNumber": "1234567890",
+      "filePath": "__file__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"plusFriendID\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\",\"msg\":\"fixture\"}],\"btns\":[]}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "sendIdenticalFriendImageMessages",
+    "input": {
+      "messageBody": "fixture",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "channelSearchId": "fixture",
+      "businessNumber": "1234567890",
+      "filePath": "__file__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"plusFriendID\":\"fixture\",\"content\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"btns\":[]}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "sendBrandTextMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Text",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandImageMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Image",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandWideImageMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/WideImage",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandWideListMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/WideList",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandCarouselFeedMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/CarouselFeed",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandCommerceMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Commerce",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandCarouselCommerceMessages",
+    "input": {
+      "channelSearchId": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/CarouselCommerce",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"plusFriendID\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "sendBrandTemplateMessages",
+    "input": {
+      "templateCode": "fixture",
+      "target": "I",
+      "recipients": [
+        {
+          "receiverPhoneNumber": "01012345678"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Variable",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"templateCode\":\"fixture\",\"targeting\":\"I\",\"msgs\":[{\"receiveNum\":\"01012345678\"}]}"
+    }
+  },
+  {
+    "name": "cancelReservedMessagesByReceiptNumber",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/1234567890/Cancel",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "cancelReservedMessagesByRequestNumber",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/Cancel/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "cancelReservedRecipientByReceiptNumber",
+    "input": {
+      "receiverPhoneNumber": "01012345678",
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/1234567890/Cancel",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"receiveNum\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "cancelReservedRecipientByRequestNumber",
+    "input": {
+      "receiverPhoneNumber": "01012345678",
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/Cancel/1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"receiveNum\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "getMessagesByReceiptNumber",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMessagesByRequestNumber",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/Get/1234567890",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "searchMessages",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/Search?SDate=20260101&EDate=20260101&SenderOnly=0&Page=1&PerPage=100&Order=D",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMessageHistoryURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/?TG=BOX",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMessageUnitCost",
+    "input": {
+      "messageType": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/UnitCost?Type=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMessageChargeInfo",
+    "input": {
+      "messageType": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/ChargeInfo?Type=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]
