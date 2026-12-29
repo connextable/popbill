@@ -4,6 +4,8 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readOperations } from './function-signatures'
+import { contracts } from './operation-contract'
 import { afterEach, expect, test } from 'vitest'
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url))
@@ -412,4 +414,29 @@ test('retains unresolved indexed tuple cycles without recursion or invented para
     parameters: { name: string; rest?: boolean; type: string }[]
   }
   expect(schema.parameters).toEqual([{ name: 'args', rest: true, type: 'CircularTuple["arguments"]', optional: false }])
+})
+
+test('matches each named function with its individual path and omits client and options from DTO schemas', () => {
+  const methods = readOperations(repoRoot, contracts, 'functions')
+  expect(methods.get('closedown')).toEqual(
+    readOperations(
+      repoRoot,
+      contracts.filter((row) => row.service === 'closedown'),
+      'functions'
+    ).get('closedown')
+  )
+  const all = [...methods.values()].flat()
+  expect(all).toHaveLength(298)
+  expect(new Set(all.map((m) => m.path)).size).toBe(298)
+  expect(all.flatMap((m) => m.compatMethodNames)).toHaveLength(299)
+  expect(all.every((m) => m.parameters.length === 1)).toBe(true)
+  expect(methods.get('message')?.find((m) => m.name === 'sendImageMessage')?.compatMethodNames).toEqual(['sendMMS_multi', 'sendMMSBinary_multi'])
+  expect(methods.get('tax-invoice')?.some((m) => m.path.endsWith('/get-tax-certificate-registration-url'))).toBe(true)
+  expect(() =>
+    readOperations(
+      repoRoot,
+      contracts.map((row) => (row.method === 'sendImageMessage' ? { ...row, slug: 'send-short-message' } : row)),
+      'functions'
+    )
+  ).toThrow('Inconsistent entry')
 })

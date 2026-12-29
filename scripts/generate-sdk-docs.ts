@@ -1549,9 +1549,11 @@ function readLocalTypeDependencies(source: SourceWithAst, visited = new Set<stri
         ? path.join(packageSource!, 'src', specifier.slice(2))
         : specifier === '@connextable/popbill-utils'
           ? path.join(rootDir, 'packages/popbill-utils/src/index')
-          : specifier === '@connextable/popbill-runtime'
-            ? path.join(rootDir, 'packages/popbill-runtime/src/index')
-            : undefined
+          : specifier === '@connextable/popbill-runtime/webhook'
+            ? path.join(rootDir, 'packages/popbill-runtime/src/webhook')
+            : specifier === '@connextable/popbill-runtime'
+              ? path.join(rootDir, 'packages/popbill-runtime/src/index')
+              : undefined
     if (!target) continue
     const filePath = [`${target}.ts`, path.join(target, 'index.ts')].find((filePath) => fs.existsSync(filePath))
     if (filePath) sources.push(...readLocalTypeDependencies(readSourceFile(filePath), visited))
