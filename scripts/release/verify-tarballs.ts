@@ -2,11 +2,13 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { verifyTarballConsumerTypes, verifyTarballConsumerRuntime } from './tarball-consumer'
+import { inspectGraph, isolatedNames, sdk, inside } from './sdk-graph'
+import { checkPerformance } from './sdk-performance'
+import { importEntries, verifyFullRuntime, verifySDKRuntime, verifyTarballConsumerTypes, verifyTarballConsumerRuntime } from './tarball-consumer'
 import { assertCondition, collectExportPaths, readJson, repoRoot } from './manifest-utils'
 import type { PackageManifest } from './manifest-utils'
 
-function verifyPackages(tarballDirPath: string): number {
+async function verifyPackages(tarballDirPath: string): Promise<number> {
   const tarballs = fs
     .readdirSync(tarballDirPath)
     .filter((entry) => entry.endsWith('.tgz'))
@@ -27,7 +29,10 @@ function verifyPackages(tarballDirPath: string): number {
       if (manifest.types) declarations.add(manifest.types)
       assertCondition(declarations.size > 0, `${name} must ship TypeScript declarations`)
       for (const entry of declarations) {
-        assertCondition(fs.existsSync(path.join(packageDir, entry)), `${name} tarball is missing ${entry}`)
+        assertCondition(
+          inside(packageDir, path.resolve(packageDir, entry)) && fs.existsSync(path.join(packageDir, entry)),
+          `${name} tarball is missing ${entry}`
+        )
       }
       const installedPackageDir = path.join(consumerDir, 'node_modules', name)
       assertCondition(!fs.existsSync(installedPackageDir), `Duplicate package tarballs for ${name}`)
@@ -36,33 +41,51 @@ function verifyPackages(tarballDirPath: string): number {
       return manifest
     })
 
-    for (const manifest of packages) {
-      const { name } = manifest
-      assertCondition(manifest.exports !== null && typeof manifest.exports === 'object', `${name} exports must be a subpath map`)
-      assertCondition(Object.hasOwn(manifest.exports, '.'), `${name} must export its public root entrypoint`)
-
-      for (const [subpath, conditions] of Object.entries(manifest.exports)) {
-        if (subpath === './package.json') continue
-        const specifier = subpath === '.' ? name : `${name}${subpath.slice(1)}`
-        const childOptions = { cwd: consumerDir, timeout: 10_000, env: {} }
-
-        // Each entrypoint gets a fresh module cache, including /errors before any service is loaded.
-        execFileSync(process.execPath, ['--input-type=module', '--eval', `await import(${JSON.stringify(specifier)})`], childOptions)
-        if (collectExportPaths(conditions).some((entry) => entry.endsWith('.cjs'))) {
-          execFileSync(process.execPath, ['--input-type=commonjs', '--eval', `require(${JSON.stringify(specifier)})`], childOptions)
+    const manifests = new Map(packages.map((pkg) => [pkg.name, pkg]))
+    const names = [...isolatedNames, sdk + '-compat', sdk + '-juso']
+    assertCondition(packages.length === names.length && names.every((name) => manifests.has(name)), 'Expected 6 SDK packages')
+    const isolatedDir = fs.mkdtempSync(path.join(tmpdir(), 'popbill-isolated-'))
+    try {
+      for (const name of isolatedNames) {
+        const dir = path.join(consumerDir, 'node_modules', name)
+        const manifest = manifests.get(name)!
+        for (const dep of Object.keys(manifest.dependencies ?? {})) assertCondition(isolatedNames.includes(dep), 'Non-isolated dependency ' + dep)
+        fs.cpSync(dir, path.join(isolatedDir, 'node_modules', name), { recursive: true })
+      }
+      const graph = inspectGraph(isolatedDir)
+      verifySDKRuntime(isolatedDir)
+      verifyTarballConsumerRuntime(isolatedDir)
+      verifyTarballConsumerTypes(isolatedDir, true)
+      await checkPerformance(isolatedDir, graph)
+      const isolatedEntries: { id: string; cjs: boolean }[] = []
+      const extraEntries: { id: string; cjs: boolean }[] = []
+      for (const manifest of packages) {
+        const { name } = manifest
+        assertCondition(manifest.exports !== null && typeof manifest.exports === 'object', name + ' exports must be a subpath map')
+        assertCondition(Object.hasOwn(manifest.exports, '.'), name + ' must export its root')
+        const entries = isolatedNames.includes(name) ? isolatedEntries : extraEntries
+        for (const [subpath, conditions] of Object.entries(manifest.exports)) {
+          if (subpath === './package.json') continue
+          const id = name + subpath.slice(1)
+          entries.push({ id, cjs: false })
+          if (collectExportPaths(conditions).some((p) => p.endsWith('.cjs'))) entries.push({ id, cjs: true })
         }
       }
+      await importEntries(consumerDir, extraEntries)
+      verifyFullRuntime(consumerDir)
+      verifyTarballConsumerRuntime(consumerDir)
+      verifyTarballConsumerTypes(consumerDir)
+      await importEntries(isolatedDir, isolatedEntries)
+      return packages.length
+    } finally {
+      fs.rmSync(isolatedDir, { recursive: true, force: true })
     }
-
-    verifyTarballConsumerTypes(consumerDir)
-    verifyTarballConsumerRuntime(consumerDir)
-    return packages.length
   } finally {
     fs.rmSync(consumerDir, { recursive: true, force: true })
   }
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const cliArgs = process.argv.slice(2).filter((arg) => arg !== '--')
   assertCondition(cliArgs.length <= 1 && !cliArgs[0]?.startsWith('--'), 'Usage: pnpm check:packages [tarball-directory]')
   const providedDirectory = cliArgs[0]
@@ -73,16 +96,14 @@ function main(): void {
       execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--pack-destination', tarballDirPath], { cwd: repoRoot, stdio: 'inherit' })
     }
     assertCondition(fs.existsSync(tarballDirPath), `Tarball directory does not exist: ${tarballDirPath}`)
-    const packageCount = verifyPackages(tarballDirPath)
+    const packageCount = await verifyPackages(tarballDirPath)
     console.log(`check:packages passed (packages=${packageCount}, dir=${tarballDirPath})`)
   } finally {
     if (providedDirectory === undefined) fs.rmSync(tarballDirPath, { recursive: true, force: true })
   }
 }
 
-try {
-  main()
-} catch (error) {
-  console.error(`check:packages failed: ${error instanceof Error ? error.message : String(error)}`)
-  process.exit(1)
-}
+void main().catch((error: unknown) => {
+  console.error('check:packages failed', error)
+  process.exitCode = 1
+})

@@ -16,9 +16,11 @@ export function inventory(root: string) {
   const services = path.join(src, 'services')
   const entry: Record<string, string> = {}
   const exports: Record<string, { types: string; import: string } | string> = {}
+  const paths = new Set<string>()
   const add = (key: string, source: string) => {
     const name = key === '.' ? 'index' : key.slice(2) + (source.endsWith('/index.ts') ? '/index' : '')
-    if (Object.hasOwn(exports, key)) throw new Error('Duplicate SDK entry ' + key)
+    if (paths.has(key.toLowerCase())) throw new Error('Duplicate SDK entry ' + key)
+    paths.add(key.toLowerCase())
     entry[name] = source
     exports[key] = { types: './dist/' + name + '.d.mts', import: './dist/' + name + '.mjs' }
   }
@@ -42,6 +44,10 @@ export function inventory(root: string) {
   return { entry, exports, rows }
 }
 
-export function barrel(methods: readonly string[]) {
-  return [...methods.map((name) => 'export { ' + name + " } from './operations/" + slug(name) + "'"), "export * from './types'", ''].join('\n')
+export function barrel(methods: readonly string[], typeOnly: boolean) {
+  return [
+    ...methods.map((name) => 'export { ' + name + " } from './operations/" + slug(name) + "'"),
+    (typeOnly ? 'export type' : 'export') + " * from './types'",
+    '',
+  ].join('\n')
 }

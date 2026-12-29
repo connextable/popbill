@@ -53,6 +53,9 @@ jobs:
       - name: Build and verify SDK
         run: pnpm check
 
+      - name: Generate SDK reference
+        run: pnpm docs:generate
+
       - name: Archive verified build
         run: tar -czf "${RUNNER_TEMP}/sdk-dist.tgz" packages/*/dist
 

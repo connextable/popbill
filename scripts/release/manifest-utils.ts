@@ -11,6 +11,7 @@ export interface PackageManifest {
   name: string
   version: string
   types?: string
+  dependencies?: Record<string, string>
   exports?: unknown
   engines?: {
     node?: string

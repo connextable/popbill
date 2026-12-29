@@ -1,0 +1,50 @@
+{
+  "client": {
+    "esbuild": 1125,
+    "rolldown": 1115
+  },
+  "webhook": {
+    "esbuild": 18198,
+    "rolldown": 18195
+  },
+  "catalog": {
+    "esbuild": 146544,
+    "rolldown": 146545
+  },
+  "checkBusinessStatus": {
+    "esbuild": 19682,
+    "rolldown": 19525
+  },
+  "checkBusinessStatusService": {
+    "esbuild": 19682,
+    "rolldown": 19525
+  },
+  "getInvoiceInfo": {
+    "esbuild": 21520,
+    "rolldown": 21350
+  },
+  "getInvoiceInfoService": {
+    "esbuild": 21520,
+    "rolldown": 21350
+  },
+  "issueInvoiceImmediately": {
+    "esbuild": 24273,
+    "rolldown": 24103
+  },
+  "issueInvoiceImmediatelyService": {
+    "esbuild": 24273,
+    "rolldown": 24103
+  },
+  "sendShortMessage": {
+    "esbuild": 20093,
+    "rolldown": 19942
+  },
+  "sendShortMessageService": {
+    "esbuild": 20552,
+    "rolldown": 19942
+  },
+  "multi": {
+    "esbuild": 27999,
+    "rolldown": 27800
+  }
+}

@@ -2,13 +2,20 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { describe, expect, test } from 'vitest'
-import { inventory, slug } from '../../build/entries'
+import { barrel, inventory, slug } from '../../build/entries'
 
 describe('SDK public paths', () => {
   test('derives all paths without evaluating a service', () => {
     const current = inventory(process.cwd())
     expect(current).toEqual(inventory(process.cwd()))
     expect(current.rows).toHaveLength(298)
+    const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8')) as { exports: unknown }
+    expect(manifest.exports).toEqual(current.exports)
+    for (const service of new Set(current.rows.map((r) => r.service))) {
+      const methods = current.rows.filter((r) => r.service === service).map((r) => r.method)
+      const contents = fs.readFileSync('src/services/' + service + '/index.ts', 'utf8')
+      expect(contents).toBe(barrel(methods, contents.includes("export type * from './types'")))
+    }
     expect(Object.keys(current.exports)).toHaveLength(315)
     expect(Object.keys(current.entry)).toHaveLength(314)
     expect(current.exports['./tax-invoice/get-invoice-pdf-url']).toEqual({
