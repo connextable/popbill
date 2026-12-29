@@ -1,6 +1,7 @@
 import { createHTCashbillPromiseService, createHTCashbillService, type HTCashbillCallbackService } from '@/services/htcashbill'
 import { HTCASHBILL_METHODS } from '@/services/htcashbill/methods'
 import type { CompatConfig } from '@/config'
+import type { HomeTaxCashbillApiModel } from '@connextable/popbill-spec'
 
 const CORP = '1234567890'
 const USER = 'cashbill-user'
@@ -200,14 +201,18 @@ describe('HTCashbill HTTP contracts', () => {
       new Promise((resolve) => service.search(CORP, JOB, undefined, undefined, undefined, undefined, undefined, undefined, resolve, undefined))
     ).resolves.toEqual({ ...success, list: [] })
     const checkTypes = (service: HTCashbillCallbackService) => {
-      service.search(CORP, JOB, undefined, undefined, undefined, undefined, 'D', (response) => void response.list)
-      service.summary(CORP, JOB, undefined, ['P'], (response) => void response.count)
+      service.search(CORP, JOB, undefined, undefined, undefined, undefined, 'D', (response) => {
+        expectTypeOf(response.list).toEqualTypeOf<HomeTaxCashbillApiModel[] | undefined>()
+      })
+      service.summary(CORP, JOB, undefined, ['P'], (response) => {
+        expectTypeOf(response.count).toBeNumber()
+      })
       // @ts-expect-error An undefined user slot with one callback is the error-only legacy invocation.
-      service.getChargeInfo(CORP, undefined, (response: { unitCost?: string }) => void response)
+      service.getChargeInfo(CORP, undefined, (_response: { unitCost?: string }) => undefined)
       // @ts-expect-error An undefined Order needs both callback slots to distinguish success from error-only.
-      service.search(CORP, JOB, undefined, undefined, undefined, undefined, undefined, (response: { list?: unknown[] }) => void response)
+      service.search(CORP, JOB, undefined, undefined, undefined, undefined, undefined, (_response: { list?: unknown[] }) => undefined)
       // @ts-expect-error An undefined IdentityNum/UserID slot also needs both callback slots.
-      service.registDeptUser(CORP, 'dept-user', 'dept-password', undefined, (response: { code: number }) => void response)
+      service.registDeptUser(CORP, 'dept-user', 'dept-password', undefined, (_response: { code: number }) => undefined)
     }
     expectTypeOf(checkTypes).toBeFunction()
   })

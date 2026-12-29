@@ -1,4 +1,5 @@
 import type { FaxCallbackService, FaxPromiseService } from '@/services/fax'
+import type { FaxResultApiModel } from '@connextable/popbill-spec'
 
 // Compile-time coverage for optional positional slots; never sends a request.
 function verifyOverloads(callback: FaxCallbackService, promise: FaxPromiseService): void {
@@ -7,18 +8,8 @@ function verifyOverloads(callback: FaxCallbackService, promise: FaxPromiseServic
   callback.getSenderNumberList('1234567890', undefined, (_value: { number: string }[]) => undefined)
   // @ts-expect-error An undefined ReserveDT also needs an explicit error slot.
   callback.sendFaxBinary('1234567890', '0211111111', '0222222222', '고객', [], undefined, (_value: string) => undefined)
-  callback.getUnitCost('1234567890', (value: string) => {
-    void value
-  })
-  callback.getUnitCost(
-    '1234567890',
-    undefined,
-    undefined,
-    (value: string) => {
-      void value
-    },
-    undefined
-  )
+  callback.getUnitCost('1234567890', (_value: string) => undefined)
+  callback.getUnitCost('1234567890', undefined, undefined, (_value: string) => undefined, undefined)
   callback.search(
     '1234567890',
     '20261101',
@@ -30,7 +21,7 @@ function verifyOverloads(callback: FaxCallbackService, promise: FaxPromiseServic
     undefined,
     undefined,
     (value) => {
-      void value.list
+      expectTypeOf(value.list).toEqualTypeOf<FaxResultApiModel[]>()
     },
     undefined
   )
@@ -47,16 +38,14 @@ function verifyOverloads(callback: FaxCallbackService, promise: FaxPromiseServic
     undefined,
     undefined,
     (value) => {
-      void value.pageNum
+      expectTypeOf(value.pageNum).toBeNumber()
     },
     undefined
   )
   callback.sendFaxBinary(
     '1234567890',
     { SenderNum: '0211111111', Receiver: '0222222222', BinaryFiles: [{ fileName: 'a.pdf', fileData: Buffer.from('a') }] },
-    (value: string) => {
-      void value
-    },
+    (_value: string) => undefined,
     undefined
   )
   void promise.search('1234567890', '20261101', '20261103', undefined, undefined, undefined, undefined, undefined, undefined)

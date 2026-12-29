@@ -3,13 +3,13 @@ import type { CashbillInfoApiModel, CashbillIssueApiResponse, CashbillApiRespons
 
 function verifyCallbackContracts(service: CashbillCallbackService): void {
   const info = (response: CashbillInfoApiModel): void => {
-    void response.stateCode
+    expectTypeOf(response.stateCode).toEqualTypeOf<number | undefined>()
   }
   const issued = (response: CashbillIssueApiResponse): void => {
-    void response.confirmNum
+    expectTypeOf(response.confirmNum).toEqualTypeOf<string | undefined>()
   }
   const operation = (response: CashbillApiResponseBase): void => {
-    void response.code
+    expectTypeOf(response.code).toBeNumber()
   }
   const error = (_error: unknown): void => undefined
   service.getInfo('1234567890', 'CASH-001', info)

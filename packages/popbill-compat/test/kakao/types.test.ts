@@ -3,7 +3,7 @@ import type { KakaoNotificationTemplateApiModel } from '@connextable/popbill-spe
 
 function verifyOverloads(callback: KakaoCallbackService, promise: KakaoPromiseService): void {
   const success = (response: KakaoNotificationTemplateApiModel): void => {
-    void response.templateCode
+    expectTypeOf(response.templateCode).toBeString()
   }
   const failure = (_error: unknown): void => undefined
   callback.getATSTemplate('1234567890', 'TPL', success, failure)
