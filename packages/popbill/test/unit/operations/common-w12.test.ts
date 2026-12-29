@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { createPopbillClient } from '@/core'
 import { checkBusinessStatus } from '@/services/closedown'
 import * as api from '@/services/common'
@@ -33,4 +33,22 @@ test.each([1, '1', 0, '01'])('only confirmed withdrawal %s invalidates all scope
   await api.quitMember(client, { ...member, reason: 'fixture' })
   await load()
   expect(tokens).toBe(code === 1 || code === '1' ? 7 : 4)
+})
+
+test('rejects malformed business numbers before anonymous membership requests', async () => {
+  const fetch = vi.fn<typeof globalThis.fetch>()
+  const client = createPopbillClient({ linkId: 'LINK', secretKey: 'c2VjcmV0', userId: 'operator', isTest: true, fetch })
+  const form = {
+    userId: 'fixture',
+    password: 'fixture',
+    company: { companyName: 'fixture', chiefExecutiveOfficerName: 'fixture', address: 'fixture', businessType: 'fixture', businessClass: 'fixture' },
+    contactName: 'fixture',
+    contactPhoneNumber: '01012345678',
+    contactEmailAddress: 'test@example.invalid',
+  }
+  for (const businessNumber of ['', '  ', undefined as unknown as string, 123 as unknown as string]) {
+    await expect(api.checkMemberRegistration(client, { businessNumber })).rejects.toMatchObject({ stage: 'validate_input' })
+    await expect(api.registerMember(client, { ...form, businessNumber })).rejects.toMatchObject({ stage: 'validate_input' })
+  }
+  expect(fetch).not.toHaveBeenCalled()
 })

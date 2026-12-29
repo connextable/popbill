@@ -23,11 +23,12 @@ export function sendImageMessage(
     if (error) throw error
     if (!image || typeof image !== 'object') throw invalid('첨부파일이 입력되지 않았습니다.')
     let binary: { fileName: string; fileData: Buffer }
-    if (image.filePath !== undefined) {
+    const { filePath } = image
+    if (filePath !== undefined) {
       if (image.fileName !== undefined || image.fileData !== undefined) throw invalid('경로와 바이너리를 동시에 입력할 수 없습니다.')
-      required(image.filePath, '첨부파일 경로가 입력되지 않았습니다.')
+      required(filePath, '첨부파일 경로가 입력되지 않았습니다.')
       const { readAttachment } = await import('@/core/read-file')
-      binary = { fileName: image.filePath, fileData: await readAttachment(image.filePath, context.signal) }
+      binary = { fileName: filePath, fileData: await readAttachment(filePath, context.signal) }
     } else binary = image
     if (!binary || !Buffer.isBuffer(binary.fileData)) throw invalid('첨부파일 바이너리가 입력되지 않았습니다.')
     required(binary.fileName, '첨부파일명이 입력되지 않았습니다.')

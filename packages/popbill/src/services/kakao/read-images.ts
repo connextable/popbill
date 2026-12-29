@@ -8,8 +8,9 @@ export async function readImages(context: CallContext, businessNumber: string, p
   const error = validateCorpNum(businessNumber)
   if (error) throw error
   if (!Array.isArray(paths) || !paths.length) throw invalid('파일이 입력되지 않았습니다.')
-  for (const path of paths) required(path, '이미지 파일 경로가 입력되지 않았습니다.')
+  const filePaths = [...paths]
+  for (const path of filePaths) required(path, '이미지 파일 경로가 입력되지 않았습니다.')
   const files: KakaoBinaryFile[] = []
-  for (const fileName of paths) files.push({ fileName, fileData: await readAttachment(fileName, context.signal) })
+  for (const fileName of filePaths) files.push({ fileName, fileData: await readAttachment(fileName, context.signal) })
   return files
 }

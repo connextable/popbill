@@ -1,7 +1,7 @@
 import { parseSafeInteger } from '@connextable/popbill-utils'
 import * as map from '../mappers/response'
 import type * as Spec from '@connextable/popbill-spec'
-import { request, query } from '../common'
+import { request, query, validateBusiness } from '../common'
 import type { PopbillClient, PopbillCallOptions } from '@/core/client'
 import { execute, type CallContext } from '@/core/execute'
 import type * as DTO from '../types'
@@ -12,7 +12,9 @@ export function checkMemberRegistration(
   options?: PopbillCallOptions
 ): Promise<DTO.CommonMembershipStatus> {
   return execute(client, options, 'common.checkMemberRegistration', 'anonymous', async (context) => {
-    const result = await sendCheckIsMember(context, request.businessNumber)
+    const { businessNumber } = request
+    validateBusiness(businessNumber)
+    const result = await sendCheckIsMember(context, businessNumber)
     return { ...map.operation(result), isMember: parseSafeInteger(result.code) === 1 }
   })
 }

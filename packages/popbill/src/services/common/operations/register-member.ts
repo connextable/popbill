@@ -1,6 +1,6 @@
 import * as map from '../mappers/response'
 import type * as Spec from '@connextable/popbill-spec'
-import { request, required } from '../common'
+import { request, validateBusiness } from '../common'
 import type { PopbillClient, PopbillCallOptions } from '@/core/client'
 import { execute, type CallContext } from '@/core/execute'
 import type * as DTO from '../types'
@@ -11,10 +11,12 @@ export function registerMember(
   options?: PopbillCallOptions
 ): Promise<DTO.CommonOperationResult> {
   return execute(client, options, 'common.registerMember', 'anonymous', async (context) => {
+    const { businessNumber } = request
+    validateBusiness(businessNumber)
     return map.operation(
       await sendJoinMember(context, {
         LinkID: context.linkId,
-        CorpNum: request.businessNumber,
+        CorpNum: businessNumber,
         ID: request.userId,
         Password: request.password,
         CorpName: request.company.companyName,
@@ -31,6 +33,5 @@ export function registerMember(
 }
 
 const sendJoinMember = (context: CallContext, form: Spec.CommonJoinFormApiModel) => {
-  required(form, '회원정보가 입력되지 않았습니다.')
   return request<Spec.CommonOperationApiResponse>(context, undefined, '/Join', undefined, 'POST', form)
 }
