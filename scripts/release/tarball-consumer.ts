@@ -255,7 +255,78 @@ function sdkTypes() {
   return lines.join('\n')
 }
 
+/** Compile the published examples in the same isolated consumer as the public types. */
+function readmeExamples(cwd: string) {
+  const examples = [
+    ['quick-start', path.join(repoRoot, 'README.md')],
+    ['sdk-readme', path.join(cwd, 'node_modules', sdk, 'README.md')],
+  ] as const
+  return examples.map(([name, readme]) => {
+    const markdown = fs.readFileSync(readme, 'utf8')
+    const blocks = [...markdown.matchAll(/^```ts\r?\n([\s\S]*?)^```\s*$/gm)]
+    assertCondition(blocks.length > 0, 'Missing TypeScript example in ' + readme)
+    const file = path.join(cwd, name + '.mts')
+    fs.writeFileSync(file, blocks.map((block) => block[1]).join('\n'))
+    return file
+  })
+}
+
+export function verifyReadmeExamples(cwd: string) {
+  const source = `
+    import assert from 'node:assert/strict'
+    let rejectPoint = false
+    globalThis.fetch = async (target) => {
+      const url = new URL(target instanceof Request ? target.url : target)
+      if (url.pathname === '/POPBILL_TEST/Token')
+        return Response.json({ session_token:'fixture', serviceID:'POPBILL_TEST', userID:'1234567890', expiration:'2099-01-01T00:00:00Z' })
+      if (url.hostname === 'popbill-test.linkhub.co.kr' && url.pathname === '/CorpInfo') return Response.json({ corpName:'Example' })
+      if (url.pathname === '/POPBILL_TEST/Point') {
+        if (rejectPoint) return Response.json({ code: -11000000, message: 'fixture' }, { status: 400 })
+        return Response.json({ remainPoint:'12.50' })
+      }
+      throw new Error('Unexpected README request: ' + url.pathname)
+    }
+    const output = []
+    console.log = (...args) => output.push(args)
+    await import('./quick-start.mjs')
+    const {handleWebhook} = await import('./sdk-readme.mjs')
+    assert.deepEqual(output, [['Example'], ['Example'], ['12.50']])
+
+    const errors = []
+    console.error = (...args) => errors.push(args)
+    rejectPoint = true
+    await import('./sdk-readme.mjs?error')
+    const { getErrorDefinition } = await import('@connextable/popbill/error-codes')
+    assert.deepEqual(errors, [['common.getMemberPointBalance', 'request_api', -11000000], [getErrorDefinition(-11000000).message]])
+
+    const request = new Request('https://example.invalid/webhook', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Api-Key':'example','Pb-Webhook-Type':'TAXINVOICE.STATE','Pb-Webhook-MID':'sample','Pb-Webhook-Corpnum':'1234567890'},
+      body:JSON.stringify({eventType:'Issue',itemKey:'invoice',stateCode:'300'}),
+    })
+    const saved = []
+    const response = await handleWebhook(request, async message => saved.push(message.messageId))
+    assert.deepEqual(saved, ['sample'])
+    assert.equal(response.status, 200)
+    assert.deepEqual(await response.json(), {result:'OK'})
+  `
+  execFileSync(runtimeNode, ['--input-type=module', '--eval', source], {
+    cwd,
+    timeout: 15000,
+    stdio: 'pipe',
+    env: {
+      POPBILL_LINK_ID: 'LINK',
+      POPBILL_SECRET_KEY: 'c2VjcmV0',
+      POPBILL_USER_ID: 'operator',
+      POPBILL_CORP_NUM: '1234567890',
+      POPBILL_WEBHOOK_API_KEY: 'example',
+    },
+  })
+  console.log('README examples passed (repository and packed SDK)')
+}
+
 export function verifyTarballConsumerTypes(consumerDir: string, isolated = false): void {
+  const examples = isolated ? readmeExamples(consumerDir) : []
   const file = path.join(consumerDir, 'consumer-contracts.mts')
   fs.writeFileSync(file, isolated ? sdkTypes() : consumerSource, 'utf8')
   const roots = path.join(repoRoot, 'node_modules/@types')
@@ -280,7 +351,7 @@ export function verifyTarballConsumerTypes(consumerDir: string, isolated = false
         process.execPath,
         [
           compilerPath,
-          '--noEmit',
+          ...(isolated && moduleResolution === 'NodeNext' ? [] : ['--noEmit']),
           '--strict',
           '--skipLibCheck',
           'false',
@@ -296,6 +367,7 @@ export function verifyTarballConsumerTypes(consumerDir: string, isolated = false
           '--typeRoots',
           roots,
           file,
+          ...examples,
         ],
         { cwd: consumerDir, timeout: 45000, env: {}, maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' }
       )

@@ -4,7 +4,14 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { inspectGraph, isolatedNames, sdk, inside } from './sdk-graph'
 import { checkPerformance } from './sdk-performance'
-import { importEntries, verifyFullRuntime, verifySDKRuntime, verifyTarballConsumerTypes, verifyTarballConsumerRuntime } from './tarball-consumer'
+import {
+  importEntries,
+  verifyFullRuntime,
+  verifyReadmeExamples,
+  verifySDKRuntime,
+  verifyTarballConsumerTypes,
+  verifyTarballConsumerRuntime,
+} from './tarball-consumer'
 import { assertCondition, collectExportPaths, readJson, repoRoot } from './manifest-utils'
 import type { PackageManifest } from './manifest-utils'
 
@@ -56,6 +63,7 @@ async function verifyPackages(tarballDirPath: string): Promise<number> {
       verifySDKRuntime(isolatedDir)
       verifyTarballConsumerRuntime(isolatedDir)
       verifyTarballConsumerTypes(isolatedDir, true)
+      verifyReadmeExamples(isolatedDir)
       await checkPerformance(isolatedDir, graph)
       const isolatedEntries: { id: string; cjs: boolean }[] = []
       const extraEntries: { id: string; cjs: boolean }[] = []

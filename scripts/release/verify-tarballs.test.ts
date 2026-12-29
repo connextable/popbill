@@ -51,6 +51,7 @@ test('discovers the six packed products by manifest and verifies every condition
   if (result.status !== 0) throw new Error(result.stderr + result.stdout.slice(-700), { cause: result.error })
   expect(result.stdout).toContain('check:packages passed (packages=6,')
   expect(result.stdout).toContain('314 ESM paths, 298 shared functions')
+  expect(result.stdout).toContain('README examples passed (repository and packed SDK)')
   expect(result.stdout).toMatch(/Node checkBusinessStatus .*popbill[/\\\\]dist[/\\\\]closedown[/\\\\]check-business-status\.mjs/)
   expect(result.stdout).toMatch(/Node checkBusinessStatusService .*popbill[/\\\\]dist[/\\\\]closedown[/\\\\]index\.mjs/)
 }, 120000)
