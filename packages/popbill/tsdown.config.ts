@@ -5,5 +5,5 @@ export default defineConfig({
   dts: { tsconfig: 'tsconfig.lib.json' },
   shims: true,
   format: ['esm'],
-  exports: true,
+  exports: false,
 })

@@ -1,0 +1,44 @@
+{
+  "version": "2.2.1",
+  "integrity": {
+    "popbill": "sha512-a8mokKtIPFPWKrL45CynRHvbQPrup5IOGm7gEWWFMiLrGpj574TrH+D+76Noycqk/M+zOzzA/82ydY8tpar5oA==",
+    "popbill-compat": "sha512-335XVhoKbflAeFxXV/+2AGW8/e+vUsNp3lAPABgKRTv1bckaLeghdQ6fQkgZbxDdSb0BpE4IfP5RCgt48juPPw==",
+    "popbill-runtime": "sha512-BfSF51tzwe3PunrxDJR5IMwblVIUzCP7In7E08veTpBgZxY3POWFEPIksLkP/R56ave4cmTKEWsU0OQ3461psA==",
+    "popbill-spec": "sha512-ktHRRPW++nzUM3WjRSJvodquZkCuP42LGEKhk0L9/C4nKrrHONVmiPkLiN2Ji3C2a9zXF9qEu3a/SgcFL/Dbgw==",
+    "popbill-utils": "sha512-5EHONZGWk/0XfwYowPavUlg1ezis7GfWdsgbkwG5xTNCpAW3ofHg6/JNHu+bW1wzBtuVzc7bayQmgF8vdyM3Yg=="
+  },
+  "inputs": {
+    "client": "export { createPopbillClient } from \"@connextable/popbill\"",
+    "webhook": "export { createPopbillWebhookReceiver } from \"@connextable/popbill/webhook\"",
+    "checkBusinessStatus": "import {createPopbillClient} from \"@connextable/popbill\";export const run=(cfg,input)=>createPopbillClient(cfg).services.closedown.checkBusinessStatus(input)",
+    "getInvoiceInfo": "import {createPopbillClient} from \"@connextable/popbill\";export const run=(cfg,input)=>createPopbillClient(cfg).services.taxInvoice.getInvoiceInfo(input)",
+    "issueInvoiceImmediately": "import {createPopbillClient} from \"@connextable/popbill\";export const run=(cfg,input)=>createPopbillClient(cfg).services.taxInvoice.issueInvoiceImmediately(input)",
+    "sendShortMessage": "import {createPopbillClient} from \"@connextable/popbill\";export const run=(cfg,input)=>createPopbillClient(cfg).services.message.sendShortMessage(input)"
+  },
+  "sizes": {
+    "client": {
+      "esbuild": 524174,
+      "rolldown": 521817
+    },
+    "webhook": {
+      "esbuild": 166089,
+      "rolldown": 165879
+    },
+    "checkBusinessStatus": {
+      "esbuild": 524220,
+      "rolldown": 521865
+    },
+    "getInvoiceInfo": {
+      "esbuild": 524216,
+      "rolldown": 521861
+    },
+    "issueInvoiceImmediately": {
+      "esbuild": 524225,
+      "rolldown": 521870
+    },
+    "sendShortMessage": {
+      "esbuild": 524215,
+      "rolldown": 521860
+    }
+  }
+}
