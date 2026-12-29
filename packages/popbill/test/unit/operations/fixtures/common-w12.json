@@ -1,0 +1,493 @@
+[
+  {
+    "name": "checkMemberRegistration",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Join?CorpNum=1234567890&LID=LINK",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": [],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "checkUserIdUsage",
+    "input": {
+      "userId": "fixture"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/IDCheck?ID=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": [],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "registerMember",
+    "input": {
+      "userId": "fixture",
+      "password": "fixture",
+      "company": {
+        "companyName": "fixture",
+        "chiefExecutiveOfficerName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessClass": "fixture"
+      },
+      "contactName": "fixture",
+      "contactPhoneNumber": "01012345678",
+      "contactEmailAddress": "test@example.invalid",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Join",
+      "verb": "POST",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": [],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"LinkID\":\"LINK\",\"CorpNum\":\"1234567890\",\"ID\":\"fixture\",\"Password\":\"fixture\",\"CorpName\":\"fixture\",\"CEOName\":\"fixture\",\"Addr\":\"fixture\",\"BizType\":\"fixture\",\"BizClass\":\"fixture\",\"ContactName\":\"fixture\",\"ContactTEL\":\"01012345678\",\"ContactEmail\":\"test@example.invalid\"}"
+    }
+  },
+  {
+    "name": "quitMember",
+    "input": {
+      "reason": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/QuitRequest",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"quitReason\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "getCompanyInfo",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/CorpInfo",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "updateCompanyInfo",
+    "input": {
+      "company": {
+        "companyName": "fixture",
+        "chiefExecutiveOfficerName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessClass": "fixture"
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/CorpInfo",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"corpName\":\"fixture\",\"ceoname\":\"fixture\",\"addr\":\"fixture\",\"bizType\":\"fixture\",\"bizClass\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "registerContact",
+    "input": {
+      "contact": {
+        "userId": "fixture",
+        "personName": "fixture",
+        "phoneNumber": "01012345678",
+        "emailAddress": "test@example.invalid",
+        "password": "fixture"
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/IDs/New",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\",\"personName\":\"fixture\",\"tel\":\"01012345678\",\"email\":\"test@example.invalid\",\"password\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "getContactInfo",
+    "input": {
+      "contactUserId": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Contact",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\"}"
+    }
+  },
+  {
+    "name": "listContacts",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/IDs",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "updateContact",
+    "input": {
+      "contact": {
+        "userId": "fixture",
+        "personName": "fixture",
+        "phoneNumber": "01012345678",
+        "emailAddress": "test@example.invalid"
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/IDs",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\",\"personName\":\"fixture\",\"tel\":\"01012345678\",\"email\":\"test@example.invalid\"}"
+    }
+  },
+  {
+    "name": "deleteContact",
+    "input": {
+      "contactUserId": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Contact/Delete?ContactID=fixture",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getLoginURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Member?TG=LOGIN",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getMemberPointBalance",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "auth.linkhub.co.kr/POPBILL_TEST/Point",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "",
+      "body": null
+    }
+  },
+  {
+    "name": "getPartnerPointBalance",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "auth.linkhub.co.kr/POPBILL_TEST/PartnerPoint",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "",
+      "body": null
+    }
+  },
+  {
+    "name": "getMemberPointChargeURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Member?TG=CHRG",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getPartnerPointChargeURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "auth.linkhub.co.kr/POPBILL_TEST/URL?TG=CHRG",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "",
+      "body": null
+    }
+  },
+  {
+    "name": "requestPointPayment",
+    "input": {
+      "paymentName": "fixture",
+      "paymentAmount": "123.40",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Payment",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"paymentName\":\"fixture\",\"settleCost\":\"123.40\"}"
+    }
+  },
+  {
+    "name": "getPointPaymentInfo",
+    "input": {
+      "settlementCode": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Payment/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getPointPaymentHistory",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/PaymentHistory?SDate=20260101&EDate=20260101",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getPointPaymentHistoryURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Member?TG=PAYMENT",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getPointUseHistory",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/UseHistory?SDate=20260101&EDate=20260101",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getPointUseHistoryURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Member?TG=USEHISTORY",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getRefundablePointBalance",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/RefundPoint",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "requestPointRefund",
+    "input": {
+      "bankName": "fixture",
+      "accountNumber": "1234567890",
+      "accountHolderName": "fixture",
+      "requestedPoints": "fixture",
+      "contactName": "fixture",
+      "phoneNumber": "01012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Refund",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"accountbank\":\"fixture\",\"accountnum\":\"1234567890\",\"accountname\":\"fixture\",\"requestpoint\":\"fixture\",\"contactname\":\"fixture\",\"tel\":\"01012345678\"}"
+    }
+  },
+  {
+    "name": "getPointRefundInfo",
+    "input": {
+      "refundCode": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Refund/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getPointRefundHistory",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/RefundHistory",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  }
+]

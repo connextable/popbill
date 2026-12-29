@@ -83,3 +83,7 @@ export interface CommonRefundInput extends CommonBusinessInput {
 export interface CommonRefundQueryInput extends CommonBusinessInput {
   refundCode: string
 }
+
+export interface CheckUserIdUsageInput {
+  userId: string
+}
