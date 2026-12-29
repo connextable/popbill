@@ -1,177 +1,164 @@
 # @connextable/popbill
 
-객체 기반 입력과 타입이 지정된 응답을 제공하는 Popbill TypeScript SDK입니다. 신규 연동에 사용합니다.
+팝빌 API를 Node.js 서버에서 호출하는 TypeScript SDK입니다. **3.0**에서는 클라이언트를 한 번 만들고 필요한 업무 함수를 직접 가져옵니다. Node.js 20 이상과 ESM을 지원합니다.
 
-- [빠른 시작](#빠른-시작)
-- [설정](#클라이언트-설정)
-- [전송 함수와 호출 취소](#전송-함수와-호출-취소)
-- [서비스](#서비스)
-- [오류 처리](#응답과-오류-처리)
-
-## 요구사항
-
-- Node.js: [package.json](./package.json)의 `engines.node` 지원 범위
-- ESM 호환 TypeScript 도구
+[빠른 시작](#빠른-시작) | [서비스](#서비스) | [설정](#클라이언트-설정) | [취소와 오류 처리](#전송-함수와-호출-취소) | [웹훅](#웹훅-수신) | [2.x에서 이전](#2x에서-이전)
 
 ## 설치
 
 ```sh
-npm install @connextable/popbill
+npm install @connextable/popbill@3
 ```
 
 ## 빠른 시작
 
-테스트 회원과 공동인증서가 등록된 사업자를 준비하고, 다음 환경변수를 설정합니다.
+테스트 회원으로 등록한 사업자의 기업정보를 조회합니다. 다음 환경변수를 서버에 설정합니다. 비밀키를 브라우저 코드나 저장소에 넣지 마세요.
 
-| 환경변수             | 값               |
-| -------------------- | ---------------- |
-| `POPBILL_LINK_ID`    | 연동 아이디      |
-| `POPBILL_SECRET_KEY` | base64 비밀키    |
-| `POPBILL_USER_ID`    | 팝빌 회원 아이디 |
-| `POPBILL_CORP_NUM`   | 사업자등록번호   |
+| 환경변수             | 값                                  |
+| -------------------- | ----------------------------------- |
+| `POPBILL_LINK_ID`    | 연동 아이디                         |
+| `POPBILL_SECRET_KEY` | Base64로 인코딩된 연동 비밀키       |
+| `POPBILL_USER_ID`    | 테스트 회원 아이디                  |
+| `POPBILL_CORP_NUM`   | 회원의 사업자등록번호 10자리 문자열 |
 
 ```ts
-import { getTaxCertificateExpirationDate } from '@connextable/popbill/tax-invoice/get-tax-certificate-expiration-date'
 import { createPopbillClient } from '@connextable/popbill'
+import { getCompanyInfo } from '@connextable/popbill/common/get-company-info'
 
-const config = {
+const client = createPopbillClient({
   linkId: process.env.POPBILL_LINK_ID!,
   secretKey: process.env.POPBILL_SECRET_KEY!,
   userId: process.env.POPBILL_USER_ID!,
   isTest: true,
-}
-
-const client = createPopbillClient(config)
-
-try {
-  const { expirationDateTime } = await getTaxCertificateExpirationDate(client, {
-    businessNumber: process.env.POPBILL_CORP_NUM!,
-  })
-  console.log('인증서 만료:', expirationDateTime)
-} catch (error) {
-  console.error(error)
-}
-```
-
-서비스별 가입, 인증서, 발신번호 준비사항은 [서비스 가이드](../../docs/README.md)를 확인합니다.
-
-## 클라이언트 설정
-
-필수 값은 `linkId`, `secretKey`, `userId`입니다. 전체 타입은 `PopbillClientConfig`에서 확인합니다.
-
-| 옵션               | 기본값       | 용도                                      |
-| ------------------ | ------------ | ----------------------------------------- |
-| `isTest`           | `false`      | 테스트 환경 사용                          |
-| `useLocalTime`     | `true`       | 인증 시 로컬 UTC 시간 사용                |
-| `requestTimeoutMs` | `180000`     | HTTP 한 건의 제한시간(ms), 본문 읽기 포함 |
-| `fetch`            | 전역 `fetch` | 인증, 시간, 포인트, 업무, 파일 전송 함수  |
-| `onError`          | 없음         | 실패한 호출의 최종 오류 관찰              |
-| `acceptEncoding`   | `'gzip'`     | 요청 `Accept-Encoding` 헤더               |
-| `acceptLanguage`   | 헤더 생략    | 요청 `Accept-Language` 헤더               |
-| `useStaticIp`      | `false`      | 스태틱 IP 사용                            |
-| `useGaIp`          | `false`      | GA IP 사용                                |
-| `ipRestrictOnOff`  | `true`       | IP 제한 사용                              |
-
-`acceptLanguage`에는 `ko-KR`, `en-US` 같은 HTTP 언어 우선순위 문자열을 지정합니다. 실제 지원 언어는 서버가 결정합니다.
-
-## 전송 함수와 호출 취소
-
-빠른 시작의 `config`를 재사용해 전송 함수를 지정하고, 호출 전체에 5초 기한을 적용하는 예입니다. `fetch` 함수 본문에 프록시, 서버 접근 제한, 관측 등 애플리케이션의 정책을 적용합니다.
-
-```ts
-import { getCompanyInfo } from '@connextable/popbill/common/get-company-info'
-const clientWithTransport = createPopbillClient({
-  ...config,
-  fetch: (input, init) => fetch(input, init),
 })
 
-try {
-  const company = await getCompanyInfo(clientWithTransport, { businessNumber: process.env.POPBILL_CORP_NUM! }, { signal: AbortSignal.timeout(5000) })
-  console.log(company.companyName)
-} catch (error) {
-  console.error(error)
-}
+const businessNumber = process.env.POPBILL_CORP_NUM!
+const company = await getCompanyInfo(client, { businessNumber })
+console.log(company.companyName)
 ```
 
-모든 업무 함수는 세 번째 선택 인자로 `PopbillCallOptions`를 받습니다.
-
-| 설정 또는 상황                                      | 동작                                                                 |
-| --------------------------------------------------- | -------------------------------------------------------------------- |
-| `{ signal: controller.signal }`                     | `controller.abort(reason)`으로 인증 대기부터 응답 본문 읽기까지 중단 |
-| 이미 취소된 `signal`                                | 새 HTTP 요청을 시작하지 않음                                         |
-| 같은 인증을 기다리는 동시 호출                      | 취소를 호출별로 격리하며, 마지막 대기자가 취소되면 공유 인증도 중단  |
-| `requestTimeoutMs`                                  | HTTP 한 건의 시작부터 본문 읽기 완료까지 적용                        |
-| `AbortSignal.timeout(ms)`                           | 인증과 업무 요청을 포함한 호출 전체의 기한 지정                      |
-| signal 취소와 SDK timeout 경합                      | 먼저 발생한 중단 원인 유지                                           |
-| `useLocalTime: false`의 시간 조회 실패 또는 timeout | 로컬 UTC 시간으로 대체. 호출자 signal 취소는 대체 없이 전파          |
-
-주입한 `fetch`는 전달된 `signal`과 응답 본문 취소를 지원해야 합니다. 이를 무시하면 SDK가 실제 네트워크 중단을 보장할 수 없습니다.
+성공하면 `company.companyName`에 담긴 상호가 출력됩니다. `isTest`를 생략하면 운영 서버를 사용합니다.
 
 ## 서비스
 
-함수 하나만 쓸 때는 `@connextable/popbill/closedown/check-business-status`에서 `checkBusinessStatus`를 가져옵니다. 여러 함수를 함께 쓰려면 `@connextable/popbill/closedown`처럼 서비스 경로를 사용합니다. 모든 업무 함수가 첫 번째 인수로 같은 클라이언트를 받을 수 있습니다. [2.x → 3.0 전환 가이드](../../docs/migration/3.0.md)
+업무 함수는 `함수(client, 입력, 호출옵션?)` 형태로 호출하고 `Promise`를 반환합니다.
 
-| 구분        | 서비스                                      | 주요 기능                                             |
-| ----------- | ------------------------------------------- | ----------------------------------------------------- |
-| 공통        | `common`                                    | 회원, 담당자, 기업정보, 포인트, 결제, 환불            |
-| 전자문서    | `tax-invoice`, `cashbill`, `statement`      | 세금계산서, 현금영수증, 전자명세서의 발행, 조회, 취소 |
-| 홈택스 수집 | `home-tax-tax-invoice`, `home-tax-cashbill` | 인증, 수집, 상태, 내역, 집계                          |
-| 사업자 조회 | `closedown`, `biz-info-check`               | 휴폐업 상태와 기업정보                                |
-| 금융 조회   | `easy-fin-bank`, `account-check`            | 계좌 관리, 거래내역 수집, 예금주 성명과 실명 조회     |
-| 메시징      | `kakao`, `message`, `fax`                   | 알림톡, 친구톡, 브랜드 메시지, 문자, MMS, 팩스        |
+- **함수 한 개**를 사용하면 빠른 시작처럼 `@connextable/popbill/common/get-company-info`에서 가져옵니다.
+- **여러 함수**를 함께 쓰면 `@connextable/popbill/common`에서 이름으로 가져옵니다. Node.js에서는 해당 서비스 전체가 로드될 수 있습니다.
+- 입력과 응답 타입은 `import type`으로, 값 상수는 해당 서비스 경로에서 가져옵니다. 타입만 가져오면 런타임에 서비스 코드가 로드되지 않습니다.
 
-- **메서드, 요청 및 응답 타입:** 설치한 패키지의 타입 선언 또는 [로컬 SDK 레퍼런스](../../docs/sdk/README.md). 레퍼런스는 [문서 생성](../../docs/development.md#sdk-레퍼런스-생성) 후 열람합니다.
-- **연동 흐름 및 레거시 차이:** [서비스 가이드](../../docs/README.md). modern API는 객체 인자를 받으며 레거시 호환 별칭을 제공하지 않습니다.
-- **수집 API:** 작업 ID 저장 → 상태 조회 → 완료 상태와 성공 결과코드 확인 → 내역 조회 순서로 사용합니다. SDK는 자동 재요청이나 폴링을 하지 않습니다.
+아래 경로 앞에 `@connextable/popbill/`을 붙입니다. 패키지를 설치하면 13개 서비스의 파일이 모두 포함됩니다.
 
-## 웹훅 수신
+| 서비스            | 함수 경로 예시                             | 함수 이름                 |
+| ----------------- | ------------------------------------------ | ------------------------- |
+| 회원과 포인트     | `common/get-company-info`                  | `getCompanyInfo`          |
+| 세금계산서        | `tax-invoice/get-invoice-info`             | `getInvoiceInfo`          |
+| 현금영수증        | `cashbill/get-cashbill-info`               | `getCashbillInfo`         |
+| 전자명세서        | `statement/get-statement-info`             | `getStatementInfo`        |
+| 홈택스 세금계산서 | `home-tax-tax-invoice/search-tax-invoices` | `searchTaxInvoices`       |
+| 홈택스 현금영수증 | `home-tax-cashbill/search-cashbills`       | `searchCashbills`         |
+| 휴폐업            | `closedown/check-business-status`          | `checkBusinessStatus`     |
+| 기업정보          | `biz-info-check/get-company-info`          | `getCompanyInfo`          |
+| 계좌 거래내역     | `easy-fin-bank/search-transactions`        | `searchTransactions`      |
+| 예금주            | `account-check/check-account-holder-name`  | `checkAccountHolderName`  |
+| 카카오톡          | `kakao/get-notification-template`          | `getNotificationTemplate` |
+| 문자              | `message/send-short-message`               | `sendShortMessage`        |
+| 팩스              | `fax/get-fax-results-by-receipt`           | `getFaxResultsByReceipt`  |
 
-`@connextable/popbill/webhook`의 `createPopbillWebhookReceiver`로 별도 수신기를 만듭니다.
+`common/get-company-info`는 회원이 등록한 정보를, `biz-info-check/get-company-info`는 조회 대상 사업자의 기업정보를 반환합니다. 두 함수를 함께 쓸 때는 `import { getCompanyInfo as lookupCompany }`처럼 이름을 구분하세요.
 
-- **지원 상품:** 전자문서 3종, 홈택스 수집 2종, 카카오톡, 문자, 팩스
-- **기능:** 인증, 단건 및 대량 파싱, 타입이 있는 이벤트, 성공 응답 구성
-- **설정과 예제:** [웹훅 수신 가이드](../../docs/webhook.md)
+홈택스와 계좌 거래내역은 수집 요청 후 작업 ID를 저장합니다. 수집 상태와 결과 코드를 확인한 뒤 내역을 조회하세요. SDK가 자동으로 상태를 조회하지 않습니다.
+
+## 클라이언트 설정
+
+`createPopbillClient`는 `PopbillClientConfig`를 받습니다. `linkId`, `secretKey`, `userId`가 필수입니다. 같은 연동 설정에서는 클라이언트를 재사용하세요. 같은 사업자와 같은 권한 범위의 호출은 인증 토큰과 발급 대기를 공유합니다. 포인트 조회용 인증은 별도로 관리합니다.
+
+| 옵션               | 기본값       | 적용 범위                                                |
+| ------------------ | ------------ | -------------------------------------------------------- |
+| `isTest`           | `false`      | `true`이면 테스트 서버 사용                              |
+| `requestTimeoutMs` | `180000`     | HTTP 요청 한 건의 제한 시간(밀리초). 응답 본문 읽기 포함 |
+| `fetch`            | 전역 `fetch` | 시간 조회, 인증, 업무 요청과 파일 전송에 사용할 함수     |
+| `onError`          | 없음         | 호출마다 최종 오류를 한 번 전달받는 콜백                 |
+| `useLocalTime`     | `true`       | 인증 시 로컬 UTC 시간 사용                               |
+| `useStaticIp`      | `false`      | 고정 IP 사용                                             |
+| `useGaIp`          | `false`      | GA IP 사용                                               |
+| `ipRestrictOnOff`  | `true`       | IP 제한 사용                                             |
+| `acceptEncoding`   | `'gzip'`     | `Accept-Encoding` 헤더. `null`이면 생략                  |
+| `acceptLanguage`   | 생략         | `Accept-Language` 헤더에 사용할 언어 우선순위            |
+
+`useLocalTime: false`이면 인증 전에 서버 시간을 조회합니다. 조회 실패나 시간 초과 시 로컬 UTC 시간을 사용합니다. 호출자가 취소한 경우에는 즉시 중단합니다.
+
+## 전송 함수와 호출 취소
+
+빠른 시작에서 만든 `client`와 `businessNumber`를 사용해 회원 포인트 잔액을 조회합니다. 세 번째 인수인 `PopbillCallOptions`에 `signal`을 전달하면 인증 대기부터 응답 본문 읽기까지 호출 전체에 기한을 지정할 수 있습니다.
+
+```ts
+import { PopbillError } from '@connextable/popbill'
+import { getMemberPointBalance, type CommonBusinessInput } from '@connextable/popbill/common'
+
+const input: CommonBusinessInput = { businessNumber }
+
+try {
+  const balance = await getMemberPointBalance(client, input, { signal: AbortSignal.timeout(5000) })
+  console.log(balance.remainingPoints)
+} catch (error) {
+  if (!(error instanceof PopbillError)) throw error
+  console.error(error.operation, error.stage, error.code)
+  if (error.type === 'api_response') {
+    const { getErrorDefinition } = await import('@connextable/popbill/error-codes')
+    console.error(getErrorDefinition(error.code)?.message ?? error.message)
+  }
+}
+```
+
+이미 취소된 호출은 파일이나 네트워크에 접근하지 않습니다. 여러 호출이 인증을 기다릴 때 한 건을 취소해도 나머지 호출은 계속됩니다. 주입한 `fetch`가 취소 신호를 무시하면 SDK가 기다리기를 중단한 뒤에도 실제 전송은 이어질 수 있습니다.
+
+**HTTP 요청을 중단해도 이미 접수된 발행이나 발송이 취소되지는 않습니다.** 재전송하기 전에 문서 관리번호나 요청번호로 처리 결과를 확인하세요.
 
 ## 응답과 오류 처리
 
-오류 코드 설명이 필요하면 `@connextable/popbill/error-codes`에서 `getErrorDefinition`을 가져와 `error.code`를 전달합니다.
+서버가 새로 추가한 상태 코드, `null`과 누락된 필드는 구분해서 처리하세요. 미확정 값을 허용하는 플래그는 `=== true`와 `=== false`로 비교합니다.
 
-- **응답:** 상태 및 분류 코드는 새로운 서버 값, `null`, 누락을 보존합니다. 미확정 플래그는 `=== true`, `=== false`로 구분합니다. [응답 처리 기준](../../docs/migration/2.0.md#응답-코드와-미확정-값)
-- **실패:** Promise가 `PopbillError` 형태로 거절됩니다. `onError`에는 같은 최종 오류를 호출당 한 번 전달하며, 호출부에서도 오류를 처리해야 합니다.
-- **재시도:** SDK는 자동 재시도하지 않습니다. 취소, SDK timeout, 본문 수신 실패는 `retriable: false`이며, `true`도 안전한 재전송을 보장하지 않습니다.
+실패한 업무 함수는 `PopbillError`로 거절됩니다. `onError`를 등록해도 호출부에서 오류를 처리해야 합니다. 오류 사전은 `/error-codes`를 가져올 때 로드되며, `getErrorDefinition`은 등록되지 않은 코드에 `undefined`를 반환합니다.
 
-**HTTP 중단은 서버에 접수된 작업을 취소하지 않습니다.** 전송이나 발행이 중단되면 관리번호나 요청번호로 처리 여부를 먼저 조회합니다.
+| 필드                        | 의미                                                                                      |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| `operation`                 | 실패한 서비스와 함수 이름                                                                 |
+| `type`                      | `input_validation`, `api_response`, `http`, `network`, `timeout`, `unknown`               |
+| `stage`                     | 입력 검증 `validate_input`, 인증 `issue_token`, 업무 요청 `request_api`, 미확정 `unknown` |
+| `code`, `message`, `status` | 오류 코드와 메시지, 응답이 있는 경우 HTTP 상태                                            |
+| `abort?.source`             | 호출자 취소와 호출 기한은 `signal`, HTTP 제한 시간 초과는 `request_timeout`               |
+| `retriable`                 | 재시도 가능성. SDK가 자동으로 재시도하지 않음                                             |
 
-<details>
-<summary>오류 필드와 분류 기준</summary>
+취소, 시간 초과와 본문 수신 실패의 `retriable`은 `false`입니다. `raw`, `cause`, `abort?.reason`에는 민감한 값이 포함될 수 있으므로 로그에는 필요한 필드만 남기세요.
 
-| 필드                  | 의미                                                                                          |
-| --------------------- | --------------------------------------------------------------------------------------------- |
-| `code`, `message`     | 오류 코드와 메시지                                                                            |
-| `type`                | 입력 검증, 네트워크, timeout 등 오류 종류                                                     |
-| `stage`               | `validate_input`(입력), `issue_token`(인증), `request_api`(업무 요청), `unknown`(단계 미확정) |
-| `abort.source`        | `signal`(호출자 취소 또는 기한), `request_timeout`(SDK의 HTTP 제한시간)                       |
-| `abort.reason`, `raw` | 원래 취소 원인. 전송 함수가 던진 원본 값도 `raw`에 보존                                       |
+## 웹훅 수신
 
-| 상황                                | 분류                                                                        |
-| ----------------------------------- | --------------------------------------------------------------------------- |
-| 입력 검증 실패                      | `type: 'input_validation'`, `stage: 'validate_input'`                       |
-| 호출 전 취소 또는 응답 매핑 중 예외 | `stage: 'unknown'`                                                          |
-| 인증 또는 업무 요청 중 취소         | `issue_token` 또는 `request_api` 단계 유지                                  |
-| 전송 함수의 코드 또는 설정 오류     | `type: 'unknown'`. 숫자 코드나 객체 모양을 원격 오류로 해석하지 않음        |
-| SDK timeout                         | `type: 'timeout'`, 내부 코드 `-99999997`                                    |
-| 본문 수신 중 연결 종료              | `type: 'network'`, 내부 코드 `-99999998`. 중첩된 socket 원인도 `raw`에 보존 |
+웹훅은 발신용 클라이언트 없이 `@connextable/popbill/webhook`에서 사용할 수 있습니다. 아래 예제는 팝빌에 등록한 API 키를 `POPBILL_WEBHOOK_API_KEY`에 설정하고, 이벤트 저장이 끝난 뒤 성공 응답을 반환합니다.
 
-</details>
+```ts
+import { createPopbillWebhookReceiver, type PopbillWebhookMessage } from '@connextable/popbill/webhook'
 
-## 전자명세서
+const receiver = createPopbillWebhookReceiver({
+  authentication: { type: 'apiKey', apiKey: process.env.POPBILL_WEBHOOK_API_KEY! },
+})
 
-- [전자명세서 가이드](../../docs/services/statement.md): 문서유형 코드, 등록, 발행, 조회, 세금계산서 첨부
-- [실행 예제](../../examples/README.md#전자명세서-예제): 전체 연동 흐름
+export async function handleWebhook(request: Request, save: (message: PopbillWebhookMessage) => Promise<void>) {
+  const message = receiver.parse({ headers: request.headers, body: await request.text() })
+  await save(message)
+  const response = receiver.createSuccessResponse()
+  return new Response(response.body, response)
+}
+```
 
-## 관련 문서
+저장할 때는 `message.messageId`로 중복 수신을 확인하세요. 인증이나 파싱에 실패하면 `PopbillWebhookError`가 발생합니다.
 
-- [문서 안내와 서비스 가이드](../../docs/README.md)
-- [예제 실행](../../examples/README.md)
-- [생성 SDK 레퍼런스](../../docs/sdk/README.md)
-- [1.1 → 2.0 이전 가이드](../../docs/migration/2.0.md): 응답 코드와 플래그 타입 변경
+## 2.x에서 이전
+
+- `client.services.common.getCompanyInfo(input)`을 `getCompanyInfo(client, input)`으로 바꿉니다.
+- `PopbillClient`와 `PopbillCallOptions`는 패키지 루트에서, 업무별 타입과 값 상수는 서비스 경로에서 가져옵니다.
+- 오류는 `PopbillError`로 처리하고 코드 설명이 필요할 때만 `getErrorDefinition`을 호출합니다.
+- 세금계산서 인증서 만료 시각 `expirationDateTime`은 팝빌이 반환한 14자리 문자열입니다.
+- 콜백, 팩터리와 CommonJS 기반 연동은 별도 패키지 `@connextable/popbill-compat`에서 지원합니다.
+
+[서비스 가이드](https://github.com/connextable/popbill/blob/main/docs/README.md) | [웹훅 설정](https://github.com/connextable/popbill/blob/main/docs/webhook.md) | [실행 예제](https://github.com/connextable/popbill/blob/main/examples/README.md)
