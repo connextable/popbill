@@ -37,6 +37,7 @@ function requests(...responses: Response[]): typeof fetch {
 }
 
 afterEach(async () => {
+  vi.useRealTimers()
   await Promise.all(directories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })))
 })
 
@@ -117,24 +118,35 @@ test('keeps the package order supplied by Releaseway', async () => {
   expect(publish).not.toHaveBeenCalled()
 })
 
-test('confirms an eventually visible GitHub Packages version after publication', async () => {
+function publishWithVisibilityChecks(directory: string, statuses: number[]) {
+  vi.useFakeTimers({ fakeNodeBuiltins: true, toFake: ['Date', 'setTimeout'], now: 0 })
+  vi.setTimerTickMode('nextTimerAsync')
   const publish = vi.fn<(tarball: string, tag: string, token: string) => void>()
-  await expect(
-    mirrorGitHubPackages(
-      { packages: [target], directory: await fixture(), token },
-      {
-        fetch: requests(
-          metadata(),
-          new Response('abc'),
-          new Response(null, { status: 404 }),
-          Response.json({ latest: target.version }),
-          new Response(null, { status: 404 }),
-          githubMetadata()
-        ),
-        publish,
-      }
-    )
-  ).resolves.toEqual([{ ...target, state: 'published' }])
+  const request = requests(
+    metadata(),
+    new Response('abc'),
+    new Response(null, { status: 404 }),
+    Response.json({ latest: target.version }),
+    ...statuses.map((status) => (status === 200 ? githubMetadata() : new Response(null, { status })))
+  )
+  const result = mirrorGitHubPackages({ packages: [target], directory, token }, { fetch: request, publish })
+  return { result, publish }
+}
+
+test.each([
+  { statuses: [404, 200], elapsed: 500 },
+  { statuses: [404, 404, 200], elapsed: 1000 },
+])('confirms a GitHub Packages version visible after $elapsed ms without republishing', async ({ statuses, elapsed }) => {
+  const { result, publish } = publishWithVisibilityChecks(await fixture(), statuses)
+  await expect(result).resolves.toEqual([target])
+  expect(Date.now()).toBe(elapsed)
+  expect(publish).toHaveBeenCalledOnce()
+})
+
+test('stops after three missing GitHub Packages responses without republishing', async () => {
+  const { result, publish } = publishWithVisibilityChecks(await fixture(), [404, 404, 404])
+  await expect(result).rejects.toThrow('publication integrity could not be confirmed')
+  expect(Date.now()).toBe(1000)
   expect(publish).toHaveBeenCalledOnce()
 })
 
