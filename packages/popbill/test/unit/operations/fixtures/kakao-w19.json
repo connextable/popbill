@@ -1,0 +1,463 @@
+[
+  {
+    "name": "getBusinessChannelManagementURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/?TG=PLUSFRIEND",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "listBusinessChannels",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/ListPlusFriendID",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getSenderNumberManagementURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/?TG=SENDER",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "listSenderNumbers",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/SenderNumber",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "checkSenderNumberRegistration",
+    "input": {
+      "businessNumber": "1234567890",
+      "senderPhoneNumber": "01012345678"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/CheckSenderNumber/01012345678",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getNotificationTemplateManagementURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/?TG=TEMPLATE",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getNotificationTemplate",
+    "input": {
+      "templateCode": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/GetATSTemplate/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "listNotificationTemplates",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/ListATSTemplate",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getBrandTemplateManagementURL",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/?TG=BMS_TEMPLATE",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "getBrandTemplate",
+    "input": {
+      "templateCode": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/BMSTemplate/fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "listBrandTemplates",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/KakaoTalk/BMSTemplates",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    }
+  },
+  {
+    "name": "uploadBrandImageFromPath",
+    "input": {
+      "filePath": "__file__",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/Default",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandImageFromBinary",
+    "input": {
+      "businessNumber": "1234567890",
+      "fileName": "fixture.bin",
+      "fileData": "__bytes__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/Default",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandWideImageFromPath",
+    "input": {
+      "filePath": "__file__",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/WideImage",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandWideImageFromBinary",
+    "input": {
+      "businessNumber": "1234567890",
+      "fileName": "fixture.bin",
+      "fileData": "__bytes__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/WideImage",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandWideListMainImageFromPath",
+    "input": {
+      "filePath": "__file__",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/WideList/Main",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandWideListMainImageFromBinary",
+    "input": {
+      "businessNumber": "1234567890",
+      "fileName": "fixture.bin",
+      "fileData": "__bytes__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/WideList/Main",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandWideListImageFromPath",
+    "input": {
+      "filePaths": ["__file__"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/WideList",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandWideListImageFromBinary",
+    "input": {
+      "files": [
+        {
+          "fileName": "fixture.bin",
+          "fileData": "__bytes__"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/WideList",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandCarouselFeedImageFromPath",
+    "input": {
+      "filePaths": ["__file__"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/CarouselFeed",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandCarouselFeedImageFromBinary",
+    "input": {
+      "files": [
+        {
+          "fileName": "fixture.bin",
+          "fileData": "__bytes__"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/CarouselFeed",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandCommerceImageFromPath",
+    "input": {
+      "filePath": "__file__",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/Commerce",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandCommerceImageFromBinary",
+    "input": {
+      "businessNumber": "1234567890",
+      "fileName": "fixture.bin",
+      "fileData": "__bytes__"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/Commerce",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandCarouselCommerceImageFromPath",
+    "input": {
+      "filePaths": ["__file__"],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/CarouselCommerce",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    }
+  },
+  {
+    "name": "uploadBrandCarouselCommerceImageFromBinary",
+    "input": {
+      "files": [
+        {
+          "fileName": "fixture.bin",
+          "fileData": "__bytes__"
+        }
+      ],
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/BMS/Upload/Image/CarouselCommerce",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
+      "contentType": "multipart/form-data;charset=utf-8; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    }
+  }
+]

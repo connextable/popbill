@@ -216,3 +216,7 @@ export interface SearchKakaoMessagesRequest extends KakaoBusinessRequest {
 export interface KakaoChargeRequest extends KakaoBusinessRequest {
   messageType: string
 }
+
+export interface CheckSenderNumberRegistrationInput extends KakaoBusinessRequest {
+  senderPhoneNumber: string
+}
