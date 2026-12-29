@@ -1,15 +1,15 @@
-import { createPopbillWebhookParser, type PopbillWebhookReceiverConfig } from '@connextable/popbill-runtime'
+import { createPopbillWebhookParser, type PopbillWebhookReceiverConfig } from '@connextable/popbill-runtime/webhook'
 import { mapWebhookItem } from './mappers'
 import type { PopbillWebhookReceiver } from './types'
 
-export { PopbillWebhookError } from '@connextable/popbill-runtime'
+export { PopbillWebhookError } from '@connextable/popbill-runtime/webhook'
 export type {
   PopbillWebhookAuthentication,
   PopbillWebhookReceiverConfig,
   PopbillWebhookInput,
   PopbillWebhookSuccessResponse,
   PopbillWebhookErrorCode,
-} from '@connextable/popbill-runtime'
+} from '@connextable/popbill-runtime/webhook'
 export { PopbillWebhookTypes } from '@connextable/popbill-spec/webhook'
 export type * from './types'
 

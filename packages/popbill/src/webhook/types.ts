@@ -3,7 +3,7 @@ import type {
   PopbillWebhookSuccessResponse,
   ParsedPopbillWebhookMessage,
   ParsedPopbillWebhookItem,
-} from '@connextable/popbill-runtime'
+} from '@connextable/popbill-runtime/webhook'
 import type { ProviderBoolean, ProviderNumericCode } from '@connextable/popbill-utils'
 import type { TaxInvoiceInfo, TaxInvoiceBulkIssueSubmissionResult } from '../services/tax-invoice/types'
 import type { CashbillInfo, CashbillBulkResult } from '../services/cashbill/types'

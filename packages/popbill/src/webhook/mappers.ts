@@ -1,6 +1,6 @@
 import type * as Spec from '@connextable/popbill-spec'
 import { PopbillWebhookTypes } from '@connextable/popbill-spec/webhook'
-import { PopbillWebhookError, type ParsedPopbillWebhookItem } from '@connextable/popbill-runtime'
+import { PopbillWebhookError, type ParsedPopbillWebhookItem } from '@connextable/popbill-runtime/webhook'
 import { isRecord, optionalResponseNumber, preserveBooleanResponse, preserveNumericCode, removeUndefinedProperties } from '@connextable/popbill-utils'
 import { mapTaxInvoiceInfo } from '../services/tax-invoice/mappers/invoice-info'
 import { mapTaxInvoiceBulkIssueSubmissionResult } from '../services/tax-invoice/mappers/response'
