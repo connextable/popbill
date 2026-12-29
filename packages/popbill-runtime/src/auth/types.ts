@@ -27,10 +27,13 @@ export interface LinkhubAuthClient {
 }
 
 /** Auth-host point APIs authenticated by an issued service token. */
+export interface PointCallOptions extends RequestCallOptions {
+  beforeSend?: () => void
+}
 export interface LinkhubPointClient {
-  getBalance(token: LinkhubTokenResponse, options?: RequestCallOptions): Promise<string>
-  getPartnerBalance(token: LinkhubTokenResponse, options?: RequestCallOptions): Promise<string>
-  getPartnerURL(token: LinkhubTokenResponse, toGo: string, options?: RequestCallOptions): Promise<string>
+  getBalance(token: LinkhubTokenResponse, options?: PointCallOptions): Promise<string>
+  getPartnerBalance(token: LinkhubTokenResponse, options?: PointCallOptions): Promise<string>
+  getPartnerURL(token: LinkhubTokenResponse, toGo: string, options?: PointCallOptions): Promise<string>
 }
 
 export interface LinkhubAuthClientConfig {

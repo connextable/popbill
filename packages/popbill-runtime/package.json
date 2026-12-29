@@ -18,6 +18,18 @@
   "types": "./dist/index.d.mts",
   "exports": {
     ".": "./dist/index.mjs",
+    "./auth": {
+      "types": "./dist/auth.d.mts",
+      "import": "./dist/auth.mjs"
+    },
+    "./client": {
+      "types": "./dist/client.d.mts",
+      "import": "./dist/client.mjs"
+    },
+    "./webhook": {
+      "types": "./dist/webhook.d.mts",
+      "import": "./dist/webhook.mjs"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {

@@ -1,4 +1,4 @@
-export * from './auth'
+export * from './auth/index'
 export * from './api'
 export * from './spec-constants'
 export * from './webhook'

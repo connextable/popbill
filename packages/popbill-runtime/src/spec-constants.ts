@@ -1,4 +1,5 @@
-import * as Spec from '@connextable/popbill-spec'
+import * as Spec from '@connextable/popbill-spec/auth'
+export { PopbillAcceptLanguages, PopbillHttpMethodOverrides } from '@connextable/popbill-spec/headers'
 
 export const PopbillServiceIds = Spec.PopbillServiceIds
 
@@ -19,10 +20,6 @@ export const LinkhubApiBaseUrls = {
 } as const
 
 export const PopbillAuthBaseUrls = Spec.PopbillAuthBaseUrls
-
-export const PopbillAcceptLanguages = Spec.PopbillAcceptLanguages
-
-export const PopbillHttpMethodOverrides = Spec.PopbillHttpMethodOverrides
 
 export const PopbillLinkhubApiVersion = Spec.PopbillLinkhubApiVersion
 

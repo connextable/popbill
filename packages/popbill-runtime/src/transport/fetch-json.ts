@@ -1,4 +1,4 @@
-import { FetchRequestError, RequestAbortError, ResponseBodyError, throwIfRequestAborted, type RequestAbortInfo } from './errors'
+import { FetchRequestError, RequestAbortError, ResponseBodyError, throwIfRequestAborted, waitForRequest, type RequestAbortInfo } from './errors'
 
 export interface FetchJsonOptions {
   timeoutMs: number
@@ -92,16 +92,20 @@ async function fetchWithTimeout<T>(
     const fetchImpl = options.fetch ?? globalThis.fetch
     let response: Response
     try {
-      response = await fetchImpl(requestUrl, {
-        ...requestInit,
-        signal: abortController.signal,
-      })
+      response = await waitForRequest(
+        fetchImpl(requestUrl, {
+          ...requestInit,
+          signal: abortController.signal,
+        }),
+        abortController.signal
+      )
     } catch (error) {
       throw new FetchRequestError(error)
     }
     let body: T
     try {
-      body = await readBody(response)
+      throwIfRequestAborted(abortController.signal)
+      body = await waitForRequest(readBody(response), abortController.signal)
     } catch (error) {
       if (abortInfo) throw new RequestAbortError(abortInfo)
       throw new ResponseBodyError(error)

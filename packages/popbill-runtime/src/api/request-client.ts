@@ -30,6 +30,8 @@ export interface PopbillRequestClientConfig {
 }
 
 export interface PopbillRequestOptions {
+  /** Guard an acquired token immediately before dispatch. */
+  beforeSend?: () => void
   signal?: AbortSignal
   /** API path and query appended to apiBaseUrl; dot path segments are not allowed. */
   uri: string
@@ -111,6 +113,7 @@ export function createPopbillRequestClient(config: PopbillRequestClientConfig): 
       if (isNonBlankString(options.corpNum)) {
         const token = await getRequestToken(config.tokenProvider, options.corpNum, signal)
         requestHeaders['Authorization'] = `Bearer ${token.sessionToken}`
+        options.beforeSend?.()
       }
     } catch (error) {
       throw createStageError(isNonBlankString(options.corpNum) ? 'issue_token' : 'request_api', error)

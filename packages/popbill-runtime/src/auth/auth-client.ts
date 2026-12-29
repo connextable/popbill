@@ -26,7 +26,7 @@ export function createLinkhubAuthClient(config: Types.LinkhubAuthClientConfig): 
     timeoutMs: config.timeoutMs ?? DEFAULT_TIMEOUT_MS,
   }
 
-  function requestTokenResource<T>(token: Types.LinkhubTokenResponse, resource: string, options?: RequestCallOptions): Promise<T> {
+  function requestTokenResource<T>(token: Types.LinkhubTokenResponse, resource: string, options?: Types.PointCallOptions): Promise<T> {
     const requestClient = createLinkhubRequestClient({
       apiBaseUrl: resolveAuthBaseUrl(resolvedConfig),
       timeoutMs: resolvedConfig.timeoutMs,
@@ -36,7 +36,7 @@ export function createLinkhubAuthClient(config: Types.LinkhubAuthClientConfig): 
       fetch: resolvedConfig.fetch,
       requestContext: resolvedConfig.requestContext,
     })
-    return requestClient.requestJson<T>({ uri: `/${token.serviceId}/${resource}`, signal: options?.signal })
+    return requestClient.requestJson<T>({ uri: `/${token.serviceId}/${resource}`, signal: options?.signal, beforeSend: options?.beforeSend })
   }
 
   return {

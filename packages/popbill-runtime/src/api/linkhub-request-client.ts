@@ -30,6 +30,7 @@ export interface LinkhubRequestClientConfig {
 }
 
 export interface LinkhubRequestOptions {
+  beforeSend?: () => void
   signal?: AbortSignal
   /** API path and query appended to apiBaseUrl; dot path segments are not allowed. */
   uri: string
@@ -76,6 +77,7 @@ export function createLinkhubRequestClient(config: LinkhubRequestClientConfig): 
         throwIfRequestAborted(signal)
         const token = await getRequestToken(config.tokenProvider, config.tokenCacheKey, signal)
         requestHeaders['Authorization'] = `Bearer ${token.sessionToken}`
+        options.beforeSend?.()
       } catch (error) {
         throw createLinkhubStageError('issue_token', error)
       }
