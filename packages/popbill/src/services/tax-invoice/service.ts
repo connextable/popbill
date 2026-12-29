@@ -1,3 +1,4 @@
+import { mapTaxInvoicePdfPrintCopy } from './mappers/print-copy'
 import { invokeTaxInvoiceMethod } from './adapters/error'
 import * as documentMappers from './mappers/document'
 import * as invoiceInfoMappers from './mappers/invoice-info'
@@ -339,7 +340,7 @@ export function createTaxInvoiceService(input: CreateTaxInvoiceServiceInput): ta
           request.invoiceDocumentKeyType,
           request.invoiceManagementKey,
           input.defaultUserId,
-          documentMappers.mapTaxInvoicePdfPrintCopy(request.printCopy)
+          mapTaxInvoicePdfPrintCopy(request.printCopy)
         )
         return responseMappers.mapTaxInvoicePdfDocument(response)
       })
