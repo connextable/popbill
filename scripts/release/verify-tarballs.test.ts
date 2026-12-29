@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
-import { readJson, repoRoot, type PackageManifest } from './manifest-utils'
+import { readJson, repoRoot, verifyPackedDependencies, type PackageManifest } from './manifest-utils'
 import { inspectGraph, verifyManifest, sdk, routes } from './sdk-graph'
 import { importEntries, verifyTarballConsumerTypes, verifyTarballConsumerRuntime } from './tarball-consumer'
 
@@ -19,7 +19,7 @@ beforeAll(() => {
   if (!fs.existsSync(path.join(repoRoot, 'packages/popbill/dist/closedown/check-business-status.mjs')))
     execFileSync('pnpm', ['build'], { cwd: repoRoot })
   fs.mkdirSync(archives)
-  execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--pack-destination', archives], { cwd: repoRoot })
+  execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--silent', '--pack-destination', archives], { cwd: repoRoot })
   for (const [index, archive] of fs.readdirSync(archives).entries()) {
     const source = path.join(root, 'source-' + index)
     fs.mkdirSync(source)
@@ -55,6 +55,16 @@ test('discovers the six packed products by manifest and verifies every condition
   expect(result.stdout).toMatch(/Node checkBusinessStatus .*popbill[/\\\\]dist[/\\\\]closedown[/\\\\]check-business-status\.mjs/)
   expect(result.stdout).toMatch(/Node checkBusinessStatusService .*popbill[/\\\\]dist[/\\\\]closedown[/\\\\]index\.mjs/)
 }, 120000)
+
+test.each(['workspace:*', 'link:local', 'file:local.tgz', '0.0.0-mismatch'])('rejects an unpublishable internal dependency %s', (specifier) => {
+  const runtime = readJson<PackageManifest>(path.join(packages, sdk + '-runtime/package.json'))
+  const spec = readJson<PackageManifest>(path.join(packages, sdk + '-spec/package.json'))
+  const manifests = new Map([
+    [runtime.name, { ...runtime, dependencies: { ...runtime.dependencies, [spec.name]: specifier } }],
+    [spec.name, spec],
+  ])
+  expect(() => verifyPackedDependencies(manifests)).toThrow(`${spec.name}@${specifier}`)
+})
 
 test('fails on missing, hidden, or redirected public paths', () => {
   const manifest = readJson<PackageManifest>(path.join(sdkDir, 'package.json'))

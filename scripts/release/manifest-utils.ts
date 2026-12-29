@@ -28,6 +28,19 @@ export function assertCondition(condition: boolean, message: string): asserts co
   }
 }
 
+export function verifyPackedDependencies(manifests: ReadonlyMap<string, PackageManifest>): void {
+  // Extracting all tarballs side by side bypasses the package manager's version resolution.
+  for (const { name, dependencies } of manifests.values()) {
+    for (const [dependency, specifier] of Object.entries(dependencies ?? {})) {
+      assertCondition(!/^(workspace|link|file):/.test(specifier), `${name} ships a local dependency: ${dependency}@${specifier}`)
+      const target = manifests.get(dependency)
+      if (target) {
+        assertCondition(specifier === target.version, `${name} requires ${dependency}@${specifier}, but the packed version is ${target.version}`)
+      }
+    }
+  }
+}
+
 export function collectExportPaths(exportsField: unknown): string[] {
   const paths: string[] = []
 

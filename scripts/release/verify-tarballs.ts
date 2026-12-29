@@ -12,7 +12,7 @@ import {
   verifyTarballConsumerTypes,
   verifyTarballConsumerRuntime,
 } from './tarball-consumer'
-import { assertCondition, collectExportPaths, readJson, repoRoot } from './manifest-utils'
+import { assertCondition, collectExportPaths, readJson, repoRoot, verifyPackedDependencies } from './manifest-utils'
 import type { PackageManifest } from './manifest-utils'
 
 async function verifyPackages(tarballDirPath: string): Promise<number> {
@@ -51,6 +51,7 @@ async function verifyPackages(tarballDirPath: string): Promise<number> {
     const manifests = new Map(packages.map((pkg) => [pkg.name, pkg]))
     const names = [...isolatedNames, sdk + '-compat', sdk + '-juso']
     assertCondition(packages.length === names.length && names.every((name) => manifests.has(name)), 'Expected 6 SDK packages')
+    verifyPackedDependencies(manifests)
     const isolatedDir = fs.mkdtempSync(path.join(tmpdir(), 'popbill-isolated-'))
     try {
       for (const name of isolatedNames) {
@@ -101,7 +102,10 @@ async function main(): Promise<void> {
 
   try {
     if (providedDirectory === undefined) {
-      execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--pack-destination', tarballDirPath], { cwd: repoRoot, stdio: 'inherit' })
+      execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--silent', '--pack-destination', tarballDirPath], {
+        cwd: repoRoot,
+        stdio: 'inherit',
+      })
     }
     assertCondition(fs.existsSync(tarballDirPath), `Tarball directory does not exist: ${tarballDirPath}`)
     const packageCount = await verifyPackages(tarballDirPath)

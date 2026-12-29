@@ -44,7 +44,7 @@ GitHub Actions의 `Release`를 `main`에서 수동 실행한다. Releaseway가 G
 
 ## 검증과 발행
 
-검증 작업은 쓰기 권한 없이 버전 계획을 만들고 `pnpm check`를 실행한다. 이 명령은 빌드·타입 검사·린트·테스트·포맷 검사 후 SDK를 임시 pack해 공개 진입점·선언 파일·소비자 타입을 검사한다. 이 pack은 저장소의 원본 버전을 사용하므로 최종 태그 버전 tarball과 같은 바이트를 검사한 것은 아니다. 계획과 빌드 결과는 하나의 실행에 속한 artifact로 전달한다.
+검증 작업은 쓰기 권한 없이 버전 계획을 만들고 [개발 환경과 패키지 검사](./development.md#개발-환경)를 포함한 `pnpm check`를 실행한다. 이때 만든 tarball은 저장소의 원본 버전을 사용한다. 계획과 빌드 결과는 하나의 실행에 속한 artifact로 전달한다.
 
 발행 작업은 같은 소스 커밋을 checkout하고, 검증 작업이 반환한 정확한 artifact ID와 digest로 결과를 복원한다. Releaseway가 계획을 재개해 소스 커밋을 가리키는 annotated tag를 만들고 최종 버전·내부 의존성 반영과 검증·pack·npm 발행을 맡는다. 최종 tarball은 Releaseway가 확정한 SHA-512로 검증한다. 정책은 [`.github/npm/packages.yml`](../.github/npm/packages.yml)의 `git-tag` 버전과 `direct` 발행 모드를 따른다.
 
@@ -59,7 +59,9 @@ pnpm build
 pnpm check:packages
 ```
 
-이미 pack한 tarball을 검사하려면 `pnpm check:packages <디렉터리>`를 사용한다. 소비자 실행 검사는 현재 Node.js에서 수행하며, manifest의 Node.js 지원 범위도 확인한다.
+이미 pack한 tarball 6개를 검사하려면 `pnpm check:packages <디렉터리>`를 사용한다. 각 tarball의 `package.json`에서 로컬 의존성 경로가 남았는지, `workspace:*`가 해당 패키지의 정확한 버전으로 바뀌었는지 확인한다. 소비자 실행 검사는 현재 Node.js에서 수행하며, manifest의 Node.js 지원 범위도 확인한다.
+
+내부 의존성 버전이 맞지 않으면 해당 패키지의 변환 결과를 먼저 확인한다. 예를 들어 `pnpm --filter @connextable/popbill-runtime pack --dry-run --json`을 실행하면 파일을 만들지 않고 `manifest.dependencies`에서 패키징 후의 버전을 볼 수 있다.
 
 ## 실패 후 재실행
 
