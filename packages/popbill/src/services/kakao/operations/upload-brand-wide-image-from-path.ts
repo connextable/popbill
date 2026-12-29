@@ -1,8 +1,9 @@
 import * as map from '../mappers/response'
 import type * as Spec from '@connextable/popbill-spec'
-import { uploadImage } from '../upload'
+import { readImages } from '../read-images'
+import { upload } from '../upload'
 import type { PopbillClient, PopbillCallOptions } from '@/core/client'
-import { execute, type CallContext } from '@/core/execute'
+import { execute } from '@/core/execute'
 import type * as DTO from '../types'
 
 export function uploadBrandWideImageFromPath(
@@ -16,14 +17,15 @@ export function uploadBrandWideImageFromPath(
     'kakao.uploadBrandWideImageFromPath',
     ['member', '153', '154', '155', '156', '157', '158', '159'],
     async (context) => {
-      const userId = context.userId
-
-      const value = await requestUploadWideImage(context, request.businessNumber, request.filePath, userId)
+      const value = await upload<Spec.KakaoImageApiModel>(
+        context,
+        request.businessNumber,
+        '/BMS/Upload/Image/WideImage',
+        await readImages(context, request.businessNumber, [request.filePath]),
+        'image',
+        context.userId
+      )
       return map.image(value)
     }
   )
-}
-
-async function requestUploadWideImage(context: CallContext, corpNum: string, files: string, userId?: string): Promise<Spec.KakaoImageApiModel> {
-  return uploadImage(context, corpNum, 'WideImage', files, false, false, userId)
 }

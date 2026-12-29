@@ -1,6 +1,6 @@
 import * as map from '../mappers/response'
 import type * as Spec from '@connextable/popbill-spec'
-import { request, identifier } from '../common'
+import { request, required } from '../common'
 import type { PopbillClient, PopbillCallOptions } from '@/core/client'
 import { execute, type CallContext } from '@/core/execute'
 import type * as DTO from '../types'
@@ -30,5 +30,6 @@ async function requestCheckSenderNumber(
   key: string,
   userId?: string
 ): Promise<Spec.KakaoOperationApiResponse> {
-  return request(context, corpNum, '/KakaoTalk/CheckSenderNumber/' + identifier(key.trim(), '발신번호가 입력되지 않았습니다.'), userId)
+  required(key, '발신번호가 입력되지 않았습니다.')
+  return request(context, corpNum, '/KakaoTalk/CheckSenderNumber/' + encodeURIComponent(key.trim()), userId)
 }

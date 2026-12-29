@@ -1,3 +1,4 @@
+import { validateRecipients } from '../validation'
 import { mapButton, mapNotificationReceiver } from '../mappers/document'
 import { sendNotification } from '../notification'
 import type { PopbillClient, PopbillCallOptions } from '@/core/client'
@@ -10,6 +11,7 @@ export function sendNotificationMessage(
   options?: PopbillCallOptions
 ): Promise<DTO.KakaoReceipt> {
   return execute(client, options, 'kakao.sendNotificationMessage', ['member', '153', '154', '155', '156', '157', '158', '159'], async (context) => {
+    validateRecipients([request])
     const userId = context.userId
 
     const receiptNumber = await sendNotification(

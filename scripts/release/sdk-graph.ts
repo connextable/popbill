@@ -95,6 +95,14 @@ export function inspectGraph(cwd: string) {
     assertCondition(!all.includes('popbill-compat'), 'Compat included in ' + key)
     const catalog = entries.filter((f) => /[/\\]error-codes-[^/\\]+\.mjs$/.test(f))
     assertCondition(catalog.length === (id === 'error-codes' ? 1 : 0), 'Wrong number of error catalogs for ' + key)
+    const readsFiles = entries.some((f) => /^(?:node:)?fs(?:\/|$)/.test(f))
+    if (name && readsFiles)
+      assertCondition(
+        /-from-paths?$/.test(name) ||
+          key === './message/send-image-message' ||
+          (id === 'kakao' && /^send-(?:identical-)?friend-image-messages?$/.test(name)),
+        'Unexpected file access in ' + key
+      )
     if (id === 'webhook') {
       assertCondition(
         !/token-provider|request-client|\/auth\.mjs|\/execute-|services\/[^/]+\/operations\//.test(all),

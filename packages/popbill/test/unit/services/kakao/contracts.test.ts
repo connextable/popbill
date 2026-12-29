@@ -430,3 +430,17 @@ describe('modern Kakao client contracts', () => {
     await expect(kakao.getMessagesByReceiptNumber(client(), request)).resolves.toMatchObject({ messages: [{ fallbackResultCode: '000' }] })
   })
 })
+
+it('rejects malformed JavaScript sender, recipient and file input before I/O', async () => {
+  const fetchMock = vi.fn<typeof fetch>()
+  vi.stubGlobal('fetch', fetchMock)
+  const caller = client()
+  const invalid = { type: 'input_validation', stage: 'validate_input' }
+  await expect(kakao.checkSenderNumberRegistration(caller, { ...request, senderPhoneNumber: undefined as unknown as string })).rejects.toMatchObject(
+    invalid
+  )
+  await expect(kakao.sendNotificationMessage(caller, { ...request, receiverPhoneNumber: ' ' })).rejects.toMatchObject(invalid)
+  await expect(kakao.uploadBrandWideListImageFromBinary(caller, { ...request, files: [] })).rejects.toMatchObject(invalid)
+  await expect(kakao.uploadBrandWideListImageFromPath(caller, { ...request, filePaths: ['nonexistent', ''] })).rejects.toMatchObject(invalid)
+  expect(fetchMock).not.toHaveBeenCalled()
+})

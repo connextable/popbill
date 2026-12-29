@@ -4,7 +4,7 @@ export function validateRecipients(recipients: KakaoRecipient[]): void {
   if (
     !Array.isArray(recipients) ||
     recipients.length < 1 ||
-    recipients.some((receiver) => typeof receiver.receiverPhoneNumber !== 'string' || !receiver.receiverPhoneNumber.trim())
+    recipients.some((receiver) => typeof receiver?.receiverPhoneNumber !== 'string' || !receiver.receiverPhoneNumber.trim())
   )
     throw invalid('수신자는 1건 이상이며 수신번호가 필요합니다.')
 }
