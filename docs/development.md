@@ -22,7 +22,12 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-`pnpm check`는 CI와 릴리스 검증의 공통 명령입니다. 빌드·타입 검사·린트·테스트·포맷 검사 후 `pnpm check:packages`로 임시 pack한 SDK의 진입점·선언 파일·소비자 타입을 확인합니다. 각 검사는 `pnpm build`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm fmt:check`로 따로 실행할 수 있습니다.
+`pnpm check`는 로컬과 CI, 릴리스에서 같은 검사를 실행합니다. 빌드 전에 다음 두 가지를 확인합니다.
+
+- `pnpm permissions check`가 실패하면 `pnpm permissions list`로 어떤 패키지가 빌드 스크립트 실행이나 에이전트 스킬 설치를 요청했는지 확인합니다. 요청별로 필요성을 검토하고 [pnpm-workspace.yaml](../pnpm-workspace.yaml)의 `permissions`에 허용 여부를 기록합니다.
+- `pnpm audit engines`가 실패하면 출력에 표시된 패키지의 요구사항을 현재 Node.js 버전과 실행 플랫폼에 대조합니다.
+
+이후 `pnpm build`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm fmt:check`를 차례로 실행합니다. 마지막으로 `pnpm check:packages`가 임시로 만든 tarball에서 내부 의존성 버전, 공개 진입점, 선언 파일과 소비자 타입을 확인합니다.
 
 `pnpm test`는 패키지 발행 검사·문서 생성기·패키지 테스트를 포함합니다. `pnpm test:release`는 tarball 검사와 GitHub Packages 미러 로직을 검증합니다. 실서버 테스트는 기본적으로 건너뜁니다. 실행 조건과 플래그는 [루트 환경변수 예시](../.env.example)에 있습니다. 로컬 HTTP mock 통과와 실제 서비스 계정·권한·발행·발송 검증은 구분합니다.
 

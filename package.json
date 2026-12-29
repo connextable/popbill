@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm fmt:check && pnpm check:packages",
+    "check": "pnpm permissions check && pnpm audit engines && pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm fmt:check && pnpm check:packages",
     "build": "turbo run build",
     "lint": "turbo run lint --continue=dependencies-successful && oxlint --type-aware scripts",
     "lint:fix": "turbo run lint:fix --continue=dependencies-successful && oxlint --fix scripts",
