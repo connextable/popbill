@@ -51,6 +51,8 @@ test('discovers the six packed products by manifest and verifies every condition
   if (result.status !== 0) throw new Error(result.stderr + result.stdout.slice(-700), { cause: result.error })
   expect(result.stdout).toContain('check:packages passed (packages=6,')
   expect(result.stdout).toContain('314 ESM paths, 298 shared functions')
+  expect(result.stdout).toMatch(/Node checkBusinessStatus .*popbill[/\\\\]dist[/\\\\]closedown[/\\\\]check-business-status\.mjs/)
+  expect(result.stdout).toMatch(/Node checkBusinessStatusService .*popbill[/\\\\]dist[/\\\\]closedown[/\\\\]index\.mjs/)
 }, 120000)
 
 test('fails on missing, hidden, or redirected public paths', () => {
@@ -69,6 +71,12 @@ test('detects an unrelated operation even if a bundler could discard the import'
   const file = path.join(sdkDir, 'dist/closedown/check-business-status.mjs')
   withEdit(file, "import '../message/send-short-message.mjs'\n" + fs.readFileSync(file, 'utf8'), () => {
     expect(() => inspectGraph(root)).toThrow('Unrelated service or operation')
+  })
+})
+test('rejects an operation that cannot be attributed to its own implementation', () => {
+  const file = path.join(sdkDir, 'dist/closedown/check-business-status.mjs.map')
+  withEdit(file, JSON.stringify({ sources: [] }), () => {
+    expect(() => inspectGraph(root)).toThrow('Missing operation source for ./closedown/check-business-status')
   })
 })
 test('detects missing public declarations and any escaping through a real method', () => {

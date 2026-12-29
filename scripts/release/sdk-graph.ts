@@ -103,6 +103,12 @@ export function inspectGraph(cwd: string) {
           (id === 'kakao' && /^send-(?:identical-)?friend-image-messages?$/.test(name)),
         'Unexpected file access in ' + key
       )
+    if (name) {
+      assertCondition(
+        owners.some(([, service, operation]) => service === id && operation === name),
+        'Missing operation source for ' + key
+      )
+    }
     if (id === 'webhook') {
       assertCondition(
         !/token-provider|request-client|\/auth\.mjs|\/execute-|services\/[^/]+\/operations\//.test(all),

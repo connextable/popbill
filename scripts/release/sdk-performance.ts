@@ -62,10 +62,21 @@ export async function load(url,context,next){
  return result
 }`
 function trace(cwd: string, driver: (typeof drivers)[number], graph: Graph) {
-  const imports = driver.key === './multi' ? operations.map(([, key]) => key) : [driver.key]
+  // Node evaluates a service barrel as a whole. Bundle checks still require the named import to tree-shake.
+  const entry = driver.name.endsWith('Service') ? driver.key.slice(0, driver.key.lastIndexOf('/')) : driver.key
+  const imports = entry === './multi' ? operations.map(([, key]) => key) : [entry]
   const code = `
- import {register} from 'node:module'
- register('data:text/javascript,'+encodeURIComponent(${JSON.stringify(traceLoader)}))
+ import * as modules from 'node:module'
+ import {writeSync} from 'node:fs'
+ if (typeof modules.registerHooks === 'function') {
+   modules.registerHooks({load(url,context,next) {
+     const result=next(url,context)
+     writeSync(1,url+'\\n')
+     return result
+   }})
+ } else {
+   modules.register('data:text/javascript,'+encodeURIComponent(${JSON.stringify(traceLoader)}))
+ }
  const start=performance.now()
  for(const id of ${JSON.stringify(imports.map(specifier))})await import(id)
  console.log(performance.now()-start)
@@ -78,7 +89,7 @@ function trace(cwd: string, driver: (typeof drivers)[number], graph: Graph) {
   const allowed = new Set(imports.flatMap((k) => [...graph.closure(k)]))
   for (const file of loaded) assertCondition(isBuiltin(file) || allowed.has(file), 'Unexpected load ' + file)
   assertCondition(loaded.some((f) => graph.files.has(f)) && Number.isFinite(ms), 'Empty trace ' + driver.name)
-  graph.assertModules(driver.key, loaded)
+  graph.assertModules(entry, loaded)
   console.log(
     'Node',
     driver.name,
@@ -206,7 +217,7 @@ export async function measureSDK(cwd: string, graph: Graph, limits: Limits) {
       .reduce((sum, i) => sum + fs.statSync(path.join(i.parentPath, i.name)).size, 0)
   )
   for (const driver of drivers) {
-    if (!driver.name.endsWith('Service')) trace(cwd, driver, graph)
+    trace(cwd, driver, graph)
     const result = (sizes[driver.name] = { esbuild: 0, rolldown: 0 })
     for (const tool of ['esbuild', 'rolldown'] as const) {
       const metrics = measure(await (tool === 'esbuild' ? esbuild : roll)(cwd, driver.code), graph, driver.key)
