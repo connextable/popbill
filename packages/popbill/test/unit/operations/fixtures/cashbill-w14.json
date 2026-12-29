@@ -32,6 +32,22 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"mgtKey\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\"}"
+    },
+    "response": {
+      "confirmNum": "fixture",
+      "tradeDate": "20260101",
+      "tradeDT": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionDate": "20260101",
+      "transactedAt": "fixture",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -52,6 +68,22 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"mgtKey\":\"fixture\",\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"smssendYN\":false,\"isPartCancel\":false}"
+    },
+    "response": {
+      "confirmNum": "fixture",
+      "tradeDate": "20260101",
+      "tradeDT": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionDate": "20260101",
+      "transactedAt": "fixture",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -90,6 +122,16 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"cashbills\":[{\"mgtKey\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\"}]}"
+    },
+    "response": {
+      "receiptID": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "receiptIdentifier": "fixture"
     }
   },
   {
@@ -108,6 +150,46 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "submitID": "fixture",
+      "receiptID": "fixture",
+      "submitCount": 1,
+      "successCount": 1,
+      "failCount": 1,
+      "txState": 1,
+      "txResultCode": 1,
+      "issueResult": [
+        {
+          "code": 1,
+          "message": "fixture"
+        }
+      ],
+      "receiptDT": "fixture",
+      "txStartDT": "fixture",
+      "txEndDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "submissionIdentifier": "fixture",
+      "receiptIdentifier": "fixture",
+      "submittedCount": 1,
+      "successCount": 1,
+      "failureCount": 1,
+      "processingStateCode": 1,
+      "processingResultCode": 1,
+      "issueResults": [
+        {
+          "resultCode": 1,
+          "resultMessage": "fixture"
+        }
+      ],
+      "receivedAt": "fixture",
+      "processingStartedAt": "fixture",
+      "processingCompletedAt": "fixture"
     }
   },
   {
@@ -143,6 +225,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"mgtKey\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -163,6 +253,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"mgtKey\":\"fixture\",\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"smssendYN\":false,\"isPartCancel\":false}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -199,6 +297,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"mgtKey\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -217,6 +323,22 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "confirmNum": "fixture",
+      "tradeDate": "20260101",
+      "tradeDT": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionDate": "20260101",
+      "transactedAt": "fixture",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -235,6 +357,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -253,6 +383,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -271,6 +409,100 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "itemKey": "fixture",
+      "issueDT": "fixture",
+      "regDT": "fixture",
+      "stateMemo": "fixture",
+      "stateCode": 1,
+      "stateDT": "fixture",
+      "ntssendDT": "fixture",
+      "ntsresultDT": "fixture",
+      "ntsresultCode": "fixture",
+      "ntsresultMessage": "fixture",
+      "printYN": true,
+      "interOPYN": true,
+      "mgtKey": "fixture",
+      "tradeDT": "fixture",
+      "tradeDate": "20260101",
+      "tradeType": "승인거래",
+      "tradeUsage": "소득공제용",
+      "tradeOpt": "일반",
+      "taxationType": "과세",
+      "totalAmount": "123.40",
+      "supplyCost": "123.40",
+      "tax": "fixture",
+      "serviceFee": "fixture",
+      "franchiseCorpNum": "fixture",
+      "franchiseTaxRegID": "fixture",
+      "franchiseCorpName": "fixture",
+      "franchiseCEOName": "fixture",
+      "franchiseAddr": "fixture",
+      "franchiseTEL": "fixture",
+      "identityNum": "1234567",
+      "customerName": "fixture",
+      "itemName": "fixture",
+      "orderNumber": "1234567890",
+      "email": "test@example.invalid",
+      "hp": "fixture",
+      "smssendYN": true,
+      "orgConfirmNum": "fixture",
+      "orgTradeDate": "20260101",
+      "confirmNum": "fixture",
+      "cancelType": 1,
+      "memo": "fixture",
+      "emailSubject": "test@example.invalid"
+    },
+    "result": {
+      "managementKey": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionType": "승인거래",
+      "usageType": "소득공제용",
+      "tradeOption": "일반",
+      "taxType": "과세",
+      "merchant": {
+        "businessNumber": "fixture",
+        "taxRegistrationIdentifier": "fixture",
+        "companyName": "fixture",
+        "chiefExecutiveOfficerName": "fixture",
+        "address": "fixture",
+        "telephoneNumber": "fixture"
+      },
+      "buyer": {
+        "identificationNumber": "1234567",
+        "customerName": "fixture",
+        "emailAddress": "test@example.invalid",
+        "mobilePhoneNumber": "fixture"
+      },
+      "payment": {
+        "totalAmount": "123.40",
+        "supplyCostAmount": "123.40",
+        "taxAmount": "fixture",
+        "serviceFeeAmount": "fixture"
+      },
+      "itemName": "fixture",
+      "orderNumber": "1234567890",
+      "originalConfirmationNumber": "fixture",
+      "originalTransactionDate": "20260101",
+      "cancellationReason": 1,
+      "transactedAt": "fixture",
+      "sendTextMessage": true,
+      "transactionDate": "20260101",
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "itemKey": "fixture",
+      "stateCode": 1,
+      "stateMemo": "fixture",
+      "nationalTaxServiceResultCode": "fixture",
+      "nationalTaxServiceResultMessage": "fixture",
+      "isPrinted": true,
+      "isIssuedThroughAPI": true,
+      "registeredAt": "fixture",
+      "issuedAt": "fixture",
+      "stateChangedAt": "fixture",
+      "nationalTaxServiceSentAt": "fixture",
+      "nationalTaxServiceResultReceivedAt": "fixture"
     }
   },
   {
@@ -289,7 +521,9 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "[\"fixture\"]"
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "getCashbillDetailInfo",
@@ -307,6 +541,76 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "mgtKey": "fixture",
+      "tradeDT": "fixture",
+      "tradeDate": "20260101",
+      "tradeType": "승인거래",
+      "tradeUsage": "소득공제용",
+      "tradeOpt": "일반",
+      "taxationType": "과세",
+      "totalAmount": "123.40",
+      "supplyCost": "123.40",
+      "tax": "fixture",
+      "serviceFee": "fixture",
+      "franchiseCorpNum": "fixture",
+      "franchiseTaxRegID": "fixture",
+      "franchiseCorpName": "fixture",
+      "franchiseCEOName": "fixture",
+      "franchiseAddr": "fixture",
+      "franchiseTEL": "fixture",
+      "identityNum": "1234567",
+      "customerName": "fixture",
+      "itemName": "fixture",
+      "orderNumber": "1234567890",
+      "email": "test@example.invalid",
+      "hp": "fixture",
+      "smssendYN": true,
+      "orgConfirmNum": "fixture",
+      "orgTradeDate": "20260101",
+      "confirmNum": "fixture",
+      "cancelType": 1,
+      "memo": "fixture",
+      "emailSubject": "test@example.invalid"
+    },
+    "result": {
+      "managementKey": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionType": "승인거래",
+      "usageType": "소득공제용",
+      "tradeOption": "일반",
+      "taxType": "과세",
+      "merchant": {
+        "businessNumber": "fixture",
+        "taxRegistrationIdentifier": "fixture",
+        "companyName": "fixture",
+        "chiefExecutiveOfficerName": "fixture",
+        "address": "fixture",
+        "telephoneNumber": "fixture"
+      },
+      "buyer": {
+        "identificationNumber": "1234567",
+        "customerName": "fixture",
+        "emailAddress": "test@example.invalid",
+        "mobilePhoneNumber": "fixture"
+      },
+      "payment": {
+        "totalAmount": "123.40",
+        "supplyCostAmount": "123.40",
+        "taxAmount": "fixture",
+        "serviceFeeAmount": "fixture"
+      },
+      "itemName": "fixture",
+      "orderNumber": "1234567890",
+      "originalConfirmationNumber": "fixture",
+      "originalTransactionDate": "20260101",
+      "cancellationReason": 1,
+      "transactedAt": "fixture",
+      "sendTextMessage": true,
+      "transactionDate": "20260101",
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid"
     }
   },
   {
@@ -325,6 +629,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "itemKey": "fixture"
+    },
+    "result": {
+      "isInUse": true
     }
   },
   {
@@ -345,6 +655,26 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "operationResult": {
+        "resultCode": 1,
+        "resultMessage": "fixture"
+      },
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "cashbillSummaries": [{}]
     }
   },
   {
@@ -363,7 +693,9 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "getCashbillBoxURL",
@@ -381,6 +713,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -399,6 +737,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -417,6 +761,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -435,6 +785,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -453,6 +809,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -471,6 +833,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "[\"fixture\"]"
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -489,6 +857,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -507,6 +881,12 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -525,6 +905,17 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "unitCost": "1.23",
+      "result": "1",
+      "corpName": "fixture"
+    },
+    "result": {
+      "type": "Buffer",
+      "data": [12, 32, 91]
     }
   },
   {
@@ -544,6 +935,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"receiver\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -565,6 +964,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\",\"contents\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -585,6 +992,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -604,6 +1019,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/x-www-form-urlencoded; charset=utf-8",
       "body": "MgtKey=fixture"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -621,7 +1044,9 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "updateEmailSendSettings",
@@ -640,6 +1065,14 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -657,6 +1090,16 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "종량제"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "종량제"
     }
   },
   {
@@ -674,6 +1117,411 @@
       "scopes": ["member", "140"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40"
+    },
+    "result": {
+      "unitCost": "123.40"
+    }
+  },
+  {
+    "name": "issueCashbillImmediately#options",
+    "input": {
+      "document": {
+        "transactionType": "승인거래",
+        "managementKey": "fixture",
+        "usageType": "소득공제용",
+        "tradeOption": "일반",
+        "taxType": "과세",
+        "merchant": {
+          "businessNumber": "1234567890"
+        },
+        "buyer": {
+          "identificationNumber": "1234567890"
+        },
+        "payment": {
+          "totalAmount": "123.40",
+          "supplyCostAmount": "123.40",
+          "taxAmount": "123.40",
+          "serviceFeeAmount": "123.40"
+        },
+        "itemName": "fixture",
+        "orderNumber": "1234567890",
+        "originalConfirmationNumber": "000000000000000000000001",
+        "originalTransactionDate": "20260101",
+        "cancellationReason": 1,
+        "transactedAt": "fixture",
+        "sendTextMessage": false
+      },
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"mgtKey\":\"fixture\",\"tradeDT\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"tradeOpt\":\"일반\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\",\"itemName\":\"fixture\",\"orderNumber\":\"1234567890\",\"smssendYN\":false,\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"cancelType\":1,\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "confirmNum": "fixture",
+      "tradeDate": "20260101",
+      "tradeDT": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionDate": "20260101",
+      "transactedAt": "fixture",
+      "issuedAt": "fixture"
+    }
+  },
+  {
+    "name": "revokeCashbill#options",
+    "input": {
+      "managementKey": "fixture",
+      "businessNumber": "1234567890",
+      "partialCancellation": false,
+      "originalConfirmationNumber": "000000000000000000000001",
+      "originalTransactionDate": "20260101",
+      "sendTextMessage": false,
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "transactedAt": "fixture",
+      "cancellationReason": 1
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill",
+      "verb": "POST",
+      "override": "REVOKEISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"mgtKey\":\"fixture\",\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"smssendYN\":false,\"memo\":\"fixture\",\"isPartCancel\":false,\"cancelType\":1,\"emailSubject\":\"test@example.invalid\",\"tradeDT\":\"fixture\"}"
+    },
+    "response": {
+      "confirmNum": "fixture",
+      "tradeDate": "20260101",
+      "tradeDT": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionDate": "20260101",
+      "transactedAt": "fixture",
+      "issuedAt": "fixture"
+    }
+  },
+  {
+    "name": "submitCashbills#options",
+    "input": {
+      "submissionIdentifier": "fixture",
+      "documents": [
+        {
+          "transactionType": "승인거래",
+          "managementKey": "fixture",
+          "usageType": "소득공제용",
+          "taxType": "과세",
+          "merchant": {
+            "businessNumber": "1234567890"
+          },
+          "buyer": {
+            "identificationNumber": "1234567890"
+          },
+          "payment": {
+            "totalAmount": "123.40",
+            "supplyCostAmount": "123.40",
+            "taxAmount": "123.40",
+            "serviceFeeAmount": "123.40"
+          }
+        }
+      ],
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill",
+      "verb": "POST",
+      "override": "BULKISSUE",
+      "user": "operator",
+      "submitId": "fixture",
+      "digest": "093rWiEImtmgg3luKfluFmX/OX4=",
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"cashbills\":[{\"mgtKey\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\",\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\"}]}"
+    },
+    "response": {
+      "receiptID": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "receiptIdentifier": "fixture"
+    }
+  },
+  {
+    "name": "registerCashbill#options",
+    "input": {
+      "document": {
+        "managementKey": "fixture",
+        "transactionType": "승인거래",
+        "usageType": "소득공제용",
+        "tradeOption": "일반",
+        "taxType": "과세",
+        "merchant": {
+          "businessNumber": "1234567890"
+        },
+        "buyer": {
+          "identificationNumber": "1234567890"
+        },
+        "payment": {
+          "totalAmount": "123.40",
+          "supplyCostAmount": "123.40",
+          "taxAmount": "123.40",
+          "serviceFeeAmount": "123.40"
+        },
+        "itemName": "fixture",
+        "orderNumber": "1234567890",
+        "originalConfirmationNumber": "000000000000000000000001",
+        "originalTransactionDate": "20260101",
+        "cancellationReason": 1,
+        "transactedAt": "fixture",
+        "sendTextMessage": false
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"mgtKey\":\"fixture\",\"tradeDT\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"tradeOpt\":\"일반\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\",\"itemName\":\"fixture\",\"orderNumber\":\"1234567890\",\"smssendYN\":false,\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"cancelType\":1}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "registerCashbillRevocation#options",
+    "input": {
+      "managementKey": "fixture",
+      "businessNumber": "1234567890",
+      "partialCancellation": false,
+      "originalConfirmationNumber": "000000000000000000000001",
+      "originalTransactionDate": "20260101",
+      "sendTextMessage": false,
+      "cancellationReason": 1
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill",
+      "verb": "POST",
+      "override": "REVOKE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"mgtKey\":\"fixture\",\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"smssendYN\":false,\"isPartCancel\":false,\"cancelType\":1}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "updateCashbill#options",
+    "input": {
+      "managementKey": "fixture",
+      "document": {
+        "managementKey": "fixture",
+        "transactionType": "승인거래",
+        "usageType": "소득공제용",
+        "tradeOption": "일반",
+        "taxType": "과세",
+        "merchant": {
+          "businessNumber": "1234567890"
+        },
+        "buyer": {
+          "identificationNumber": "1234567890"
+        },
+        "payment": {
+          "totalAmount": "123.40",
+          "supplyCostAmount": "123.40",
+          "taxAmount": "123.40",
+          "serviceFeeAmount": "123.40"
+        },
+        "itemName": "fixture",
+        "orderNumber": "1234567890",
+        "originalConfirmationNumber": "000000000000000000000001",
+        "originalTransactionDate": "20260101",
+        "cancellationReason": 1,
+        "transactedAt": "fixture",
+        "sendTextMessage": false
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill/fixture",
+      "verb": "POST",
+      "override": "PATCH",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"mgtKey\":\"fixture\",\"tradeDT\":\"fixture\",\"tradeType\":\"승인거래\",\"tradeUsage\":\"소득공제용\",\"tradeOpt\":\"일반\",\"taxationType\":\"과세\",\"totalAmount\":\"123.40\",\"supplyCost\":\"123.40\",\"tax\":\"123.40\",\"serviceFee\":\"123.40\",\"franchiseCorpNum\":\"1234567890\",\"identityNum\":\"1234567890\",\"itemName\":\"fixture\",\"orderNumber\":\"1234567890\",\"smssendYN\":false,\"orgConfirmNum\":\"000000000000000000000001\",\"orgTradeDate\":\"20260101\",\"cancelType\":1}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "issueCashbill#options",
+    "input": {
+      "historyMemo": "fixture",
+      "managementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill/fixture",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "confirmNum": "fixture",
+      "tradeDate": "20260101",
+      "tradeDT": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "confirmationNumber": "fixture",
+      "transactionDate": "20260101",
+      "transactedAt": "fixture",
+      "issuedAt": "fixture"
+    }
+  },
+  {
+    "name": "cancelIssuedCashbill#options",
+    "input": {
+      "historyMemo": "fixture",
+      "managementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill/fixture",
+      "verb": "POST",
+      "override": "CANCELISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "searchCashbills#options",
+    "input": {
+      "searchDateType": "R",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCodes": ["fixture"],
+      "transactionTypes": ["N"],
+      "usageTypes": ["P"],
+      "tradeOptions": ["B"],
+      "taxTypes": ["N"],
+      "merchantTaxRegistrationIdentifiers": ["fixture"],
+      "queryText": "fixture",
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Cashbill/Search?DType=R&SDate=20260101&EDate=20260101&State=fixture&TradeType=N&TradeUsage=P&TradeOpt=B&TaxationType=N&QString=fixture&Order=A&Page=1&PerPage=1&FranchiseTaxRegID=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "140"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "operationResult": {
+        "resultCode": 1,
+        "resultMessage": "fixture"
+      },
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "cashbillSummaries": [{}]
     }
   }
 ]

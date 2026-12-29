@@ -14,6 +14,10 @@
       "scopes": [],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": "fixture",
+    "result": {
+      "isMember": false
     }
   },
   {
@@ -31,6 +35,10 @@
       "scopes": [],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": "fixture",
+    "result": {
+      "isInUse": false
     }
   },
   {
@@ -60,6 +68,14 @@
       "scopes": [],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"LinkID\":\"LINK\",\"CorpNum\":\"1234567890\",\"ID\":\"fixture\",\"Password\":\"fixture\",\"CorpName\":\"fixture\",\"CEOName\":\"fixture\",\"Addr\":\"fixture\",\"BizType\":\"fixture\",\"BizClass\":\"fixture\",\"ContactName\":\"fixture\",\"ContactTEL\":\"01012345678\",\"ContactEmail\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -78,6 +94,14 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"quitReason\":\"fixture\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -95,6 +119,20 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "corpName": "fixture",
+      "ceoname": "fixture",
+      "addr": "fixture",
+      "bizType": "fixture",
+      "bizClass": "fixture"
+    },
+    "result": {
+      "companyName": "fixture",
+      "chiefExecutiveOfficerName": "fixture",
+      "address": "fixture",
+      "businessType": "fixture",
+      "businessClass": "fixture"
     }
   },
   {
@@ -119,6 +157,14 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"corpName\":\"fixture\",\"ceoname\":\"fixture\",\"addr\":\"fixture\",\"bizType\":\"fixture\",\"bizClass\":\"fixture\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -143,6 +189,14 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"id\":\"fixture\",\"personName\":\"fixture\",\"tel\":\"01012345678\",\"email\":\"test@example.invalid\",\"password\":\"fixture\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -161,6 +215,26 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"id\":\"fixture\"}"
+    },
+    "response": {
+      "mgrYN": true,
+      "state": 1,
+      "regDT": "fixture",
+      "id": "fixture",
+      "personName": "fixture",
+      "tel": "fixture",
+      "email": "test@example.invalid",
+      "searchRole": 1
+    },
+    "result": {
+      "userId": "fixture",
+      "personName": "fixture",
+      "phoneNumber": "fixture",
+      "emailAddress": "test@example.invalid",
+      "searchRole": 1,
+      "isManager": true,
+      "stateCode": 1,
+      "registeredAt": "fixture"
     }
   },
   {
@@ -178,7 +252,23 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "id": "fixture",
+        "personName": "fixture",
+        "tel": "fixture",
+        "email": "test@example.invalid"
+      }
+    ],
+    "result": [
+      {
+        "userId": "fixture",
+        "personName": "fixture",
+        "phoneNumber": "fixture",
+        "emailAddress": "test@example.invalid"
+      }
+    ]
   },
   {
     "name": "updateContact",
@@ -201,6 +291,14 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"id\":\"fixture\",\"personName\":\"fixture\",\"tel\":\"01012345678\",\"email\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -219,6 +317,15 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "ok"
     }
   },
   {
@@ -236,6 +343,12 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -253,6 +366,12 @@
       "scopes": ["member"],
       "contentType": "",
       "body": null
+    },
+    "response": {
+      "remainPoint": 112.23
+    },
+    "result": {
+      "remainingPoints": 112.23
     }
   },
   {
@@ -270,6 +389,12 @@
       "scopes": ["member"],
       "contentType": "",
       "body": null
+    },
+    "response": {
+      "remainPoint": 112.23
+    },
+    "result": {
+      "remainingPoints": 112.23
     }
   },
   {
@@ -287,6 +412,12 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -304,6 +435,12 @@
       "scopes": ["member"],
       "contentType": "",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -323,6 +460,16 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"paymentName\":\"fixture\",\"settleCost\":\"123.40\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture",
+      "settleCode": "fixture"
+    },
+    "result": {
+      "settlementCode": "fixture",
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -341,6 +488,30 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "productType": "fixture",
+      "productName": "fixture",
+      "settleType": "fixture",
+      "settlerName": "fixture",
+      "settlerEmail": "test@example.invalid",
+      "settleCost": "123.40",
+      "settlePoint": "fixture",
+      "settleState": 1,
+      "regDT": "fixture",
+      "stateDT": "fixture"
+    },
+    "result": {
+      "productType": "fixture",
+      "productName": "fixture",
+      "paymentType": "fixture",
+      "contactName": "fixture",
+      "contactEmailAddress": "test@example.invalid",
+      "paymentAmount": "123.40",
+      "chargedPoints": "fixture",
+      "stateCode": 1,
+      "registeredAt": "fixture",
+      "stateChangedAt": "fixture"
     }
   },
   {
@@ -360,6 +531,29 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "total": 1,
+      "pageNum": 1,
+      "perPage": 10,
+      "pageCount": 1,
+      "list": [
+        {
+          "useDT": "20261231235959",
+          "amount": 7,
+          "tradeDT": "20261231235959",
+          "balance": 112
+        }
+      ]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [{}]
     }
   },
   {
@@ -377,6 +571,12 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -396,6 +596,33 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "total": 1,
+      "pageNum": 1,
+      "perPage": 10,
+      "pageCount": 1,
+      "list": [
+        {
+          "useDT": "20261231235959",
+          "amount": 7,
+          "tradeDT": "20261231235959",
+          "balance": 112
+        }
+      ]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [
+        {
+          "remainingPoints": 112
+        }
+      ]
     }
   },
   {
@@ -413,6 +640,12 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -430,6 +663,12 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "refundableBalance": "fixture"
+    },
+    "result": {
+      "refundablePoints": "fixture"
     }
   },
   {
@@ -453,6 +692,16 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"accountbank\":\"fixture\",\"accountnum\":\"1234567890\",\"accountname\":\"fixture\",\"requestpoint\":\"fixture\",\"contactname\":\"fixture\",\"tel\":\"01012345678\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture",
+      "refundCode": "fixture"
+    },
+    "result": {
+      "refundCode": "fixture",
+      "resultCode": "1",
+      "resultMessage": "fixture"
     }
   },
   {
@@ -471,6 +720,24 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "accountBank": "fixture",
+      "accountNum": "fixture",
+      "accountName": "fixture",
+      "requestPoint": "fixture",
+      "reason": "fixture",
+      "state": 1,
+      "reqDT": "fixture"
+    },
+    "result": {
+      "bankName": "fixture",
+      "accountNumber": "fixture",
+      "accountHolderName": "fixture",
+      "requestedPoints": "fixture",
+      "reason": "fixture",
+      "stateCode": 1,
+      "requestedAt": "fixture"
     }
   },
   {
@@ -488,6 +755,295 @@
       "scopes": ["member"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "total": 1,
+      "pageNum": 1,
+      "perPage": 10,
+      "pageCount": 1,
+      "list": [
+        {
+          "useDT": "20261231235959",
+          "amount": 7,
+          "tradeDT": "20261231235959",
+          "balance": 112
+        }
+      ]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [{}]
+    }
+  },
+  {
+    "name": "registerContact#options",
+    "input": {
+      "contact": {
+        "userId": "fixture",
+        "personName": "fixture",
+        "phoneNumber": "01012345678",
+        "emailAddress": "test@example.invalid",
+        "searchRole": 1,
+        "password": "fixture"
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/IDs/New",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\",\"personName\":\"fixture\",\"tel\":\"01012345678\",\"email\":\"test@example.invalid\",\"searchRole\":1,\"password\":\"fixture\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "updateContact#options",
+    "input": {
+      "contact": {
+        "userId": "fixture",
+        "personName": "fixture",
+        "phoneNumber": "01012345678",
+        "emailAddress": "test@example.invalid",
+        "searchRole": 1
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/IDs",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\",\"personName\":\"fixture\",\"tel\":\"01012345678\",\"email\":\"test@example.invalid\",\"searchRole\":1}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": "1",
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "requestPointPayment#options",
+    "input": {
+      "paymentName": "fixture",
+      "paymentAmount": "123.40",
+      "contactName": "fixture",
+      "contactEmailAddress": "test@example.invalid",
+      "notificationPhoneNumber": "01012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Payment",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"paymentName\":\"fixture\",\"settleCost\":\"123.40\",\"settlerName\":\"fixture\",\"settlerEmail\":\"test@example.invalid\",\"notifyHP\":\"01012345678\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture",
+      "settleCode": "fixture"
+    },
+    "result": {
+      "settlementCode": "fixture",
+      "resultCode": "1",
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "getPointPaymentHistory#options",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/PaymentHistory?SDate=20260101&EDate=20260101&Page=1&PerPage=1",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "code": 1,
+      "total": 1,
+      "pageNum": 1,
+      "perPage": 10,
+      "pageCount": 1,
+      "list": [
+        {
+          "useDT": "20261231235959",
+          "amount": 7,
+          "tradeDT": "20261231235959",
+          "balance": 112
+        }
+      ]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [{}]
+    }
+  },
+  {
+    "name": "getPointUseHistory#options",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/UseHistory?SDate=20260101&EDate=20260101&Order=A&Page=1&PerPage=1",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "code": 1,
+      "total": 1,
+      "pageNum": 1,
+      "perPage": 10,
+      "pageCount": 1,
+      "list": [
+        {
+          "useDT": "20261231235959",
+          "amount": 7,
+          "tradeDT": "20261231235959",
+          "balance": 112
+        }
+      ]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [
+        {
+          "remainingPoints": 112
+        }
+      ]
+    }
+  },
+  {
+    "name": "requestPointRefund#options",
+    "input": {
+      "bankName": "fixture",
+      "accountNumber": "1234567890",
+      "accountHolderName": "fixture",
+      "requestedPoints": "fixture",
+      "contactName": "fixture",
+      "phoneNumber": "01012345678",
+      "reason": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Refund",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"accountbank\":\"fixture\",\"accountnum\":\"1234567890\",\"accountname\":\"fixture\",\"requestpoint\":\"fixture\",\"contactname\":\"fixture\",\"tel\":\"01012345678\",\"reason\":\"fixture\"}"
+    },
+    "response": {
+      "code": "1",
+      "message": "fixture",
+      "refundCode": "fixture"
+    },
+    "result": {
+      "refundCode": "fixture",
+      "resultCode": "1",
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "getPointRefundHistory#options",
+    "input": {
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/RefundHistory?Page=1&PerPage=1",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "code": 1,
+      "total": 1,
+      "pageNum": 1,
+      "perPage": 10,
+      "pageCount": 1,
+      "list": [
+        {
+          "useDT": "20261231235959",
+          "amount": 7,
+          "tradeDT": "20261231235959",
+          "balance": 112
+        }
+      ]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [{}]
     }
   }
 ]

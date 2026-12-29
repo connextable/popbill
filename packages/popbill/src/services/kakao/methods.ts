@@ -1,4 +1,3 @@
-import type { KakaoService } from './types'
 export const KAKAO_METHODS = [
   // 채널관리
   'getBusinessChannelManagementURL',
@@ -60,4 +59,4 @@ export const KAKAO_METHODS = [
   // 과금정보
   'getMessageUnitCost',
   'getMessageChargeInfo',
-] as const satisfies readonly (keyof KakaoService)[]
+] as const

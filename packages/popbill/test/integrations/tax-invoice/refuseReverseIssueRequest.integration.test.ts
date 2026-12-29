@@ -1,3 +1,4 @@
+import { refuseReverseIssueRequest } from '@/services/tax-invoice'
 import { createTaxInvoiceIntegrationClient, describeTaxInvoiceIntegration, getTaxInvoiceIntegrationEnv } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,10 +8,10 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: refuseReverseIss
     async () => {
       const context = testkit.createTaxInvoiceMethodContext()
       const keys = await testkit.createReverseRequestedInvoice(context, 'RRF')
-      const supplierService = createTaxInvoiceIntegrationClient(context.env.counterpartUserId).services.taxInvoice
+      const supplierClient = createTaxInvoiceIntegrationClient(context.env.counterpartUserId)
 
       testkit.expectApiSuccess(
-        await supplierService.refuseReverseIssueRequest({
+        await refuseReverseIssueRequest(supplierClient, {
           businessNumber: context.env.counterpartCorpNum,
           invoiceDocumentKeyType: 'SELL',
           invoiceManagementKey: keys.refuseManagementKey,

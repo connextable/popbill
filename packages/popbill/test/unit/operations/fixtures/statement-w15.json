@@ -17,6 +17,18 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"itemCode\":121}"
+    },
+    "response": {
+      "invoiceNum": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "documentNumber": "fixture",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -37,6 +49,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"itemCode\":121}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -59,6 +79,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"itemCode\":121}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -78,6 +106,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -97,6 +133,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -116,6 +160,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -135,6 +187,58 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "itemCode": 121,
+      "itemKey": "fixture",
+      "invoiceNum": "fixture",
+      "mgtKey": "fixture",
+      "taxType": "과세",
+      "writeDate": "20260101",
+      "regDT": "fixture",
+      "senderCorpName": "fixture",
+      "senderCorpNum": "fixture",
+      "senderPrintYN": true,
+      "receiverCorpName": "fixture",
+      "receiverCorpNum": "fixture",
+      "receiverPrintYN": true,
+      "supplyCostTotal": "123.40",
+      "taxTotal": "123.40",
+      "purposeType": "영수",
+      "issueDT": "fixture",
+      "stateCode": 1,
+      "stateDT": "fixture",
+      "stateMemo": "fixture",
+      "openYN": true,
+      "openDT": "fixture"
+    },
+    "result": {
+      "documentTypeCode": 121,
+      "itemKey": "fixture",
+      "documentNumber": "fixture",
+      "managementKey": "fixture",
+      "taxType": "과세",
+      "purposeType": "영수",
+      "sender": {
+        "businessNumber": "fixture",
+        "companyName": "fixture",
+        "printEnabled": true
+      },
+      "receiver": {
+        "businessNumber": "fixture",
+        "companyName": "fixture",
+        "printEnabled": true
+      },
+      "totalSupplyCostAmount": "123.40",
+      "totalTaxAmount": "123.40",
+      "stateCode": 1,
+      "stateMemo": "fixture",
+      "isOpen": true,
+      "writtenDate": "20260101",
+      "registeredAt": "fixture",
+      "issuedAt": "fixture",
+      "stateChangedAt": "fixture",
+      "openedAt": "fixture"
     }
   },
   {
@@ -154,7 +258,9 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "[\"fixture\"]"
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "getStatementDetailInfo",
@@ -173,6 +279,118 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "itemCode": 121,
+      "mgtKey": "fixture",
+      "invoiceNum": "fixture",
+      "formCode": "fixture",
+      "writeDate": "20260101",
+      "taxType": "과세",
+      "purposeType": "영수",
+      "serialNum": "fixture",
+      "taxTotal": "123.40",
+      "supplyCostTotal": "123.40",
+      "totalAmount": "123.40",
+      "remark1": "fixture",
+      "remark2": "fixture",
+      "remark3": "fixture",
+      "senderCorpNum": "fixture",
+      "senderTaxRegID": "fixture",
+      "senderCorpName": "fixture",
+      "senderCEOName": "fixture",
+      "senderAddr": "fixture",
+      "senderBizType": "fixture",
+      "senderBizClass": "fixture",
+      "senderContactName": "fixture",
+      "senderDeptName": "fixture",
+      "senderTEL": "fixture",
+      "senderHP": "fixture",
+      "senderEmail": "test@example.invalid",
+      "senderFAX": "fixture",
+      "receiverCorpNum": "fixture",
+      "receiverTaxRegID": "fixture",
+      "receiverCorpName": "fixture",
+      "receiverCEOName": "fixture",
+      "receiverAddr": "fixture",
+      "receiverBizType": "fixture",
+      "receiverBizClass": "fixture",
+      "receiverContactName": "fixture",
+      "receiverDeptName": "fixture",
+      "receiverTEL": "fixture",
+      "receiverHP": "fixture",
+      "receiverEmail": "test@example.invalid",
+      "receiverFAX": "fixture",
+      "businessLicenseYN": true,
+      "bankBookYN": true,
+      "smssendYN": true,
+      "autoAcceptYN": true,
+      "faxsendYN": true,
+      "propertyBag": {},
+      "detailList": [
+        {
+          "serialNum": 1
+        }
+      ]
+    },
+    "result": {
+      "documentTypeCode": 121,
+      "managementKey": "fixture",
+      "documentNumber": "fixture",
+      "documentSerialNumber": "fixture",
+      "formCode": "fixture",
+      "writtenDate": "20260101",
+      "taxType": "과세",
+      "purposeType": "영수",
+      "sender": {
+        "businessNumber": "fixture",
+        "taxRegistrationIdentifier": "fixture",
+        "companyName": "fixture",
+        "chiefExecutiveOfficerName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessClass": "fixture",
+        "departmentName": "fixture",
+        "contactName": "fixture",
+        "telephoneNumber": "fixture",
+        "mobilePhoneNumber": "fixture",
+        "emailAddress": "test@example.invalid",
+        "faxNumber": "fixture"
+      },
+      "receiver": {
+        "businessNumber": "fixture",
+        "taxRegistrationIdentifier": "fixture",
+        "companyName": "fixture",
+        "chiefExecutiveOfficerName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessClass": "fixture",
+        "departmentName": "fixture",
+        "contactName": "fixture",
+        "telephoneNumber": "fixture",
+        "mobilePhoneNumber": "fixture",
+        "emailAddress": "test@example.invalid",
+        "faxNumber": "fixture"
+      },
+      "paymentSummary": {
+        "totalSupplyCostAmount": "123.40",
+        "totalTaxAmount": "123.40",
+        "totalAmount": "123.40"
+      },
+      "lineItems": [
+        {
+          "lineNumber": 1
+        }
+      ],
+      "remarkOne": "fixture",
+      "remarkTwo": "fixture",
+      "remarkThree": "fixture",
+      "propertyBag": {},
+      "includeBusinessLicenseImage": true,
+      "includeBankBookImage": true,
+      "sendTextMessage": true,
+      "autoAcceptEnabled": true,
+      "sendFAXEnabled": true
     }
   },
   {
@@ -192,6 +410,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "itemKey": "fixture"
+    },
+    "result": {
+      "isInUse": true
     }
   },
   {
@@ -212,6 +436,26 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "operationResult": {
+        "resultCode": 1,
+        "resultMessage": "fixture"
+      },
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "statementSummaries": [{}]
     }
   },
   {
@@ -231,7 +475,9 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "getStatementBoxURL",
@@ -249,6 +495,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -268,6 +520,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -287,6 +545,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -306,6 +570,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -325,6 +595,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -344,6 +620,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "[\"fixture\"]"
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -363,6 +645,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -380,6 +668,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -401,6 +695,17 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"DisplayName\":\"fixture\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"Filedata\"; filename=\"fixture\"\r\nContent-Type: Application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "unitCost": "1.23",
+      "result": "1",
+      "corpName": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "ok"
     }
   },
   {
@@ -422,6 +727,17 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"Filedata\"; filename=\"fixture.bin\"\r\nContent-Type: Application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "unitCost": "1.23",
+      "result": "1",
+      "corpName": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "ok"
     }
   },
   {
@@ -442,6 +758,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -461,7 +785,9 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "resendStatementEmail",
@@ -481,6 +807,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"receiver\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -503,6 +837,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\",\"contents\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -524,6 +866,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -546,6 +896,12 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"itemCode\":121,\"sendNum\":\"01012345678\",\"receiveNum\":\"01012345678\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -567,6 +923,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"ItemCode\":121,\"MgtKey\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -588,6 +952,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"ItemCode\":121,\"MgtKey\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -605,7 +977,9 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "updateEmailSendSettings",
@@ -624,6 +998,14 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -642,6 +1024,16 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "종량제"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "종량제"
     }
   },
   {
@@ -660,6 +1052,319 @@
       "scopes": ["member", "121", "122", "123", "124", "125", "126"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40"
+    },
+    "result": {
+      "unitCost": "123.40"
+    }
+  },
+  {
+    "name": "issueStatementImmediately#options",
+    "input": {
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "document": {
+        "documentTypeCode": 121,
+        "managementKey": "fixture",
+        "documentSerialNumber": "1234567890",
+        "formCode": "fixture",
+        "writtenDate": "20260101",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "sender": {},
+        "receiver": {},
+        "paymentSummary": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "propertyBag": {},
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false,
+        "sendTextMessage": false
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121,\"mgtKey\":\"fixture\",\"formCode\":\"fixture\",\"writeDate\":\"20260101\",\"taxType\":\"과세\",\"purposeType\":\"영수\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"smssendYN\":false,\"propertyBag\":{},\"detailList\":[{\"serialNum\":1}],\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "invoiceNum": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "documentNumber": "fixture",
+      "issuedAt": "fixture"
+    }
+  },
+  {
+    "name": "registerStatement#options",
+    "input": {
+      "document": {
+        "documentTypeCode": 121,
+        "managementKey": "fixture",
+        "documentSerialNumber": "1234567890",
+        "formCode": "fixture",
+        "writtenDate": "20260101",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "sender": {},
+        "receiver": {},
+        "paymentSummary": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "propertyBag": {},
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false,
+        "sendTextMessage": false
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121,\"mgtKey\":\"fixture\",\"formCode\":\"fixture\",\"writeDate\":\"20260101\",\"taxType\":\"과세\",\"purposeType\":\"영수\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"smssendYN\":false,\"propertyBag\":{},\"detailList\":[{\"serialNum\":1}]}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "updateStatement#options",
+    "input": {
+      "document": {
+        "documentTypeCode": 121,
+        "managementKey": "fixture",
+        "documentSerialNumber": "1234567890",
+        "formCode": "fixture",
+        "writtenDate": "20260101",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "sender": {},
+        "receiver": {},
+        "paymentSummary": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "propertyBag": {},
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false,
+        "sendTextMessage": false
+      },
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "PATCH",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121,\"mgtKey\":\"fixture\",\"formCode\":\"fixture\",\"writeDate\":\"20260101\",\"taxType\":\"과세\",\"purposeType\":\"영수\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"smssendYN\":false,\"propertyBag\":{},\"detailList\":[{\"serialNum\":1}]}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "issueStatement#options",
+    "input": {
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "cancelIssuedStatement#options",
+    "input": {
+      "historyMemo": "fixture",
+      "managementKey": "fixture",
+      "documentTypeCode": 121,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/121/fixture",
+      "verb": "POST",
+      "override": "CANCEL",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "searchStatements#options",
+    "input": {
+      "searchDateType": "R",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCodes": ["300"],
+      "documentTypeCodes": [121],
+      "queryText": "fixture",
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement/Search?DType=R&SDate=20260101&EDate=20260101&State=300&ItemCode=121&Order=A&Page=1&PerPage=1&QString=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "operationResult": {
+        "resultCode": 1,
+        "resultMessage": "fixture"
+      },
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "statementSummaries": [{}]
+    }
+  },
+  {
+    "name": "sendStatementFAX#options",
+    "input": {
+      "senderPhoneNumber": "01012345678",
+      "receiverPhoneNumber": "01012345678",
+      "document": {
+        "documentTypeCode": 121,
+        "managementKey": "fixture",
+        "documentSerialNumber": "1234567890",
+        "formCode": "fixture",
+        "writtenDate": "20260101",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "sender": {},
+        "receiver": {},
+        "paymentSummary": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "propertyBag": {},
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false,
+        "sendTextMessage": false
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Statement",
+      "verb": "POST",
+      "override": "FAX",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "121", "122", "123", "124", "125", "126"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"itemCode\":121,\"mgtKey\":\"fixture\",\"formCode\":\"fixture\",\"writeDate\":\"20260101\",\"taxType\":\"과세\",\"purposeType\":\"영수\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"smssendYN\":false,\"propertyBag\":{},\"detailList\":[{\"serialNum\":1}],\"sendNum\":\"01012345678\",\"receiveNum\":\"01012345678\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   }
 ]

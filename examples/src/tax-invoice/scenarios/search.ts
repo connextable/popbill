@@ -1,3 +1,4 @@
+import { searchInvoices, getTaxInvoiceBoxURL } from '@connextable/popbill/tax-invoice'
 import {
   TaxInvoiceCloseDownStateCodes,
   TaxInvoiceDateType,
@@ -31,7 +32,7 @@ export const searchScenario: ScenarioDefinition = {
       closeDownStateCodes: [TaxInvoiceCloseDownStateCodes.NotRegistered],
     }
 
-    await runner.run('searchInvoices', searchInput, () => context.service.searchInvoices(searchInput), summarizeSearchResult)
+    await runner.run('searchInvoices', searchInput, () => searchInvoices(context.client, searchInput), summarizeSearchResult)
 
     await runner.run(
       'getTaxInvoiceBoxURL',
@@ -40,7 +41,7 @@ export const searchScenario: ScenarioDefinition = {
         taxInvoiceBoxScope: 'TBOX',
       },
       () =>
-        context.service.getTaxInvoiceBoxURL({
+        getTaxInvoiceBoxURL(context.client, {
           businessNumber: context.businessNumber,
           taxInvoiceBoxScope: 'TBOX',
         }),

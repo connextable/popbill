@@ -2,7 +2,7 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/README.md#수집조회-예제) · [API 레퍼런스](../sdk/popbill/easy-fin-bank/index.md)
 
-`client.services.easyFinBank`에서 계좌를 등록하고 거래내역을 수집·조회합니다. 먼저 [modern SDK 설정](../../packages/popbill/README.md)을 마칩니다. 수집할 계좌는 팝빌에 등록되어 있어야 하며, 실행 예제는 테스트 환경의 등록 계좌를 사용합니다. 계좌 등록·정액제 신청은 포인트 차감을 동반할 수 있습니다.
+`@connextable/popbill/easy-fin-bank`에서 계좌를 등록하고 거래내역을 수집·조회합니다. 먼저 [modern SDK 설정](../../packages/popbill/README.md)을 마칩니다. 수집할 계좌는 팝빌에 등록되어 있어야 하며, 실행 예제는 테스트 환경의 등록 계좌를 사용합니다. 계좌 등록·정액제 신청은 포인트 차감을 동반할 수 있습니다.
 
 ## 수집 흐름
 

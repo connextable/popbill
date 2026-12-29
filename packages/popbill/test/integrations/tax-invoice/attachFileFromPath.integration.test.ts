@@ -1,3 +1,4 @@
+import { attachFileFromPath } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -8,7 +9,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: attachFileFromPa
     const filePath = await testkit.createTempFilePath('path')
 
     testkit.expectApiSuccess(
-      await context.service.attachFileFromPath({
+      await attachFileFromPath(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

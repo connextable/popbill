@@ -4,6 +4,8 @@ Popbill 전자문서, 메시징, 사업자 및 금융 조회와 JusoLink 주소�
 
 ## 빠른 시작
 
+SDK 3.0은 루트에서 클라이언트를 만들고 업무 함수는 필요한 경로에서 가져옵니다. [2.x → 3.0 전환 가이드](./docs/migration/3.0.md)
+
 - 실행 환경: ESM. Node.js 지원 범위는 [SDK의 `engines.node`](./packages/popbill/package.json)를 확인합니다.
 - 사전 준비: Popbill 연동 아이디, 비밀키와 테스트 회원 계정. 아래 예제는 공동인증서가 등록된 사업자로 실행합니다.
 
@@ -21,6 +23,7 @@ npm install @connextable/popbill
 ### 호출
 
 ```ts
+import { getTaxCertificateExpirationDate } from '@connextable/popbill/tax-invoice/get-tax-certificate-expiration-date'
 import { createPopbillClient } from '@connextable/popbill'
 
 const client = createPopbillClient({
@@ -31,7 +34,7 @@ const client = createPopbillClient({
 })
 
 try {
-  const { expirationDateTime } = await client.services.taxInvoice.getTaxCertificateExpirationDate({
+  const { expirationDateTime } = await getTaxCertificateExpirationDate(client, {
     businessNumber: process.env.POPBILL_CORP_NUM!,
   })
   console.log('인증서 만료:', expirationDateTime)
@@ -57,7 +60,7 @@ try {
 - **홈택스 수집:** 세금계산서, 현금영수증
 - **조회:** 휴폐업, 기업정보, 계좌 거래내역, 예금주
 - **메시징:** 카카오톡(알림톡, 친구톡, 브랜드 메시지), 문자, 팩스
-- **회원과 포인트:** 회원, 담당자, 포인트, 결제, 환불을 `client.services.common`에서 이용
+- **회원과 포인트:** 회원, 담당자, 포인트, 결제, 환불을 `@connextable/popbill/common`에서 이용
 
 메서드와 사용법은 [modern SDK](./packages/popbill/README.md#서비스), [레거시 호환 SDK](./packages/popbill-compat/README.md#지원-서비스), 연동 흐름은 [문서 안내](./docs/README.md)를 확인합니다.
 

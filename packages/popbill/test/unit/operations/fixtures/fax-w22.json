@@ -14,6 +14,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "url": "https://example.invalid/"
     }
   },
   {
@@ -31,7 +37,21 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "number": "1234567890",
+        "representYN": true,
+        "state": 1
+      }
+    ],
+    "result": [
+      {
+        "phoneNumber": "1234567890",
+        "isRepresentative": true,
+        "stateCode": 1
+      }
+    ]
   },
   {
     "name": "checkSenderNumber",
@@ -49,6 +69,14 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -73,6 +101,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "multipart/form-data; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"fCnt\":1}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "0001"
+    },
+    "result": {
+      "receiptNumber": "0001"
     }
   },
   {
@@ -102,6 +136,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "multipart/form-data; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"fCnt\":1}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "0001"
+    },
+    "result": {
+      "receiptNumber": "0001"
     }
   },
   {
@@ -120,6 +160,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -138,6 +184,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -156,6 +208,14 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -174,6 +234,14 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -192,7 +260,17 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "state": 1
+      }
+    ],
+    "result": [
+      {
+        "stateCode": 1
+      }
+    ]
   },
   {
     "name": "getFaxResultsByRequest",
@@ -210,7 +288,17 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "state": 1
+      }
+    ],
+    "result": [
+      {
+        "stateCode": 1
+      }
+    ]
   },
   {
     "name": "searchFaxes",
@@ -229,6 +317,32 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [
+        {
+          "state": 1
+        }
+      ],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [
+        {
+          "stateCode": 1
+        }
+      ]
     }
   },
   {
@@ -246,6 +360,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "url": "https://example.invalid/"
     }
   },
   {
@@ -264,6 +384,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "url": "https://example.invalid/"
     }
   },
   {
@@ -281,6 +407,12 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40"
+    },
+    "result": {
+      "unitCost": "123.40"
     }
   },
   {
@@ -298,6 +430,211 @@
       "scopes": ["member", "160", "161"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    }
+  },
+  {
+    "name": "sendFaxFromPaths#options",
+    "input": {
+      "filePaths": ["__file__"],
+      "requestNumber": "1234567890",
+      "senderPhoneNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "phoneNumber": "01012345678"
+        }
+      ],
+      "title": "fixture",
+      "isAdvertisement": false,
+      "scheduledAt": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"fCnt\":1,\"title\":\"fixture\",\"adsYN\":false,\"sndDT\":\"fixture\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "0001"
+    },
+    "result": {
+      "receiptNumber": "0001"
+    }
+  },
+  {
+    "name": "sendFaxFromBinary#options",
+    "input": {
+      "files": [
+        {
+          "fileName": "fixture.bin",
+          "fileData": "__bytes__"
+        }
+      ],
+      "requestNumber": "1234567890",
+      "senderPhoneNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "phoneNumber": "01012345678"
+        }
+      ],
+      "title": "fixture",
+      "isAdvertisement": false,
+      "scheduledAt": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"fCnt\":1,\"title\":\"fixture\",\"adsYN\":false,\"sndDT\":\"fixture\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "0001"
+    },
+    "result": {
+      "receiptNumber": "0001"
+    }
+  },
+  {
+    "name": "resendFaxByReceipt#options",
+    "input": {
+      "receiptNumber": "1234567890",
+      "businessNumber": "1234567890",
+      "newRequestNumber": "1234567890",
+      "senderPhoneNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "phoneNumber": "01012345678"
+        }
+      ],
+      "title": "fixture",
+      "scheduledAt": "fixture"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"title\":\"fixture\",\"sndDT\":\"fixture\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
+    }
+  },
+  {
+    "name": "resendFaxByRequest#options",
+    "input": {
+      "requestNumber": "1234567890",
+      "businessNumber": "1234567890",
+      "newRequestNumber": "1234567890",
+      "senderPhoneNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "phoneNumber": "01012345678"
+        }
+      ],
+      "title": "fixture",
+      "scheduledAt": "fixture"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Resend/1234567890",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"rcvs\":[{\"rcv\":\"01012345678\"}],\"title\":\"fixture\",\"sndDT\":\"fixture\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
+    }
+  },
+  {
+    "name": "searchFaxes#options",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCodes": ["fixture"],
+      "scheduledOnly": false,
+      "currentUserOnly": false,
+      "queryText": "fixture",
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/FAX/Search?SDate=20260101&EDate=20260101&State=fixture&ReserveYN=0&SenderOnly=0&Order=A&Page=1&PerPage=1&QString=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "160", "161"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [
+        {
+          "state": 1
+        }
+      ],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [
+        {
+          "stateCode": 1
+        }
+      ]
     }
   }
 ]

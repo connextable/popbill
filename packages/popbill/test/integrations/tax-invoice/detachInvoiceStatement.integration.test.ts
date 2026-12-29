@@ -1,3 +1,4 @@
+import { attachInvoiceStatement, detachInvoiceStatement } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: detachInvoiceSta
     const managementKey = await testkit.createDraftInvoice(context, 'DST')
 
     testkit.expectApiSuccess(
-      await context.service.attachInvoiceStatement({
+      await attachInvoiceStatement(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,
@@ -17,7 +18,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: detachInvoiceSta
     )
 
     testkit.expectApiSuccess(
-      await context.service.detachInvoiceStatement({
+      await detachInvoiceStatement(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

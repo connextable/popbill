@@ -1,3 +1,12 @@
+import {
+  getInvoiceInfo,
+  getInvoicesInfo,
+  getInvoiceDetailInfo,
+  checkInvoiceManagementKeyInUse,
+  getInvoiceXML,
+  searchInvoices,
+  getInvoiceLogs,
+} from '@connextable/popbill/tax-invoice'
 import type { MethodDefinition } from './types.ts'
 import { createDocumentRequest, createSearchInput, prepareDraftInvoiceKey } from './helpers.ts'
 import {
@@ -19,7 +28,7 @@ export const INQUIRY_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoiceInfo', input, () => context.service.getInvoiceInfo(input), summarizeInvoiceInfo)
+      await runner.run('getInvoiceInfo', input, () => getInvoiceInfo(context.client, input), summarizeInvoiceInfo)
     },
   },
 
@@ -36,7 +45,7 @@ export const INQUIRY_METHODS = {
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKeys: [managementKey],
       }
-      await runner.run('getInvoicesInfo', input, () => context.service.getInvoicesInfo(input), summarizeArrayLength)
+      await runner.run('getInvoicesInfo', input, () => getInvoicesInfo(context.client, input), summarizeArrayLength)
     },
   },
 
@@ -49,7 +58,7 @@ export const INQUIRY_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoiceDetailInfo', input, () => context.service.getInvoiceDetailInfo(input), summarizeDocumentOutput)
+      await runner.run('getInvoiceDetailInfo', input, () => getInvoiceDetailInfo(context.client, input), summarizeDocumentOutput)
     },
   },
 
@@ -62,7 +71,7 @@ export const INQUIRY_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('checkInvoiceManagementKeyInUse', input, () => context.service.checkInvoiceManagementKeyInUse(input), summarizeKeyUsage)
+      await runner.run('checkInvoiceManagementKeyInUse', input, () => checkInvoiceManagementKeyInUse(context.client, input), summarizeKeyUsage)
     },
   },
 
@@ -75,7 +84,7 @@ export const INQUIRY_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoiceXML', input, () => context.service.getInvoiceXML(input), summarizeXmlOutput)
+      await runner.run('getInvoiceXML', input, () => getInvoiceXML(context.client, input), summarizeXmlOutput)
     },
   },
 
@@ -83,7 +92,7 @@ export const INQUIRY_METHODS = {
     description: '문서 검색',
     async run(context, runner) {
       const input = createSearchInput(context)
-      await runner.run('searchInvoices', input, () => context.service.searchInvoices(input), summarizeSearchResult)
+      await runner.run('searchInvoices', input, () => searchInvoices(context.client, input), summarizeSearchResult)
     },
   },
 
@@ -96,7 +105,7 @@ export const INQUIRY_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoiceLogs', input, () => context.service.getInvoiceLogs(input), summarizeArrayLength)
+      await runner.run('getInvoiceLogs', input, () => getInvoiceLogs(context.client, input), summarizeArrayLength)
     },
   },
 } as const satisfies Record<string, MethodDefinition>

@@ -14,6 +14,12 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "fixture"
+    },
+    "result": {
+      "accessUrl": "fixture"
     }
   },
   {
@@ -35,6 +41,14 @@
       "scopes": ["member", "110"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"DisplayName\":\"fixture\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"Filedata\"; filename=\"fixture\"\r\nContent-Type: Application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -56,6 +70,14 @@
       "scopes": ["member", "110"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"Filedata\"; filename=\"fixture.bin\"\r\nContent-Type: Application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -76,6 +98,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -95,7 +125,9 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "resendInvoiceEmail",
@@ -115,6 +147,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"receiver\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -137,6 +177,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\",\"contents\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -158,6 +206,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"sender\":\"01012345678\",\"receiver\":\"01012345678\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -179,6 +235,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"ItemCode\":121,\"MgtKey\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -200,6 +264,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"ItemCode\":121,\"MgtKey\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -220,6 +292,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/x-www-form-urlencoded; charset=utf-8",
       "body": "MgtKey=fixture"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -237,7 +317,9 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "updateEmailSendSettings",
@@ -256,6 +338,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -273,6 +363,12 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "sendToNTS": "fixture"
+    },
+    "result": {
+      "sendToNationalTaxServiceEnabled": "fixture"
     }
   },
   {
@@ -290,6 +386,10 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {},
+    "result": {
+      "publicKeys": {}
     }
   },
   {
@@ -307,6 +407,12 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "fixture"
+    },
+    "result": {
+      "accessUrl": "fixture"
     }
   },
   {
@@ -324,6 +430,12 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "certificateExpiration": "20261231235959"
+    },
+    "result": {
+      "expirationDateTime": "20261231235959"
     }
   },
   {
@@ -341,6 +453,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -358,6 +478,27 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "regDT": "fixture",
+      "expireDT": "fixture",
+      "issuerDN": "fixture",
+      "subjectDN": "fixture",
+      "issuerName": "fixture",
+      "OID": "fixture",
+      "oid": "fixture",
+      "regContactName": "fixture",
+      "regContactID": "fixture"
+    },
+    "result": {
+      "issuerDistinguishedName": "fixture",
+      "subjectDistinguishedName": "fixture",
+      "issuerName": "fixture",
+      "policyObjectIdentifier": "fixture",
+      "registeredContactIdentifier": "fixture",
+      "registeredContactName": "fixture",
+      "registeredAt": "fixture",
+      "expiredAt": "fixture"
     }
   },
   {
@@ -375,6 +516,16 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
     }
   },
   {
@@ -392,6 +543,12 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40"
+    },
+    "result": {
+      "unitCost": "123.40"
     }
   }
 ]

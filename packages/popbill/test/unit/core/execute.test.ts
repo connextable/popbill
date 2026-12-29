@@ -7,7 +7,7 @@ import { buildSingleFileMultipartPayload } from '@/core/multipart'
 const base = { linkId: 'id', secretKey: 'c2VjcmV0', userId: 'id', isTest: true }
 test('only explicitly anonymous requests can omit business and a pre-abort does no work', async () => {
   const fetch = vi.fn<typeof globalThis.fetch>(async () => Response.json({}))
-  const onError = vi.fn(() => {
+  const onError = vi.fn<(error: PopbillError) => void>(() => {
     throw new Error('hook')
   })
   const client = createPopbillClient({ ...base, fetch, onError })
@@ -16,7 +16,7 @@ test('only explicitly anonymous requests can omit business and a pre-abort does 
   expect(error).toBeInstanceOf(PopbillError)
   expect(error).toMatchObject({ operation: 'common.test', stage: 'validate_input' })
   expect(onError).toHaveBeenCalledExactlyOnceWith(error)
-  const read = vi.fn()
+  const read = vi.fn<() => Promise<unknown>>()
   await expect(execute(client, { signal: AbortSignal.abort('stop') }, 'test', ['member'], read)).rejects.toMatchObject({
     stage: 'unknown',
     abort: { reason: 'stop' },
@@ -28,7 +28,7 @@ test('only explicitly anonymous requests can omit business and a pre-abort does 
 })
 test.each([400, 503])('preserves provider data, status and hook identity for %i', async (status) => {
   const body = { code: '-12345', message: 'test' }
-  const onError = vi.fn(async (_error: PopbillError) => {
+  const onError = vi.fn<(error: PopbillError) => Promise<void>>(async (_error: PopbillError) => {
     throw new Error('hook')
   })
   const client = createPopbillClient({ ...base, fetch: async () => Response.json(body, { status }), onError })

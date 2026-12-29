@@ -1,3 +1,14 @@
+import {
+  getTaxInvoiceBoxURL,
+  getInvoicePopupURL,
+  getInvoiceViewURL,
+  getSupplierInvoicePrintURL,
+  getBuyerInvoicePrintURL,
+  getBulkInvoicePrintURL,
+  getInvoiceMailURL,
+  getInvoicePDFURL,
+  getSealAndAttachmentRegistrationURL,
+} from '@connextable/popbill/tax-invoice'
 import type { ExampleContext, Runner, ScenarioDefinition } from '../types.ts'
 import { ensureIssuedInvoice } from '../workflows/invoice.ts'
 import { summarizeAccessUrl } from '../utils/summarizers.ts'
@@ -29,25 +40,25 @@ export const urlsScenario: ScenarioDefinition = {
         taxInvoiceBoxScope: 'TBOX',
       },
       () =>
-        context.service.getTaxInvoiceBoxURL({
+        getTaxInvoiceBoxURL(context.client, {
           businessNumber: context.businessNumber,
           taxInvoiceBoxScope: 'TBOX',
         }),
       summarizeAccessUrl
     )
 
-    await runner.run('getInvoicePopupURL', documentInput, () => context.service.getInvoicePopupURL(documentInput), summarizeAccessUrl)
-    await runner.run('getInvoiceViewURL', documentInput, () => context.service.getInvoiceViewURL(documentInput), summarizeAccessUrl)
-    await runner.run('getSupplierInvoicePrintURL', documentInput, () => context.service.getSupplierInvoicePrintURL(documentInput), summarizeAccessUrl)
-    await runner.run('getBuyerInvoicePrintURL', documentInput, () => context.service.getBuyerInvoicePrintURL(documentInput), summarizeAccessUrl)
-    await runner.run('getBulkInvoicePrintURL', bulkInput, () => context.service.getBulkInvoicePrintURL(bulkInput), summarizeAccessUrl)
-    await runner.run('getInvoiceMailURL', documentInput, () => context.service.getInvoiceMailURL(documentInput), summarizeAccessUrl)
-    await runner.run('getInvoicePDFURL', documentInput, () => context.service.getInvoicePDFURL(documentInput), summarizeAccessUrl)
+    await runner.run('getInvoicePopupURL', documentInput, () => getInvoicePopupURL(context.client, documentInput), summarizeAccessUrl)
+    await runner.run('getInvoiceViewURL', documentInput, () => getInvoiceViewURL(context.client, documentInput), summarizeAccessUrl)
+    await runner.run('getSupplierInvoicePrintURL', documentInput, () => getSupplierInvoicePrintURL(context.client, documentInput), summarizeAccessUrl)
+    await runner.run('getBuyerInvoicePrintURL', documentInput, () => getBuyerInvoicePrintURL(context.client, documentInput), summarizeAccessUrl)
+    await runner.run('getBulkInvoicePrintURL', bulkInput, () => getBulkInvoicePrintURL(context.client, bulkInput), summarizeAccessUrl)
+    await runner.run('getInvoiceMailURL', documentInput, () => getInvoiceMailURL(context.client, documentInput), summarizeAccessUrl)
+    await runner.run('getInvoicePDFURL', documentInput, () => getInvoicePDFURL(context.client, documentInput), summarizeAccessUrl)
     await runner.run(
       'getSealAndAttachmentRegistrationURL',
       { businessNumber: context.businessNumber },
       () =>
-        context.service.getSealAndAttachmentRegistrationURL({
+        getSealAndAttachmentRegistrationURL(context.client, {
           businessNumber: context.businessNumber,
         }),
       summarizeAccessUrl

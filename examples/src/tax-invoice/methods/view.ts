@@ -1,3 +1,14 @@
+import {
+  getTaxInvoiceBoxURL,
+  getInvoicePopupURL,
+  getInvoiceViewURL,
+  getSupplierInvoicePrintURL,
+  getBuyerInvoicePrintURL,
+  getBulkInvoicePrintURL,
+  getInvoiceMailURL,
+  getInvoicePDFURL,
+  getSealAndAttachmentRegistrationURL,
+} from '@connextable/popbill/tax-invoice'
 import type { MethodDefinition } from './types.ts'
 import { createDocumentRequest, prepareIssuedInvoiceKey } from './helpers.ts'
 import { summarizeAccessUrl } from '../utils/summarizers.ts'
@@ -10,7 +21,7 @@ export const VIEW_METHODS = {
         businessNumber: context.businessNumber,
         taxInvoiceBoxScope: 'TBOX' as const,
       }
-      await runner.run('getTaxInvoiceBoxURL', input, () => context.service.getTaxInvoiceBoxURL(input), summarizeAccessUrl)
+      await runner.run('getTaxInvoiceBoxURL', input, () => getTaxInvoiceBoxURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -23,7 +34,7 @@ export const VIEW_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoicePopupURL', input, () => context.service.getInvoicePopupURL(input), summarizeAccessUrl)
+      await runner.run('getInvoicePopupURL', input, () => getInvoicePopupURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -36,7 +47,7 @@ export const VIEW_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoiceViewURL', input, () => context.service.getInvoiceViewURL(input), summarizeAccessUrl)
+      await runner.run('getInvoiceViewURL', input, () => getInvoiceViewURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -49,7 +60,7 @@ export const VIEW_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getSupplierInvoicePrintURL', input, () => context.service.getSupplierInvoicePrintURL(input), summarizeAccessUrl)
+      await runner.run('getSupplierInvoicePrintURL', input, () => getSupplierInvoicePrintURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -62,7 +73,7 @@ export const VIEW_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getBuyerInvoicePrintURL', input, () => context.service.getBuyerInvoicePrintURL(input), summarizeAccessUrl)
+      await runner.run('getBuyerInvoicePrintURL', input, () => getBuyerInvoicePrintURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -79,7 +90,7 @@ export const VIEW_METHODS = {
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKeys: [managementKey],
       }
-      await runner.run('getBulkInvoicePrintURL', input, () => context.service.getBulkInvoicePrintURL(input), summarizeAccessUrl)
+      await runner.run('getBulkInvoicePrintURL', input, () => getBulkInvoicePrintURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -92,7 +103,7 @@ export const VIEW_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoiceMailURL', input, () => context.service.getInvoiceMailURL(input), summarizeAccessUrl)
+      await runner.run('getInvoiceMailURL', input, () => getInvoiceMailURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -105,7 +116,7 @@ export const VIEW_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getInvoicePDFURL', input, () => context.service.getInvoicePDFURL(input), summarizeAccessUrl)
+      await runner.run('getInvoicePDFURL', input, () => getInvoicePDFURL(context.client, input), summarizeAccessUrl)
     },
   },
 
@@ -118,7 +129,7 @@ export const VIEW_METHODS = {
       await runner.run(
         'getSealAndAttachmentRegistrationURL',
         input,
-        () => context.service.getSealAndAttachmentRegistrationURL(input),
+        () => getSealAndAttachmentRegistrationURL(context.client, input),
         summarizeAccessUrl
       )
     },

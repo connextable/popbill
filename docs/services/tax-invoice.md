@@ -2,7 +2,7 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/README.md#전자세금계산서-예제) · [API 레퍼런스](../sdk/popbill/tax-invoice/index.md)
 
-`client.services.taxInvoice`에서 세금계산서를 등록·발행하고 상태·상세·국세청 처리 결과를 조회합니다. 먼저 [modern SDK 설정](../../packages/popbill/README.md)을 마치고 팝빌에 발행용 공동인증서를 등록합니다. 인증서 등록은 SDK가 제공하는 팝업 URL을 사용합니다.
+`@connextable/popbill/tax-invoice`에서 세금계산서를 등록·발행하고 상태·상세·국세청 처리 결과를 조회합니다. 먼저 [modern SDK 설정](../../packages/popbill/README.md)을 마치고 팝빌에 발행용 공동인증서를 등록합니다. 인증서 등록은 SDK가 제공하는 팝업 URL을 사용합니다.
 
 ## 발행과 상태 확인
 
@@ -11,7 +11,8 @@
 발행 응답을 받지 못하면 같은 관리번호로 먼저 조회합니다. 문서 발행과 국세청 전송·처리는 서로 다른 단계이므로 업무에 필요한 상태까지 확인한 뒤 후속 작업을 수행합니다. 다음은 이미 등록한 매출 문서의 조회 예제입니다.
 
 ```ts
-const info = await client.services.taxInvoice.getInvoiceInfo({
+import { getInvoiceInfo } from '@connextable/popbill/tax-invoice/get-invoice-info'
+const info = await getInvoiceInfo(client, {
   businessNumber: '1234567890',
   invoiceDocumentKeyType: 'SELL',
   invoiceManagementKey: 'EXISTING-INVOICE-001',
@@ -26,7 +27,8 @@ console.log(info)
 `downloadInvoicePDF`는 `{ fileData: Uint8Array }`로 PDF 원본 바이트를 반환합니다. JSON이나 base64 문자열로 해석하지 않습니다. 서버가 JSON 오류를 반환하면 일반 SDK 오류로 전달합니다.
 
 ```ts
-const { fileData } = await client.services.taxInvoice.downloadInvoicePDF({
+import { downloadInvoicePDF } from '@connextable/popbill/tax-invoice/download-invoice-pdf'
+const { fileData } = await downloadInvoicePDF(client, {
   businessNumber: '1234567890',
   invoiceDocumentKeyType: 'SELL',
   invoiceManagementKey: 'EXISTING-INVOICE-001',

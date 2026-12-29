@@ -1,3 +1,4 @@
+import { requestReverseIssueImmediately } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import { TaxInvoiceIssueTypes } from '@/services/tax-invoice/types'
 import * as testkit from './method-testkit'
@@ -8,7 +9,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: requestReverseIs
     const managementKey = testkit.createManagementKey('RIM')
 
     testkit.expectApiSuccess(
-      await context.service.requestReverseIssueImmediately({
+      await requestReverseIssueImmediately(context.client, {
         businessNumber: context.businessNumber,
         taxInvoiceDocument: testkit.createTaxInvoiceDocument({
           businessNumber: context.businessNumber,

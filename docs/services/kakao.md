@@ -2,7 +2,7 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/src/kakao/README.md) · [API 레퍼런스](../sdk/popbill/kakao/index.md)
 
-`client.services.kakao`에서 채널·템플릿을 관리하고 알림톡·브랜드 메시지·친구톡을 전송합니다. 아래 예제는 [modern SDK 설정](../../packages/popbill/README.md)을 마친 클라이언트를 사용합니다. 사업자번호·템플릿 코드·수신번호는 자신의 테스트 환경 값으로 바꿉니다.
+`@connextable/popbill/kakao`에서 채널·템플릿을 관리하고 알림톡·브랜드 메시지·친구톡을 전송합니다. 아래 예제는 [modern SDK 설정](../../packages/popbill/README.md)을 마친 클라이언트를 사용합니다. 사업자번호·템플릿 코드·수신번호는 자신의 테스트 환경 값으로 바꿉니다.
 
 ## 알림톡 보내기
 
@@ -11,7 +11,8 @@
 3. 대체문자를 사용할 경우 발신번호를 먼저 등록합니다. 전송 전에 `requestNumber`를 저장해 응답 유실에 대비합니다.
 
 ```ts
-const receipt = await client.services.kakao.sendNotificationMessage({
+import { sendNotificationMessage } from '@connextable/popbill/kakao/send-notification-message'
+const receipt = await sendNotificationMessage(client, {
   businessNumber: '1234567890',
   requestNumber: 'ORDER-NOTICE-001',
   templateCode: 'APPROVED-TEMPLATE-CODE',

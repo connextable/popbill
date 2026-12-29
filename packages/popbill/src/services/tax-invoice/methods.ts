@@ -1,5 +1,3 @@
-import type { TaxInvoiceService } from './types'
-
 export const TAX_INVOICE_METHODS = [
   // 발행/전송
   'issueInvoiceImmediately',
@@ -62,4 +60,4 @@ export const TAX_INVOICE_METHODS = [
   // 과금정보
   'getChargeInfo',
   'getUnitCost',
-] as const satisfies readonly (keyof TaxInvoiceService)[]
+] as const

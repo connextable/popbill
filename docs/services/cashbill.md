@@ -2,14 +2,15 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/src/cashbill/README.md) · [API 레퍼런스](../sdk/popbill/cashbill/index.md)
 
-`client.services.cashbill`에서 승인·취소거래를 발행하고 상태·상세·국세청 처리 결과를 조회합니다. 아래 예제는 [modern SDK 설정](../../packages/popbill/README.md)을 마친 클라이언트를 사용합니다. 사업자번호·구매자 식별번호는 테스트 환경 값으로 바꿉니다.
+`@connextable/popbill/cashbill`에서 승인·취소거래를 발행하고 상태·상세·국세청 처리 결과를 조회합니다. 아래 예제는 [modern SDK 설정](../../packages/popbill/README.md)을 마친 클라이언트를 사용합니다. 사업자번호·구매자 식별번호는 테스트 환경 값으로 바꿉니다.
 
 ## 승인거래 발행
 
 승인 발행 시 문서관리번호는 호출 전에 보관합니다. 통신 실패 시 같은 내용을 다시 발행하기 전에 관리번호로 상태를 확인합니다. 금액과 식별번호는 문자열로 전달하며, 문자열의 0과 선행 0을 SDK가 숫자로 변환하지 않습니다.
 
 ```ts
-const result = await client.services.cashbill.issueCashbillImmediately({
+import { issueCashbillImmediately } from '@connextable/popbill/cashbill/issue-cashbill-immediately'
+const result = await issueCashbillImmediately(client, {
   businessNumber: '1234567890',
   document: {
     managementKey: 'CASH-20261103-001',
@@ -31,11 +32,12 @@ const result = await client.services.cashbill.issueCashbillImmediately({
 국세청 승인거래를 취소하려면 새 관리번호와 원본 거래의 승인번호·거래일자를 사용합니다. `cancelIssuedCashbill`은 레거시 발행취소 기능이며, 승인거래를 취소거래로 발행하는 `revokeCashbill`과 목적이 다릅니다. 다음은 앞서 발행한 거래의 일부 금액을 취소하는 예제입니다.
 
 ```ts
+import { revokeCashbill } from '@connextable/popbill/cashbill/revoke-cashbill'
 if (!result.confirmationNumber || !result.transactionDate) {
   throw new Error('원본 거래의 승인번호와 거래일자를 확인해야 합니다.')
 }
 
-await client.services.cashbill.revokeCashbill({
+await revokeCashbill(client, {
   businessNumber: '1234567890',
   managementKey: 'CASH-20261103-CANCEL-001',
   originalConfirmationNumber: result.confirmationNumber,

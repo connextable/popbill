@@ -1,5 +1,6 @@
+import { sendInvoice, getLegacyInvoicePrintURL, getEmailPublicKeys, acceptInvoice } from '@/services/tax-invoice'
 import { createPopbillClient } from '@/index'
-import { createTaxInvoiceService, type TaxInvoiceService } from '@/services/tax-invoice'
+import * as taxInvoice from '@/services/tax-invoice'
 import { TAX_INVOICE_METHODS } from '@/services/tax-invoice/methods'
 
 const configuration = {
@@ -49,8 +50,11 @@ describe('tax invoice SDK legacy operations through the modern public client', (
 
   test.each(lifecycleCases)('%s preserves document identity, memo and provider verb', async (method, verb) => {
     const fetchMock = createFetchMock(operationResponse)
-    const service = createPopbillClient(configuration).services.taxInvoice
-    await expect(service[method]({ ...documentInput, historyMemo: '검토 이력' })).resolves.toEqual({ resultCode: 1, resultMessage: '처리 완료' })
+    const client = createPopbillClient(configuration)
+    await expect(taxInvoice[method](client, { ...documentInput, historyMemo: '검토 이력' })).resolves.toEqual({
+      resultCode: 1,
+      resultMessage: '처리 완료',
+    })
     const request = getApiRequest(fetchMock)
     expect(request.url.pathname).toBe('/Taxinvoice/BUY/INV%20%2F%3F%23')
     expect(request.method).toBe('POST')
@@ -62,26 +66,26 @@ describe('tax invoice SDK legacy operations through the modern public client', (
 
   test('send maps email subject without shifting the configured user slot', async () => {
     const fetchMock = createFetchMock(operationResponse)
-    const service = createPopbillClient(configuration).services.taxInvoice
-    await service.sendInvoice({ ...documentInput, emailSubject: '발행예정 안내' })
+    const client = createPopbillClient(configuration)
+    await sendInvoice(client, { ...documentInput, emailSubject: '발행예정 안내' })
     const request = getApiRequest(fetchMock)
     expect(request.body).toEqual({ emailSubject: '발행예정 안내' })
     expect(request.headers.get('X-PB-UserID')).toBe('configured-user')
-    expect(service).not.toHaveProperty('send')
-    expect(service).not.toHaveProperty('cancelSend')
-    expect(service).not.toHaveProperty('accept')
-    expect(service).not.toHaveProperty('deny')
+    expect(taxInvoice).not.toHaveProperty('send')
+    expect(taxInvoice).not.toHaveProperty('cancelSend')
+    expect(taxInvoice).not.toHaveProperty('accept')
+    expect(taxInvoice).not.toHaveProperty('deny')
   })
 
   test('legacy print URL uses the SDK selector and returns a modern access URL', async () => {
     const fetchMock = createFetchMock({ url: 'https://test.popbill.com/legacy-print' })
-    const service = createPopbillClient(configuration).services.taxInvoice
-    await expect(service.getLegacyInvoicePrintURL(documentInput)).resolves.toEqual({ accessUrl: 'https://test.popbill.com/legacy-print' })
+    const client = createPopbillClient(configuration)
+    await expect(getLegacyInvoicePrintURL(client, documentInput)).resolves.toEqual({ accessUrl: 'https://test.popbill.com/legacy-print' })
     const request = getApiRequest(fetchMock)
     expect(request.url.pathname).toBe('/Taxinvoice/BUY/INV%20%2F%3F%23')
     expect(request.url.searchParams.get('TG')).toBe('PRINTOLD')
     expect(request.headers.get('X-PB-UserID')).toBe('configured-user')
-    expect(service).not.toHaveProperty('getOldPrintURL')
+    expect(taxInvoice).not.toHaveProperty('getOldPrintURL')
     expect(TAX_INVOICE_METHODS).toContain('getLegacyInvoicePrintURL')
   })
 
@@ -89,8 +93,8 @@ describe('tax invoice SDK legacy operations through the modern public client', (
     'email public keys preserve unmodeled provider response %j',
     async (response) => {
       const fetchMock = createFetchMock(response)
-      const service = createPopbillClient(configuration).services.taxInvoice
-      await expect(service.getEmailPublicKeys({ businessNumber: documentInput.businessNumber })).resolves.toEqual({ publicKeys: response })
+      const client = createPopbillClient(configuration)
+      await expect(getEmailPublicKeys(client, { businessNumber: documentInput.businessNumber })).resolves.toEqual({ publicKeys: response })
       const request = getApiRequest(fetchMock)
       expect(request.url.pathname).toBe('/Taxinvoice/EmailPublicKeys')
       expect(request.headers.get('X-PB-UserID')).toBe('configured-user')
@@ -98,20 +102,11 @@ describe('tax invoice SDK legacy operations through the modern public client', (
     }
   )
 
-  test('an opaque in-memory public key result stays opaque without an invented schema', async () => {
-    type Compat = Parameters<typeof createTaxInvoiceService>[0]['compatTaxInvoiceService']
-    const rawResponse = { keys: [{ newField: 'preserve' }] }
-    const compat = { getEmailPublicKeys: vi.fn<Compat['getEmailPublicKeys']>().mockResolvedValue(rawResponse) } as unknown as Compat
-    const service = createTaxInvoiceService({ compatTaxInvoiceService: compat, defaultUserId: 'configured-user' })
-    const result = await service.getEmailPublicKeys({ businessNumber: documentInput.businessNumber })
-    expect(result.publicKeys).toBe(rawResponse)
-  })
-
   test('new operations use the modern error operation and notify once', async () => {
     const onError = vi.fn<(error: unknown) => void>()
     createFetchMock({ code: -11000005, message: '문서가 없습니다.' }, 400)
-    const service: TaxInvoiceService = createPopbillClient({ ...configuration, onError }).services.taxInvoice
-    await expect(service.acceptInvoice(documentInput)).rejects.toMatchObject({ code: -11000005, operation: 'taxInvoice.acceptInvoice' })
+    const client = createPopbillClient({ ...configuration, onError })
+    await expect(acceptInvoice(client, documentInput)).rejects.toMatchObject({ code: -11000005, operation: 'taxInvoice.acceptInvoice' })
     expect(onError).toHaveBeenCalledTimes(1)
   })
 })

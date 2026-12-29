@@ -1,5 +1,3 @@
-import type { FaxService } from './types'
-
 export const FAX_METHODS = [
   // 발신번호
   'getFaxSenderRegistrationURL',
@@ -22,4 +20,4 @@ export const FAX_METHODS = [
   // 과금정보
   'getUnitCost',
   'getChargeInfo',
-] as const satisfies readonly (keyof FaxService)[]
+] as const

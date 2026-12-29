@@ -1,0 +1,124 @@
+[
+  {
+    "name": "checkBusinessStatus",
+    "input": {
+      "businessNumber": "1234567890",
+      "targetBusinessNumber": "0001234567"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/CloseDown?CN=0001234567",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "170"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "corpNum": "fixture",
+      "state": "fixture",
+      "taxType": "fixture",
+      "stateDate": "20260101",
+      "typeDate": "20260101",
+      "checkDate": "20260101"
+    },
+    "result": {
+      "businessNumber": "fixture",
+      "businessStateCode": "fixture",
+      "taxTypeCode": "fixture",
+      "businessStateChangedDate": "20260101",
+      "taxTypeChangedDate": "20260101",
+      "checkedDate": "20260101"
+    }
+  },
+  {
+    "name": "checkBusinessStatuses",
+    "input": {
+      "businessNumber": "1234567890",
+      "targetBusinessNumbers": ["0001234567"]
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/CloseDown",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "170"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "[\"0001234567\"]"
+    },
+    "response": [
+      {
+        "corpNum": "fixture",
+        "state": "fixture",
+        "taxType": "fixture",
+        "stateDate": "20260101",
+        "typeDate": "20260101",
+        "checkDate": "20260101"
+      }
+    ],
+    "result": [
+      {
+        "businessNumber": "fixture",
+        "businessStateCode": "fixture",
+        "taxTypeCode": "fixture",
+        "businessStateChangedDate": "20260101",
+        "taxTypeChangedDate": "20260101",
+        "checkedDate": "20260101"
+      }
+    ]
+  },
+  {
+    "name": "getChargeInfo",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/CloseDown/ChargeInfo",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "170"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    }
+  },
+  {
+    "name": "getUnitCost",
+    "input": {
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/CloseDown/UnitCost",
+      "verb": "GET",
+      "override": null,
+      "user": null,
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "170"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "unitCost": "123.40"
+    },
+    "result": {
+      "unitCost": "123.40"
+    }
+  }
+]

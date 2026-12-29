@@ -1,3 +1,4 @@
+import { getFaxResultsByRequest, cancelScheduledFaxByRequest, sendFaxFromPaths } from '@connextable/popbill/fax'
 import { createPopbillClient } from '@connextable/popbill'
 import { parseBooleanValue, readEnvironmentString } from '../shared/environment.ts'
 
@@ -16,20 +17,20 @@ async function main(): Promise<void> {
     if (!value) throw new Error(`Missing environment variable: ${name}`)
     return value
   }
-  const service = createPopbillClient({
+  const client = createPopbillClient({
     linkId: required('POPBILL_LINK_ID'),
     secretKey: required('POPBILL_SECRET_KEY'),
     userId: required('POPBILL_USER_ID'),
     isTest: true,
-  }).services.fax
+  })
   const businessNumber = required('POPBILL_CORP_NUM')
   const requestNumber = required('POPBILL_FAX_REQUEST_NUMBER')
   if (mode === 'status') {
-    console.log(await service.getFaxResultsByRequest({ businessNumber, requestNumber }))
+    console.log(await getFaxResultsByRequest(client, { businessNumber, requestNumber }))
     return
   }
   if (mode === 'cancel') {
-    console.log(await service.cancelScheduledFaxByRequest({ businessNumber, requestNumber }))
+    console.log(await cancelScheduledFaxByRequest(client, { businessNumber, requestNumber }))
     return
   }
   if (!parseBooleanValue(readEnvironmentString('POPBILL_ALLOW_FAX_SEND', 'false'), false))
@@ -37,7 +38,7 @@ async function main(): Promise<void> {
   // Keep the request number: query status after an uncertain response before retrying.
   console.log('Sending request number:', requestNumber)
   console.log(
-    await service.sendFaxFromPaths({
+    await sendFaxFromPaths(client, {
       businessNumber,
       requestNumber,
       senderPhoneNumber: required('POPBILL_FAX_SENDER_NUMBER'),

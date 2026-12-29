@@ -47,8 +47,1262 @@
   "sideEffects": false,
   "types": "./dist/index.d.mts",
   "exports": {
-    ".": "./dist/index.mjs",
-    "./webhook": "./dist/webhook/index.mjs",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./webhook": {
+      "types": "./dist/webhook/index.d.mts",
+      "import": "./dist/webhook/index.mjs"
+    },
+    "./error-codes": {
+      "types": "./dist/error-codes/index.d.mts",
+      "import": "./dist/error-codes/index.mjs"
+    },
+    "./account-check": {
+      "types": "./dist/account-check/index.d.mts",
+      "import": "./dist/account-check/index.mjs"
+    },
+    "./account-check/check-account-holder-name": {
+      "types": "./dist/account-check/check-account-holder-name.d.mts",
+      "import": "./dist/account-check/check-account-holder-name.mjs"
+    },
+    "./account-check/verify-account-holder-identity": {
+      "types": "./dist/account-check/verify-account-holder-identity.d.mts",
+      "import": "./dist/account-check/verify-account-holder-identity.mjs"
+    },
+    "./account-check/get-charge-info": {
+      "types": "./dist/account-check/get-charge-info.d.mts",
+      "import": "./dist/account-check/get-charge-info.mjs"
+    },
+    "./account-check/get-unit-cost": {
+      "types": "./dist/account-check/get-unit-cost.d.mts",
+      "import": "./dist/account-check/get-unit-cost.mjs"
+    },
+    "./biz-info-check": {
+      "types": "./dist/biz-info-check/index.d.mts",
+      "import": "./dist/biz-info-check/index.mjs"
+    },
+    "./biz-info-check/get-company-info": {
+      "types": "./dist/biz-info-check/get-company-info.d.mts",
+      "import": "./dist/biz-info-check/get-company-info.mjs"
+    },
+    "./biz-info-check/get-charge-info": {
+      "types": "./dist/biz-info-check/get-charge-info.d.mts",
+      "import": "./dist/biz-info-check/get-charge-info.mjs"
+    },
+    "./biz-info-check/get-unit-cost": {
+      "types": "./dist/biz-info-check/get-unit-cost.d.mts",
+      "import": "./dist/biz-info-check/get-unit-cost.mjs"
+    },
+    "./cashbill": {
+      "types": "./dist/cashbill/index.d.mts",
+      "import": "./dist/cashbill/index.mjs"
+    },
+    "./cashbill/issue-cashbill-immediately": {
+      "types": "./dist/cashbill/issue-cashbill-immediately.d.mts",
+      "import": "./dist/cashbill/issue-cashbill-immediately.mjs"
+    },
+    "./cashbill/revoke-cashbill": {
+      "types": "./dist/cashbill/revoke-cashbill.d.mts",
+      "import": "./dist/cashbill/revoke-cashbill.mjs"
+    },
+    "./cashbill/submit-cashbills": {
+      "types": "./dist/cashbill/submit-cashbills.d.mts",
+      "import": "./dist/cashbill/submit-cashbills.mjs"
+    },
+    "./cashbill/get-cashbill-bulk-result": {
+      "types": "./dist/cashbill/get-cashbill-bulk-result.d.mts",
+      "import": "./dist/cashbill/get-cashbill-bulk-result.mjs"
+    },
+    "./cashbill/register-cashbill": {
+      "types": "./dist/cashbill/register-cashbill.d.mts",
+      "import": "./dist/cashbill/register-cashbill.mjs"
+    },
+    "./cashbill/register-cashbill-revocation": {
+      "types": "./dist/cashbill/register-cashbill-revocation.d.mts",
+      "import": "./dist/cashbill/register-cashbill-revocation.mjs"
+    },
+    "./cashbill/update-cashbill": {
+      "types": "./dist/cashbill/update-cashbill.d.mts",
+      "import": "./dist/cashbill/update-cashbill.mjs"
+    },
+    "./cashbill/issue-cashbill": {
+      "types": "./dist/cashbill/issue-cashbill.d.mts",
+      "import": "./dist/cashbill/issue-cashbill.mjs"
+    },
+    "./cashbill/cancel-issued-cashbill": {
+      "types": "./dist/cashbill/cancel-issued-cashbill.d.mts",
+      "import": "./dist/cashbill/cancel-issued-cashbill.mjs"
+    },
+    "./cashbill/delete-cashbill": {
+      "types": "./dist/cashbill/delete-cashbill.d.mts",
+      "import": "./dist/cashbill/delete-cashbill.mjs"
+    },
+    "./cashbill/get-cashbill-info": {
+      "types": "./dist/cashbill/get-cashbill-info.d.mts",
+      "import": "./dist/cashbill/get-cashbill-info.mjs"
+    },
+    "./cashbill/get-cashbills-info": {
+      "types": "./dist/cashbill/get-cashbills-info.d.mts",
+      "import": "./dist/cashbill/get-cashbills-info.mjs"
+    },
+    "./cashbill/get-cashbill-detail-info": {
+      "types": "./dist/cashbill/get-cashbill-detail-info.d.mts",
+      "import": "./dist/cashbill/get-cashbill-detail-info.mjs"
+    },
+    "./cashbill/check-cashbill-management-key-in-use": {
+      "types": "./dist/cashbill/check-cashbill-management-key-in-use.d.mts",
+      "import": "./dist/cashbill/check-cashbill-management-key-in-use.mjs"
+    },
+    "./cashbill/search-cashbills": {
+      "types": "./dist/cashbill/search-cashbills.d.mts",
+      "import": "./dist/cashbill/search-cashbills.mjs"
+    },
+    "./cashbill/get-cashbill-logs": {
+      "types": "./dist/cashbill/get-cashbill-logs.d.mts",
+      "import": "./dist/cashbill/get-cashbill-logs.mjs"
+    },
+    "./cashbill/get-cashbill-box-url": {
+      "types": "./dist/cashbill/get-cashbill-box-url.d.mts",
+      "import": "./dist/cashbill/get-cashbill-box-url.mjs"
+    },
+    "./cashbill/get-cashbill-popup-url": {
+      "types": "./dist/cashbill/get-cashbill-popup-url.d.mts",
+      "import": "./dist/cashbill/get-cashbill-popup-url.mjs"
+    },
+    "./cashbill/get-cashbill-view-url": {
+      "types": "./dist/cashbill/get-cashbill-view-url.d.mts",
+      "import": "./dist/cashbill/get-cashbill-view-url.mjs"
+    },
+    "./cashbill/get-cashbill-print-url": {
+      "types": "./dist/cashbill/get-cashbill-print-url.d.mts",
+      "import": "./dist/cashbill/get-cashbill-print-url.mjs"
+    },
+    "./cashbill/get-receiver-cashbill-print-url": {
+      "types": "./dist/cashbill/get-receiver-cashbill-print-url.d.mts",
+      "import": "./dist/cashbill/get-receiver-cashbill-print-url.mjs"
+    },
+    "./cashbill/get-bulk-cashbill-print-url": {
+      "types": "./dist/cashbill/get-bulk-cashbill-print-url.d.mts",
+      "import": "./dist/cashbill/get-bulk-cashbill-print-url.mjs"
+    },
+    "./cashbill/get-cashbill-mail-url": {
+      "types": "./dist/cashbill/get-cashbill-mail-url.d.mts",
+      "import": "./dist/cashbill/get-cashbill-mail-url.mjs"
+    },
+    "./cashbill/get-cashbill-pdf-url": {
+      "types": "./dist/cashbill/get-cashbill-pdf-url.d.mts",
+      "import": "./dist/cashbill/get-cashbill-pdf-url.mjs"
+    },
+    "./cashbill/download-cashbill-pdf": {
+      "types": "./dist/cashbill/download-cashbill-pdf.d.mts",
+      "import": "./dist/cashbill/download-cashbill-pdf.mjs"
+    },
+    "./cashbill/resend-cashbill-email": {
+      "types": "./dist/cashbill/resend-cashbill-email.d.mts",
+      "import": "./dist/cashbill/resend-cashbill-email.mjs"
+    },
+    "./cashbill/resend-cashbill-sms": {
+      "types": "./dist/cashbill/resend-cashbill-sms.d.mts",
+      "import": "./dist/cashbill/resend-cashbill-sms.mjs"
+    },
+    "./cashbill/resend-cashbill-fax": {
+      "types": "./dist/cashbill/resend-cashbill-fax.d.mts",
+      "import": "./dist/cashbill/resend-cashbill-fax.mjs"
+    },
+    "./cashbill/assign-cashbill-management-key": {
+      "types": "./dist/cashbill/assign-cashbill-management-key.d.mts",
+      "import": "./dist/cashbill/assign-cashbill-management-key.mjs"
+    },
+    "./cashbill/get-email-send-settings": {
+      "types": "./dist/cashbill/get-email-send-settings.d.mts",
+      "import": "./dist/cashbill/get-email-send-settings.mjs"
+    },
+    "./cashbill/update-email-send-settings": {
+      "types": "./dist/cashbill/update-email-send-settings.d.mts",
+      "import": "./dist/cashbill/update-email-send-settings.mjs"
+    },
+    "./cashbill/get-charge-info": {
+      "types": "./dist/cashbill/get-charge-info.d.mts",
+      "import": "./dist/cashbill/get-charge-info.mjs"
+    },
+    "./cashbill/get-unit-cost": {
+      "types": "./dist/cashbill/get-unit-cost.d.mts",
+      "import": "./dist/cashbill/get-unit-cost.mjs"
+    },
+    "./closedown": {
+      "types": "./dist/closedown/index.d.mts",
+      "import": "./dist/closedown/index.mjs"
+    },
+    "./closedown/check-business-status": {
+      "types": "./dist/closedown/check-business-status.d.mts",
+      "import": "./dist/closedown/check-business-status.mjs"
+    },
+    "./closedown/check-business-statuses": {
+      "types": "./dist/closedown/check-business-statuses.d.mts",
+      "import": "./dist/closedown/check-business-statuses.mjs"
+    },
+    "./closedown/get-charge-info": {
+      "types": "./dist/closedown/get-charge-info.d.mts",
+      "import": "./dist/closedown/get-charge-info.mjs"
+    },
+    "./closedown/get-unit-cost": {
+      "types": "./dist/closedown/get-unit-cost.d.mts",
+      "import": "./dist/closedown/get-unit-cost.mjs"
+    },
+    "./common": {
+      "types": "./dist/common/index.d.mts",
+      "import": "./dist/common/index.mjs"
+    },
+    "./common/check-member-registration": {
+      "types": "./dist/common/check-member-registration.d.mts",
+      "import": "./dist/common/check-member-registration.mjs"
+    },
+    "./common/check-user-id-usage": {
+      "types": "./dist/common/check-user-id-usage.d.mts",
+      "import": "./dist/common/check-user-id-usage.mjs"
+    },
+    "./common/register-member": {
+      "types": "./dist/common/register-member.d.mts",
+      "import": "./dist/common/register-member.mjs"
+    },
+    "./common/quit-member": {
+      "types": "./dist/common/quit-member.d.mts",
+      "import": "./dist/common/quit-member.mjs"
+    },
+    "./common/get-company-info": {
+      "types": "./dist/common/get-company-info.d.mts",
+      "import": "./dist/common/get-company-info.mjs"
+    },
+    "./common/update-company-info": {
+      "types": "./dist/common/update-company-info.d.mts",
+      "import": "./dist/common/update-company-info.mjs"
+    },
+    "./common/register-contact": {
+      "types": "./dist/common/register-contact.d.mts",
+      "import": "./dist/common/register-contact.mjs"
+    },
+    "./common/get-contact-info": {
+      "types": "./dist/common/get-contact-info.d.mts",
+      "import": "./dist/common/get-contact-info.mjs"
+    },
+    "./common/list-contacts": {
+      "types": "./dist/common/list-contacts.d.mts",
+      "import": "./dist/common/list-contacts.mjs"
+    },
+    "./common/update-contact": {
+      "types": "./dist/common/update-contact.d.mts",
+      "import": "./dist/common/update-contact.mjs"
+    },
+    "./common/delete-contact": {
+      "types": "./dist/common/delete-contact.d.mts",
+      "import": "./dist/common/delete-contact.mjs"
+    },
+    "./common/get-login-url": {
+      "types": "./dist/common/get-login-url.d.mts",
+      "import": "./dist/common/get-login-url.mjs"
+    },
+    "./common/get-member-point-balance": {
+      "types": "./dist/common/get-member-point-balance.d.mts",
+      "import": "./dist/common/get-member-point-balance.mjs"
+    },
+    "./common/get-partner-point-balance": {
+      "types": "./dist/common/get-partner-point-balance.d.mts",
+      "import": "./dist/common/get-partner-point-balance.mjs"
+    },
+    "./common/get-member-point-charge-url": {
+      "types": "./dist/common/get-member-point-charge-url.d.mts",
+      "import": "./dist/common/get-member-point-charge-url.mjs"
+    },
+    "./common/get-partner-point-charge-url": {
+      "types": "./dist/common/get-partner-point-charge-url.d.mts",
+      "import": "./dist/common/get-partner-point-charge-url.mjs"
+    },
+    "./common/request-point-payment": {
+      "types": "./dist/common/request-point-payment.d.mts",
+      "import": "./dist/common/request-point-payment.mjs"
+    },
+    "./common/get-point-payment-info": {
+      "types": "./dist/common/get-point-payment-info.d.mts",
+      "import": "./dist/common/get-point-payment-info.mjs"
+    },
+    "./common/get-point-payment-history": {
+      "types": "./dist/common/get-point-payment-history.d.mts",
+      "import": "./dist/common/get-point-payment-history.mjs"
+    },
+    "./common/get-point-payment-history-url": {
+      "types": "./dist/common/get-point-payment-history-url.d.mts",
+      "import": "./dist/common/get-point-payment-history-url.mjs"
+    },
+    "./common/get-point-use-history": {
+      "types": "./dist/common/get-point-use-history.d.mts",
+      "import": "./dist/common/get-point-use-history.mjs"
+    },
+    "./common/get-point-use-history-url": {
+      "types": "./dist/common/get-point-use-history-url.d.mts",
+      "import": "./dist/common/get-point-use-history-url.mjs"
+    },
+    "./common/get-refundable-point-balance": {
+      "types": "./dist/common/get-refundable-point-balance.d.mts",
+      "import": "./dist/common/get-refundable-point-balance.mjs"
+    },
+    "./common/request-point-refund": {
+      "types": "./dist/common/request-point-refund.d.mts",
+      "import": "./dist/common/request-point-refund.mjs"
+    },
+    "./common/get-point-refund-info": {
+      "types": "./dist/common/get-point-refund-info.d.mts",
+      "import": "./dist/common/get-point-refund-info.mjs"
+    },
+    "./common/get-point-refund-history": {
+      "types": "./dist/common/get-point-refund-history.d.mts",
+      "import": "./dist/common/get-point-refund-history.mjs"
+    },
+    "./easy-fin-bank": {
+      "types": "./dist/easy-fin-bank/index.d.mts",
+      "import": "./dist/easy-fin-bank/index.mjs"
+    },
+    "./easy-fin-bank/get-bank-account-management-url": {
+      "types": "./dist/easy-fin-bank/get-bank-account-management-url.d.mts",
+      "import": "./dist/easy-fin-bank/get-bank-account-management-url.mjs"
+    },
+    "./easy-fin-bank/register-bank-account": {
+      "types": "./dist/easy-fin-bank/register-bank-account.d.mts",
+      "import": "./dist/easy-fin-bank/register-bank-account.mjs"
+    },
+    "./easy-fin-bank/update-bank-account": {
+      "types": "./dist/easy-fin-bank/update-bank-account.d.mts",
+      "import": "./dist/easy-fin-bank/update-bank-account.mjs"
+    },
+    "./easy-fin-bank/get-bank-account": {
+      "types": "./dist/easy-fin-bank/get-bank-account.d.mts",
+      "import": "./dist/easy-fin-bank/get-bank-account.mjs"
+    },
+    "./easy-fin-bank/list-bank-accounts": {
+      "types": "./dist/easy-fin-bank/list-bank-accounts.d.mts",
+      "import": "./dist/easy-fin-bank/list-bank-accounts.mjs"
+    },
+    "./easy-fin-bank/request-bank-account-closure": {
+      "types": "./dist/easy-fin-bank/request-bank-account-closure.d.mts",
+      "import": "./dist/easy-fin-bank/request-bank-account-closure.mjs"
+    },
+    "./easy-fin-bank/cancel-bank-account-closure": {
+      "types": "./dist/easy-fin-bank/cancel-bank-account-closure.d.mts",
+      "import": "./dist/easy-fin-bank/cancel-bank-account-closure.mjs"
+    },
+    "./easy-fin-bank/delete-bank-account": {
+      "types": "./dist/easy-fin-bank/delete-bank-account.d.mts",
+      "import": "./dist/easy-fin-bank/delete-bank-account.mjs"
+    },
+    "./easy-fin-bank/request-collection": {
+      "types": "./dist/easy-fin-bank/request-collection.d.mts",
+      "import": "./dist/easy-fin-bank/request-collection.mjs"
+    },
+    "./easy-fin-bank/get-collection-status": {
+      "types": "./dist/easy-fin-bank/get-collection-status.d.mts",
+      "import": "./dist/easy-fin-bank/get-collection-status.mjs"
+    },
+    "./easy-fin-bank/list-collection-statuses": {
+      "types": "./dist/easy-fin-bank/list-collection-statuses.d.mts",
+      "import": "./dist/easy-fin-bank/list-collection-statuses.mjs"
+    },
+    "./easy-fin-bank/search-transactions": {
+      "types": "./dist/easy-fin-bank/search-transactions.d.mts",
+      "import": "./dist/easy-fin-bank/search-transactions.mjs"
+    },
+    "./easy-fin-bank/summarize-transactions": {
+      "types": "./dist/easy-fin-bank/summarize-transactions.d.mts",
+      "import": "./dist/easy-fin-bank/summarize-transactions.mjs"
+    },
+    "./easy-fin-bank/save-transaction-memo": {
+      "types": "./dist/easy-fin-bank/save-transaction-memo.d.mts",
+      "import": "./dist/easy-fin-bank/save-transaction-memo.mjs"
+    },
+    "./easy-fin-bank/get-subscription-registration-url": {
+      "types": "./dist/easy-fin-bank/get-subscription-registration-url.d.mts",
+      "import": "./dist/easy-fin-bank/get-subscription-registration-url.mjs"
+    },
+    "./easy-fin-bank/get-subscription-status": {
+      "types": "./dist/easy-fin-bank/get-subscription-status.d.mts",
+      "import": "./dist/easy-fin-bank/get-subscription-status.mjs"
+    },
+    "./easy-fin-bank/get-charge-info": {
+      "types": "./dist/easy-fin-bank/get-charge-info.d.mts",
+      "import": "./dist/easy-fin-bank/get-charge-info.mjs"
+    },
+    "./fax": {
+      "types": "./dist/fax/index.d.mts",
+      "import": "./dist/fax/index.mjs"
+    },
+    "./fax/get-fax-sender-registration-url": {
+      "types": "./dist/fax/get-fax-sender-registration-url.d.mts",
+      "import": "./dist/fax/get-fax-sender-registration-url.mjs"
+    },
+    "./fax/get-sender-numbers": {
+      "types": "./dist/fax/get-sender-numbers.d.mts",
+      "import": "./dist/fax/get-sender-numbers.mjs"
+    },
+    "./fax/check-sender-number": {
+      "types": "./dist/fax/check-sender-number.d.mts",
+      "import": "./dist/fax/check-sender-number.mjs"
+    },
+    "./fax/send-fax-from-paths": {
+      "types": "./dist/fax/send-fax-from-paths.d.mts",
+      "import": "./dist/fax/send-fax-from-paths.mjs"
+    },
+    "./fax/send-fax-from-binary": {
+      "types": "./dist/fax/send-fax-from-binary.d.mts",
+      "import": "./dist/fax/send-fax-from-binary.mjs"
+    },
+    "./fax/resend-fax-by-receipt": {
+      "types": "./dist/fax/resend-fax-by-receipt.d.mts",
+      "import": "./dist/fax/resend-fax-by-receipt.mjs"
+    },
+    "./fax/resend-fax-by-request": {
+      "types": "./dist/fax/resend-fax-by-request.d.mts",
+      "import": "./dist/fax/resend-fax-by-request.mjs"
+    },
+    "./fax/cancel-scheduled-fax-by-receipt": {
+      "types": "./dist/fax/cancel-scheduled-fax-by-receipt.d.mts",
+      "import": "./dist/fax/cancel-scheduled-fax-by-receipt.mjs"
+    },
+    "./fax/cancel-scheduled-fax-by-request": {
+      "types": "./dist/fax/cancel-scheduled-fax-by-request.d.mts",
+      "import": "./dist/fax/cancel-scheduled-fax-by-request.mjs"
+    },
+    "./fax/get-fax-results-by-receipt": {
+      "types": "./dist/fax/get-fax-results-by-receipt.d.mts",
+      "import": "./dist/fax/get-fax-results-by-receipt.mjs"
+    },
+    "./fax/get-fax-results-by-request": {
+      "types": "./dist/fax/get-fax-results-by-request.d.mts",
+      "import": "./dist/fax/get-fax-results-by-request.mjs"
+    },
+    "./fax/search-faxes": {
+      "types": "./dist/fax/search-faxes.d.mts",
+      "import": "./dist/fax/search-faxes.mjs"
+    },
+    "./fax/get-sent-fax-list-url": {
+      "types": "./dist/fax/get-sent-fax-list-url.d.mts",
+      "import": "./dist/fax/get-sent-fax-list-url.mjs"
+    },
+    "./fax/get-fax-preview-url": {
+      "types": "./dist/fax/get-fax-preview-url.d.mts",
+      "import": "./dist/fax/get-fax-preview-url.mjs"
+    },
+    "./fax/get-unit-cost": {
+      "types": "./dist/fax/get-unit-cost.d.mts",
+      "import": "./dist/fax/get-unit-cost.mjs"
+    },
+    "./fax/get-charge-info": {
+      "types": "./dist/fax/get-charge-info.d.mts",
+      "import": "./dist/fax/get-charge-info.mjs"
+    },
+    "./home-tax-cashbill": {
+      "types": "./dist/home-tax-cashbill/index.d.mts",
+      "import": "./dist/home-tax-cashbill/index.mjs"
+    },
+    "./home-tax-cashbill/get-authentication-registration-url": {
+      "types": "./dist/home-tax-cashbill/get-authentication-registration-url.d.mts",
+      "import": "./dist/home-tax-cashbill/get-authentication-registration-url.mjs"
+    },
+    "./home-tax-cashbill/get-certificate-expiration": {
+      "types": "./dist/home-tax-cashbill/get-certificate-expiration.d.mts",
+      "import": "./dist/home-tax-cashbill/get-certificate-expiration.mjs"
+    },
+    "./home-tax-cashbill/validate-certificate": {
+      "types": "./dist/home-tax-cashbill/validate-certificate.d.mts",
+      "import": "./dist/home-tax-cashbill/validate-certificate.mjs"
+    },
+    "./home-tax-cashbill/register-department-user": {
+      "types": "./dist/home-tax-cashbill/register-department-user.d.mts",
+      "import": "./dist/home-tax-cashbill/register-department-user.mjs"
+    },
+    "./home-tax-cashbill/check-department-user-registration": {
+      "types": "./dist/home-tax-cashbill/check-department-user-registration.d.mts",
+      "import": "./dist/home-tax-cashbill/check-department-user-registration.mjs"
+    },
+    "./home-tax-cashbill/validate-department-user": {
+      "types": "./dist/home-tax-cashbill/validate-department-user.d.mts",
+      "import": "./dist/home-tax-cashbill/validate-department-user.mjs"
+    },
+    "./home-tax-cashbill/delete-department-user": {
+      "types": "./dist/home-tax-cashbill/delete-department-user.d.mts",
+      "import": "./dist/home-tax-cashbill/delete-department-user.mjs"
+    },
+    "./home-tax-cashbill/request-collection": {
+      "types": "./dist/home-tax-cashbill/request-collection.d.mts",
+      "import": "./dist/home-tax-cashbill/request-collection.mjs"
+    },
+    "./home-tax-cashbill/get-collection-job-state": {
+      "types": "./dist/home-tax-cashbill/get-collection-job-state.d.mts",
+      "import": "./dist/home-tax-cashbill/get-collection-job-state.mjs"
+    },
+    "./home-tax-cashbill/list-active-collection-jobs": {
+      "types": "./dist/home-tax-cashbill/list-active-collection-jobs.d.mts",
+      "import": "./dist/home-tax-cashbill/list-active-collection-jobs.mjs"
+    },
+    "./home-tax-cashbill/search-cashbills": {
+      "types": "./dist/home-tax-cashbill/search-cashbills.d.mts",
+      "import": "./dist/home-tax-cashbill/search-cashbills.mjs"
+    },
+    "./home-tax-cashbill/get-cashbill-summary": {
+      "types": "./dist/home-tax-cashbill/get-cashbill-summary.d.mts",
+      "import": "./dist/home-tax-cashbill/get-cashbill-summary.mjs"
+    },
+    "./home-tax-cashbill/get-flat-rate-registration-url": {
+      "types": "./dist/home-tax-cashbill/get-flat-rate-registration-url.d.mts",
+      "import": "./dist/home-tax-cashbill/get-flat-rate-registration-url.mjs"
+    },
+    "./home-tax-cashbill/get-flat-rate-state": {
+      "types": "./dist/home-tax-cashbill/get-flat-rate-state.d.mts",
+      "import": "./dist/home-tax-cashbill/get-flat-rate-state.mjs"
+    },
+    "./home-tax-cashbill/get-charge-info": {
+      "types": "./dist/home-tax-cashbill/get-charge-info.d.mts",
+      "import": "./dist/home-tax-cashbill/get-charge-info.mjs"
+    },
+    "./home-tax-tax-invoice": {
+      "types": "./dist/home-tax-tax-invoice/index.d.mts",
+      "import": "./dist/home-tax-tax-invoice/index.mjs"
+    },
+    "./home-tax-tax-invoice/get-authentication-registration-url": {
+      "types": "./dist/home-tax-tax-invoice/get-authentication-registration-url.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-authentication-registration-url.mjs"
+    },
+    "./home-tax-tax-invoice/get-certificate-expiration": {
+      "types": "./dist/home-tax-tax-invoice/get-certificate-expiration.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-certificate-expiration.mjs"
+    },
+    "./home-tax-tax-invoice/validate-certificate": {
+      "types": "./dist/home-tax-tax-invoice/validate-certificate.d.mts",
+      "import": "./dist/home-tax-tax-invoice/validate-certificate.mjs"
+    },
+    "./home-tax-tax-invoice/register-department-user": {
+      "types": "./dist/home-tax-tax-invoice/register-department-user.d.mts",
+      "import": "./dist/home-tax-tax-invoice/register-department-user.mjs"
+    },
+    "./home-tax-tax-invoice/check-department-user-registration": {
+      "types": "./dist/home-tax-tax-invoice/check-department-user-registration.d.mts",
+      "import": "./dist/home-tax-tax-invoice/check-department-user-registration.mjs"
+    },
+    "./home-tax-tax-invoice/validate-department-user-login": {
+      "types": "./dist/home-tax-tax-invoice/validate-department-user-login.d.mts",
+      "import": "./dist/home-tax-tax-invoice/validate-department-user-login.mjs"
+    },
+    "./home-tax-tax-invoice/delete-department-user": {
+      "types": "./dist/home-tax-tax-invoice/delete-department-user.d.mts",
+      "import": "./dist/home-tax-tax-invoice/delete-department-user.mjs"
+    },
+    "./home-tax-tax-invoice/request-collection": {
+      "types": "./dist/home-tax-tax-invoice/request-collection.d.mts",
+      "import": "./dist/home-tax-tax-invoice/request-collection.mjs"
+    },
+    "./home-tax-tax-invoice/get-collection-state": {
+      "types": "./dist/home-tax-tax-invoice/get-collection-state.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-collection-state.mjs"
+    },
+    "./home-tax-tax-invoice/list-active-collections": {
+      "types": "./dist/home-tax-tax-invoice/list-active-collections.d.mts",
+      "import": "./dist/home-tax-tax-invoice/list-active-collections.mjs"
+    },
+    "./home-tax-tax-invoice/search-tax-invoices": {
+      "types": "./dist/home-tax-tax-invoice/search-tax-invoices.d.mts",
+      "import": "./dist/home-tax-tax-invoice/search-tax-invoices.mjs"
+    },
+    "./home-tax-tax-invoice/get-tax-invoice-totals": {
+      "types": "./dist/home-tax-tax-invoice/get-tax-invoice-totals.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-tax-invoice-totals.mjs"
+    },
+    "./home-tax-tax-invoice/get-tax-invoice": {
+      "types": "./dist/home-tax-tax-invoice/get-tax-invoice.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-tax-invoice.mjs"
+    },
+    "./home-tax-tax-invoice/get-tax-invoice-xml": {
+      "types": "./dist/home-tax-tax-invoice/get-tax-invoice-xml.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-tax-invoice-xml.mjs"
+    },
+    "./home-tax-tax-invoice/get-tax-invoice-popup-url": {
+      "types": "./dist/home-tax-tax-invoice/get-tax-invoice-popup-url.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-tax-invoice-popup-url.mjs"
+    },
+    "./home-tax-tax-invoice/get-tax-invoice-print-url": {
+      "types": "./dist/home-tax-tax-invoice/get-tax-invoice-print-url.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-tax-invoice-print-url.mjs"
+    },
+    "./home-tax-tax-invoice/get-flat-rate-application-url": {
+      "types": "./dist/home-tax-tax-invoice/get-flat-rate-application-url.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-flat-rate-application-url.mjs"
+    },
+    "./home-tax-tax-invoice/get-flat-rate-state": {
+      "types": "./dist/home-tax-tax-invoice/get-flat-rate-state.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-flat-rate-state.mjs"
+    },
+    "./home-tax-tax-invoice/get-charge-info": {
+      "types": "./dist/home-tax-tax-invoice/get-charge-info.d.mts",
+      "import": "./dist/home-tax-tax-invoice/get-charge-info.mjs"
+    },
+    "./kakao": {
+      "types": "./dist/kakao/index.d.mts",
+      "import": "./dist/kakao/index.mjs"
+    },
+    "./kakao/get-business-channel-management-url": {
+      "types": "./dist/kakao/get-business-channel-management-url.d.mts",
+      "import": "./dist/kakao/get-business-channel-management-url.mjs"
+    },
+    "./kakao/list-business-channels": {
+      "types": "./dist/kakao/list-business-channels.d.mts",
+      "import": "./dist/kakao/list-business-channels.mjs"
+    },
+    "./kakao/get-sender-number-management-url": {
+      "types": "./dist/kakao/get-sender-number-management-url.d.mts",
+      "import": "./dist/kakao/get-sender-number-management-url.mjs"
+    },
+    "./kakao/list-sender-numbers": {
+      "types": "./dist/kakao/list-sender-numbers.d.mts",
+      "import": "./dist/kakao/list-sender-numbers.mjs"
+    },
+    "./kakao/check-sender-number-registration": {
+      "types": "./dist/kakao/check-sender-number-registration.d.mts",
+      "import": "./dist/kakao/check-sender-number-registration.mjs"
+    },
+    "./kakao/get-notification-template-management-url": {
+      "types": "./dist/kakao/get-notification-template-management-url.d.mts",
+      "import": "./dist/kakao/get-notification-template-management-url.mjs"
+    },
+    "./kakao/get-notification-template": {
+      "types": "./dist/kakao/get-notification-template.d.mts",
+      "import": "./dist/kakao/get-notification-template.mjs"
+    },
+    "./kakao/list-notification-templates": {
+      "types": "./dist/kakao/list-notification-templates.d.mts",
+      "import": "./dist/kakao/list-notification-templates.mjs"
+    },
+    "./kakao/get-brand-template-management-url": {
+      "types": "./dist/kakao/get-brand-template-management-url.d.mts",
+      "import": "./dist/kakao/get-brand-template-management-url.mjs"
+    },
+    "./kakao/get-brand-template": {
+      "types": "./dist/kakao/get-brand-template.d.mts",
+      "import": "./dist/kakao/get-brand-template.mjs"
+    },
+    "./kakao/list-brand-templates": {
+      "types": "./dist/kakao/list-brand-templates.d.mts",
+      "import": "./dist/kakao/list-brand-templates.mjs"
+    },
+    "./kakao/upload-brand-image-from-path": {
+      "types": "./dist/kakao/upload-brand-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-image-from-binary.mjs"
+    },
+    "./kakao/upload-brand-wide-image-from-path": {
+      "types": "./dist/kakao/upload-brand-wide-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-wide-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-wide-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-wide-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-wide-image-from-binary.mjs"
+    },
+    "./kakao/upload-brand-wide-list-main-image-from-path": {
+      "types": "./dist/kakao/upload-brand-wide-list-main-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-wide-list-main-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-wide-list-main-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-wide-list-main-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-wide-list-main-image-from-binary.mjs"
+    },
+    "./kakao/upload-brand-wide-list-image-from-path": {
+      "types": "./dist/kakao/upload-brand-wide-list-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-wide-list-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-wide-list-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-wide-list-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-wide-list-image-from-binary.mjs"
+    },
+    "./kakao/upload-brand-carousel-feed-image-from-path": {
+      "types": "./dist/kakao/upload-brand-carousel-feed-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-carousel-feed-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-carousel-feed-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-carousel-feed-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-carousel-feed-image-from-binary.mjs"
+    },
+    "./kakao/upload-brand-commerce-image-from-path": {
+      "types": "./dist/kakao/upload-brand-commerce-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-commerce-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-commerce-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-commerce-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-commerce-image-from-binary.mjs"
+    },
+    "./kakao/upload-brand-carousel-commerce-image-from-path": {
+      "types": "./dist/kakao/upload-brand-carousel-commerce-image-from-path.d.mts",
+      "import": "./dist/kakao/upload-brand-carousel-commerce-image-from-path.mjs"
+    },
+    "./kakao/upload-brand-carousel-commerce-image-from-binary": {
+      "types": "./dist/kakao/upload-brand-carousel-commerce-image-from-binary.d.mts",
+      "import": "./dist/kakao/upload-brand-carousel-commerce-image-from-binary.mjs"
+    },
+    "./kakao/send-notification-message": {
+      "types": "./dist/kakao/send-notification-message.d.mts",
+      "import": "./dist/kakao/send-notification-message.mjs"
+    },
+    "./kakao/send-notification-messages": {
+      "types": "./dist/kakao/send-notification-messages.d.mts",
+      "import": "./dist/kakao/send-notification-messages.mjs"
+    },
+    "./kakao/send-identical-notification-messages": {
+      "types": "./dist/kakao/send-identical-notification-messages.d.mts",
+      "import": "./dist/kakao/send-identical-notification-messages.mjs"
+    },
+    "./kakao/send-friend-text-message": {
+      "types": "./dist/kakao/send-friend-text-message.d.mts",
+      "import": "./dist/kakao/send-friend-text-message.mjs"
+    },
+    "./kakao/send-friend-text-messages": {
+      "types": "./dist/kakao/send-friend-text-messages.d.mts",
+      "import": "./dist/kakao/send-friend-text-messages.mjs"
+    },
+    "./kakao/send-identical-friend-text-messages": {
+      "types": "./dist/kakao/send-identical-friend-text-messages.d.mts",
+      "import": "./dist/kakao/send-identical-friend-text-messages.mjs"
+    },
+    "./kakao/send-friend-image-message": {
+      "types": "./dist/kakao/send-friend-image-message.d.mts",
+      "import": "./dist/kakao/send-friend-image-message.mjs"
+    },
+    "./kakao/send-friend-image-messages": {
+      "types": "./dist/kakao/send-friend-image-messages.d.mts",
+      "import": "./dist/kakao/send-friend-image-messages.mjs"
+    },
+    "./kakao/send-identical-friend-image-messages": {
+      "types": "./dist/kakao/send-identical-friend-image-messages.d.mts",
+      "import": "./dist/kakao/send-identical-friend-image-messages.mjs"
+    },
+    "./kakao/send-brand-text-messages": {
+      "types": "./dist/kakao/send-brand-text-messages.d.mts",
+      "import": "./dist/kakao/send-brand-text-messages.mjs"
+    },
+    "./kakao/send-brand-image-messages": {
+      "types": "./dist/kakao/send-brand-image-messages.d.mts",
+      "import": "./dist/kakao/send-brand-image-messages.mjs"
+    },
+    "./kakao/send-brand-wide-image-messages": {
+      "types": "./dist/kakao/send-brand-wide-image-messages.d.mts",
+      "import": "./dist/kakao/send-brand-wide-image-messages.mjs"
+    },
+    "./kakao/send-brand-wide-list-messages": {
+      "types": "./dist/kakao/send-brand-wide-list-messages.d.mts",
+      "import": "./dist/kakao/send-brand-wide-list-messages.mjs"
+    },
+    "./kakao/send-brand-carousel-feed-messages": {
+      "types": "./dist/kakao/send-brand-carousel-feed-messages.d.mts",
+      "import": "./dist/kakao/send-brand-carousel-feed-messages.mjs"
+    },
+    "./kakao/send-brand-commerce-messages": {
+      "types": "./dist/kakao/send-brand-commerce-messages.d.mts",
+      "import": "./dist/kakao/send-brand-commerce-messages.mjs"
+    },
+    "./kakao/send-brand-carousel-commerce-messages": {
+      "types": "./dist/kakao/send-brand-carousel-commerce-messages.d.mts",
+      "import": "./dist/kakao/send-brand-carousel-commerce-messages.mjs"
+    },
+    "./kakao/send-brand-template-messages": {
+      "types": "./dist/kakao/send-brand-template-messages.d.mts",
+      "import": "./dist/kakao/send-brand-template-messages.mjs"
+    },
+    "./kakao/cancel-reserved-messages-by-receipt-number": {
+      "types": "./dist/kakao/cancel-reserved-messages-by-receipt-number.d.mts",
+      "import": "./dist/kakao/cancel-reserved-messages-by-receipt-number.mjs"
+    },
+    "./kakao/cancel-reserved-messages-by-request-number": {
+      "types": "./dist/kakao/cancel-reserved-messages-by-request-number.d.mts",
+      "import": "./dist/kakao/cancel-reserved-messages-by-request-number.mjs"
+    },
+    "./kakao/cancel-reserved-recipient-by-receipt-number": {
+      "types": "./dist/kakao/cancel-reserved-recipient-by-receipt-number.d.mts",
+      "import": "./dist/kakao/cancel-reserved-recipient-by-receipt-number.mjs"
+    },
+    "./kakao/cancel-reserved-recipient-by-request-number": {
+      "types": "./dist/kakao/cancel-reserved-recipient-by-request-number.d.mts",
+      "import": "./dist/kakao/cancel-reserved-recipient-by-request-number.mjs"
+    },
+    "./kakao/get-messages-by-receipt-number": {
+      "types": "./dist/kakao/get-messages-by-receipt-number.d.mts",
+      "import": "./dist/kakao/get-messages-by-receipt-number.mjs"
+    },
+    "./kakao/get-messages-by-request-number": {
+      "types": "./dist/kakao/get-messages-by-request-number.d.mts",
+      "import": "./dist/kakao/get-messages-by-request-number.mjs"
+    },
+    "./kakao/search-messages": {
+      "types": "./dist/kakao/search-messages.d.mts",
+      "import": "./dist/kakao/search-messages.mjs"
+    },
+    "./kakao/get-message-history-url": {
+      "types": "./dist/kakao/get-message-history-url.d.mts",
+      "import": "./dist/kakao/get-message-history-url.mjs"
+    },
+    "./kakao/get-message-unit-cost": {
+      "types": "./dist/kakao/get-message-unit-cost.d.mts",
+      "import": "./dist/kakao/get-message-unit-cost.mjs"
+    },
+    "./kakao/get-message-charge-info": {
+      "types": "./dist/kakao/get-message-charge-info.d.mts",
+      "import": "./dist/kakao/get-message-charge-info.mjs"
+    },
+    "./message": {
+      "types": "./dist/message/index.d.mts",
+      "import": "./dist/message/index.mjs"
+    },
+    "./message/get-sender-number-registration-url": {
+      "types": "./dist/message/get-sender-number-registration-url.d.mts",
+      "import": "./dist/message/get-sender-number-registration-url.mjs"
+    },
+    "./message/get-sender-numbers": {
+      "types": "./dist/message/get-sender-numbers.d.mts",
+      "import": "./dist/message/get-sender-numbers.mjs"
+    },
+    "./message/check-sender-number": {
+      "types": "./dist/message/check-sender-number.d.mts",
+      "import": "./dist/message/check-sender-number.mjs"
+    },
+    "./message/get-deny-number-info": {
+      "types": "./dist/message/get-deny-number-info.d.mts",
+      "import": "./dist/message/get-deny-number-info.mjs"
+    },
+    "./message/get-denied-numbers": {
+      "types": "./dist/message/get-denied-numbers.d.mts",
+      "import": "./dist/message/get-denied-numbers.mjs"
+    },
+    "./message/send-short-message": {
+      "types": "./dist/message/send-short-message.d.mts",
+      "import": "./dist/message/send-short-message.mjs"
+    },
+    "./message/send-long-message": {
+      "types": "./dist/message/send-long-message.d.mts",
+      "import": "./dist/message/send-long-message.mjs"
+    },
+    "./message/send-auto-length-message": {
+      "types": "./dist/message/send-auto-length-message.d.mts",
+      "import": "./dist/message/send-auto-length-message.mjs"
+    },
+    "./message/send-image-message": {
+      "types": "./dist/message/send-image-message.d.mts",
+      "import": "./dist/message/send-image-message.mjs"
+    },
+    "./message/cancel-scheduled-messages-by-receipt-number": {
+      "types": "./dist/message/cancel-scheduled-messages-by-receipt-number.d.mts",
+      "import": "./dist/message/cancel-scheduled-messages-by-receipt-number.mjs"
+    },
+    "./message/cancel-scheduled-messages-by-request-number": {
+      "types": "./dist/message/cancel-scheduled-messages-by-request-number.d.mts",
+      "import": "./dist/message/cancel-scheduled-messages-by-request-number.mjs"
+    },
+    "./message/cancel-scheduled-recipient-by-receipt-number": {
+      "types": "./dist/message/cancel-scheduled-recipient-by-receipt-number.d.mts",
+      "import": "./dist/message/cancel-scheduled-recipient-by-receipt-number.mjs"
+    },
+    "./message/cancel-scheduled-recipient-by-request-number": {
+      "types": "./dist/message/cancel-scheduled-recipient-by-request-number.d.mts",
+      "import": "./dist/message/cancel-scheduled-recipient-by-request-number.mjs"
+    },
+    "./message/get-messages-by-receipt-number": {
+      "types": "./dist/message/get-messages-by-receipt-number.d.mts",
+      "import": "./dist/message/get-messages-by-receipt-number.mjs"
+    },
+    "./message/get-messages-by-request-number": {
+      "types": "./dist/message/get-messages-by-request-number.d.mts",
+      "import": "./dist/message/get-messages-by-request-number.mjs"
+    },
+    "./message/get-message-states-by-receipt-numbers": {
+      "types": "./dist/message/get-message-states-by-receipt-numbers.d.mts",
+      "import": "./dist/message/get-message-states-by-receipt-numbers.mjs"
+    },
+    "./message/search-messages": {
+      "types": "./dist/message/search-messages.d.mts",
+      "import": "./dist/message/search-messages.mjs"
+    },
+    "./message/get-sent-message-list-url": {
+      "types": "./dist/message/get-sent-message-list-url.d.mts",
+      "import": "./dist/message/get-sent-message-list-url.mjs"
+    },
+    "./message/get-unit-cost": {
+      "types": "./dist/message/get-unit-cost.d.mts",
+      "import": "./dist/message/get-unit-cost.mjs"
+    },
+    "./message/get-charge-info": {
+      "types": "./dist/message/get-charge-info.d.mts",
+      "import": "./dist/message/get-charge-info.mjs"
+    },
+    "./statement": {
+      "types": "./dist/statement/index.d.mts",
+      "import": "./dist/statement/index.mjs"
+    },
+    "./statement/issue-statement-immediately": {
+      "types": "./dist/statement/issue-statement-immediately.d.mts",
+      "import": "./dist/statement/issue-statement-immediately.mjs"
+    },
+    "./statement/register-statement": {
+      "types": "./dist/statement/register-statement.d.mts",
+      "import": "./dist/statement/register-statement.mjs"
+    },
+    "./statement/update-statement": {
+      "types": "./dist/statement/update-statement.d.mts",
+      "import": "./dist/statement/update-statement.mjs"
+    },
+    "./statement/issue-statement": {
+      "types": "./dist/statement/issue-statement.d.mts",
+      "import": "./dist/statement/issue-statement.mjs"
+    },
+    "./statement/cancel-issued-statement": {
+      "types": "./dist/statement/cancel-issued-statement.d.mts",
+      "import": "./dist/statement/cancel-issued-statement.mjs"
+    },
+    "./statement/delete-statement": {
+      "types": "./dist/statement/delete-statement.d.mts",
+      "import": "./dist/statement/delete-statement.mjs"
+    },
+    "./statement/get-statement-info": {
+      "types": "./dist/statement/get-statement-info.d.mts",
+      "import": "./dist/statement/get-statement-info.mjs"
+    },
+    "./statement/get-statements-info": {
+      "types": "./dist/statement/get-statements-info.d.mts",
+      "import": "./dist/statement/get-statements-info.mjs"
+    },
+    "./statement/get-statement-detail-info": {
+      "types": "./dist/statement/get-statement-detail-info.d.mts",
+      "import": "./dist/statement/get-statement-detail-info.mjs"
+    },
+    "./statement/check-statement-management-key-in-use": {
+      "types": "./dist/statement/check-statement-management-key-in-use.d.mts",
+      "import": "./dist/statement/check-statement-management-key-in-use.mjs"
+    },
+    "./statement/search-statements": {
+      "types": "./dist/statement/search-statements.d.mts",
+      "import": "./dist/statement/search-statements.mjs"
+    },
+    "./statement/get-statement-logs": {
+      "types": "./dist/statement/get-statement-logs.d.mts",
+      "import": "./dist/statement/get-statement-logs.mjs"
+    },
+    "./statement/get-statement-box-url": {
+      "types": "./dist/statement/get-statement-box-url.d.mts",
+      "import": "./dist/statement/get-statement-box-url.mjs"
+    },
+    "./statement/get-statement-popup-url": {
+      "types": "./dist/statement/get-statement-popup-url.d.mts",
+      "import": "./dist/statement/get-statement-popup-url.mjs"
+    },
+    "./statement/get-statement-view-url": {
+      "types": "./dist/statement/get-statement-view-url.d.mts",
+      "import": "./dist/statement/get-statement-view-url.mjs"
+    },
+    "./statement/get-sender-statement-print-url": {
+      "types": "./dist/statement/get-sender-statement-print-url.d.mts",
+      "import": "./dist/statement/get-sender-statement-print-url.mjs"
+    },
+    "./statement/get-receiver-statement-print-url": {
+      "types": "./dist/statement/get-receiver-statement-print-url.d.mts",
+      "import": "./dist/statement/get-receiver-statement-print-url.mjs"
+    },
+    "./statement/get-bulk-statement-print-url": {
+      "types": "./dist/statement/get-bulk-statement-print-url.d.mts",
+      "import": "./dist/statement/get-bulk-statement-print-url.mjs"
+    },
+    "./statement/get-statement-mail-url": {
+      "types": "./dist/statement/get-statement-mail-url.d.mts",
+      "import": "./dist/statement/get-statement-mail-url.mjs"
+    },
+    "./statement/get-seal-and-attachment-registration-url": {
+      "types": "./dist/statement/get-seal-and-attachment-registration-url.d.mts",
+      "import": "./dist/statement/get-seal-and-attachment-registration-url.mjs"
+    },
+    "./statement/attach-file-from-path": {
+      "types": "./dist/statement/attach-file-from-path.d.mts",
+      "import": "./dist/statement/attach-file-from-path.mjs"
+    },
+    "./statement/attach-file-from-binary": {
+      "types": "./dist/statement/attach-file-from-binary.d.mts",
+      "import": "./dist/statement/attach-file-from-binary.mjs"
+    },
+    "./statement/delete-attached-file": {
+      "types": "./dist/statement/delete-attached-file.d.mts",
+      "import": "./dist/statement/delete-attached-file.mjs"
+    },
+    "./statement/get-attached-files": {
+      "types": "./dist/statement/get-attached-files.d.mts",
+      "import": "./dist/statement/get-attached-files.mjs"
+    },
+    "./statement/resend-statement-email": {
+      "types": "./dist/statement/resend-statement-email.d.mts",
+      "import": "./dist/statement/resend-statement-email.mjs"
+    },
+    "./statement/resend-statement-sms": {
+      "types": "./dist/statement/resend-statement-sms.d.mts",
+      "import": "./dist/statement/resend-statement-sms.mjs"
+    },
+    "./statement/resend-statement-fax": {
+      "types": "./dist/statement/resend-statement-fax.d.mts",
+      "import": "./dist/statement/resend-statement-fax.mjs"
+    },
+    "./statement/send-statement-fax": {
+      "types": "./dist/statement/send-statement-fax.d.mts",
+      "import": "./dist/statement/send-statement-fax.mjs"
+    },
+    "./statement/attach-statement": {
+      "types": "./dist/statement/attach-statement.d.mts",
+      "import": "./dist/statement/attach-statement.mjs"
+    },
+    "./statement/detach-statement": {
+      "types": "./dist/statement/detach-statement.d.mts",
+      "import": "./dist/statement/detach-statement.mjs"
+    },
+    "./statement/get-email-send-settings": {
+      "types": "./dist/statement/get-email-send-settings.d.mts",
+      "import": "./dist/statement/get-email-send-settings.mjs"
+    },
+    "./statement/update-email-send-settings": {
+      "types": "./dist/statement/update-email-send-settings.d.mts",
+      "import": "./dist/statement/update-email-send-settings.mjs"
+    },
+    "./statement/get-charge-info": {
+      "types": "./dist/statement/get-charge-info.d.mts",
+      "import": "./dist/statement/get-charge-info.mjs"
+    },
+    "./statement/get-unit-cost": {
+      "types": "./dist/statement/get-unit-cost.d.mts",
+      "import": "./dist/statement/get-unit-cost.mjs"
+    },
+    "./tax-invoice": {
+      "types": "./dist/tax-invoice/index.d.mts",
+      "import": "./dist/tax-invoice/index.mjs"
+    },
+    "./tax-invoice/issue-invoice-immediately": {
+      "types": "./dist/tax-invoice/issue-invoice-immediately.d.mts",
+      "import": "./dist/tax-invoice/issue-invoice-immediately.mjs"
+    },
+    "./tax-invoice/submit-bulk-issue": {
+      "types": "./dist/tax-invoice/submit-bulk-issue.d.mts",
+      "import": "./dist/tax-invoice/submit-bulk-issue.mjs"
+    },
+    "./tax-invoice/get-bulk-issue-submission-result": {
+      "types": "./dist/tax-invoice/get-bulk-issue-submission-result.d.mts",
+      "import": "./dist/tax-invoice/get-bulk-issue-submission-result.mjs"
+    },
+    "./tax-invoice/register-invoice": {
+      "types": "./dist/tax-invoice/register-invoice.d.mts",
+      "import": "./dist/tax-invoice/register-invoice.mjs"
+    },
+    "./tax-invoice/update-invoice": {
+      "types": "./dist/tax-invoice/update-invoice.d.mts",
+      "import": "./dist/tax-invoice/update-invoice.mjs"
+    },
+    "./tax-invoice/issue-invoice": {
+      "types": "./dist/tax-invoice/issue-invoice.d.mts",
+      "import": "./dist/tax-invoice/issue-invoice.mjs"
+    },
+    "./tax-invoice/cancel-issued-invoice": {
+      "types": "./dist/tax-invoice/cancel-issued-invoice.d.mts",
+      "import": "./dist/tax-invoice/cancel-issued-invoice.mjs"
+    },
+    "./tax-invoice/request-reverse-issue-immediately": {
+      "types": "./dist/tax-invoice/request-reverse-issue-immediately.d.mts",
+      "import": "./dist/tax-invoice/request-reverse-issue-immediately.mjs"
+    },
+    "./tax-invoice/request-reverse-issue": {
+      "types": "./dist/tax-invoice/request-reverse-issue.d.mts",
+      "import": "./dist/tax-invoice/request-reverse-issue.mjs"
+    },
+    "./tax-invoice/cancel-reverse-issue-request": {
+      "types": "./dist/tax-invoice/cancel-reverse-issue-request.d.mts",
+      "import": "./dist/tax-invoice/cancel-reverse-issue-request.mjs"
+    },
+    "./tax-invoice/refuse-reverse-issue-request": {
+      "types": "./dist/tax-invoice/refuse-reverse-issue-request.d.mts",
+      "import": "./dist/tax-invoice/refuse-reverse-issue-request.mjs"
+    },
+    "./tax-invoice/send-invoice": {
+      "types": "./dist/tax-invoice/send-invoice.d.mts",
+      "import": "./dist/tax-invoice/send-invoice.mjs"
+    },
+    "./tax-invoice/cancel-invoice-send": {
+      "types": "./dist/tax-invoice/cancel-invoice-send.d.mts",
+      "import": "./dist/tax-invoice/cancel-invoice-send.mjs"
+    },
+    "./tax-invoice/accept-invoice": {
+      "types": "./dist/tax-invoice/accept-invoice.d.mts",
+      "import": "./dist/tax-invoice/accept-invoice.mjs"
+    },
+    "./tax-invoice/deny-invoice": {
+      "types": "./dist/tax-invoice/deny-invoice.d.mts",
+      "import": "./dist/tax-invoice/deny-invoice.mjs"
+    },
+    "./tax-invoice/delete-invoice": {
+      "types": "./dist/tax-invoice/delete-invoice.d.mts",
+      "import": "./dist/tax-invoice/delete-invoice.mjs"
+    },
+    "./tax-invoice/send-invoice-to-nts": {
+      "types": "./dist/tax-invoice/send-invoice-to-nts.d.mts",
+      "import": "./dist/tax-invoice/send-invoice-to-nts.mjs"
+    },
+    "./tax-invoice/get-invoice-info": {
+      "types": "./dist/tax-invoice/get-invoice-info.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-info.mjs"
+    },
+    "./tax-invoice/get-invoices-info": {
+      "types": "./dist/tax-invoice/get-invoices-info.d.mts",
+      "import": "./dist/tax-invoice/get-invoices-info.mjs"
+    },
+    "./tax-invoice/get-invoice-detail-info": {
+      "types": "./dist/tax-invoice/get-invoice-detail-info.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-detail-info.mjs"
+    },
+    "./tax-invoice/check-invoice-management-key-in-use": {
+      "types": "./dist/tax-invoice/check-invoice-management-key-in-use.d.mts",
+      "import": "./dist/tax-invoice/check-invoice-management-key-in-use.mjs"
+    },
+    "./tax-invoice/get-invoice-xml": {
+      "types": "./dist/tax-invoice/get-invoice-xml.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-xml.mjs"
+    },
+    "./tax-invoice/download-invoice-pdf": {
+      "types": "./dist/tax-invoice/download-invoice-pdf.d.mts",
+      "import": "./dist/tax-invoice/download-invoice-pdf.mjs"
+    },
+    "./tax-invoice/search-invoices": {
+      "types": "./dist/tax-invoice/search-invoices.d.mts",
+      "import": "./dist/tax-invoice/search-invoices.mjs"
+    },
+    "./tax-invoice/get-invoice-logs": {
+      "types": "./dist/tax-invoice/get-invoice-logs.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-logs.mjs"
+    },
+    "./tax-invoice/get-tax-invoice-box-url": {
+      "types": "./dist/tax-invoice/get-tax-invoice-box-url.d.mts",
+      "import": "./dist/tax-invoice/get-tax-invoice-box-url.mjs"
+    },
+    "./tax-invoice/get-invoice-popup-url": {
+      "types": "./dist/tax-invoice/get-invoice-popup-url.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-popup-url.mjs"
+    },
+    "./tax-invoice/get-invoice-view-url": {
+      "types": "./dist/tax-invoice/get-invoice-view-url.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-view-url.mjs"
+    },
+    "./tax-invoice/get-supplier-invoice-print-url": {
+      "types": "./dist/tax-invoice/get-supplier-invoice-print-url.d.mts",
+      "import": "./dist/tax-invoice/get-supplier-invoice-print-url.mjs"
+    },
+    "./tax-invoice/get-buyer-invoice-print-url": {
+      "types": "./dist/tax-invoice/get-buyer-invoice-print-url.d.mts",
+      "import": "./dist/tax-invoice/get-buyer-invoice-print-url.mjs"
+    },
+    "./tax-invoice/get-legacy-invoice-print-url": {
+      "types": "./dist/tax-invoice/get-legacy-invoice-print-url.d.mts",
+      "import": "./dist/tax-invoice/get-legacy-invoice-print-url.mjs"
+    },
+    "./tax-invoice/get-bulk-invoice-print-url": {
+      "types": "./dist/tax-invoice/get-bulk-invoice-print-url.d.mts",
+      "import": "./dist/tax-invoice/get-bulk-invoice-print-url.mjs"
+    },
+    "./tax-invoice/get-invoice-mail-url": {
+      "types": "./dist/tax-invoice/get-invoice-mail-url.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-mail-url.mjs"
+    },
+    "./tax-invoice/get-invoice-pdf-url": {
+      "types": "./dist/tax-invoice/get-invoice-pdf-url.d.mts",
+      "import": "./dist/tax-invoice/get-invoice-pdf-url.mjs"
+    },
+    "./tax-invoice/get-seal-and-attachment-registration-url": {
+      "types": "./dist/tax-invoice/get-seal-and-attachment-registration-url.d.mts",
+      "import": "./dist/tax-invoice/get-seal-and-attachment-registration-url.mjs"
+    },
+    "./tax-invoice/attach-file-from-path": {
+      "types": "./dist/tax-invoice/attach-file-from-path.d.mts",
+      "import": "./dist/tax-invoice/attach-file-from-path.mjs"
+    },
+    "./tax-invoice/attach-file-from-binary": {
+      "types": "./dist/tax-invoice/attach-file-from-binary.d.mts",
+      "import": "./dist/tax-invoice/attach-file-from-binary.mjs"
+    },
+    "./tax-invoice/delete-attached-file": {
+      "types": "./dist/tax-invoice/delete-attached-file.d.mts",
+      "import": "./dist/tax-invoice/delete-attached-file.mjs"
+    },
+    "./tax-invoice/get-attached-files": {
+      "types": "./dist/tax-invoice/get-attached-files.d.mts",
+      "import": "./dist/tax-invoice/get-attached-files.mjs"
+    },
+    "./tax-invoice/resend-invoice-email": {
+      "types": "./dist/tax-invoice/resend-invoice-email.d.mts",
+      "import": "./dist/tax-invoice/resend-invoice-email.mjs"
+    },
+    "./tax-invoice/resend-invoice-sms": {
+      "types": "./dist/tax-invoice/resend-invoice-sms.d.mts",
+      "import": "./dist/tax-invoice/resend-invoice-sms.mjs"
+    },
+    "./tax-invoice/resend-invoice-fax": {
+      "types": "./dist/tax-invoice/resend-invoice-fax.d.mts",
+      "import": "./dist/tax-invoice/resend-invoice-fax.mjs"
+    },
+    "./tax-invoice/attach-invoice-statement": {
+      "types": "./dist/tax-invoice/attach-invoice-statement.d.mts",
+      "import": "./dist/tax-invoice/attach-invoice-statement.mjs"
+    },
+    "./tax-invoice/detach-invoice-statement": {
+      "types": "./dist/tax-invoice/detach-invoice-statement.d.mts",
+      "import": "./dist/tax-invoice/detach-invoice-statement.mjs"
+    },
+    "./tax-invoice/assign-invoice-management-key": {
+      "types": "./dist/tax-invoice/assign-invoice-management-key.d.mts",
+      "import": "./dist/tax-invoice/assign-invoice-management-key.mjs"
+    },
+    "./tax-invoice/get-email-send-settings": {
+      "types": "./dist/tax-invoice/get-email-send-settings.d.mts",
+      "import": "./dist/tax-invoice/get-email-send-settings.mjs"
+    },
+    "./tax-invoice/update-email-send-settings": {
+      "types": "./dist/tax-invoice/update-email-send-settings.d.mts",
+      "import": "./dist/tax-invoice/update-email-send-settings.mjs"
+    },
+    "./tax-invoice/get-send-to-nts-settings": {
+      "types": "./dist/tax-invoice/get-send-to-nts-settings.d.mts",
+      "import": "./dist/tax-invoice/get-send-to-nts-settings.mjs"
+    },
+    "./tax-invoice/get-email-public-keys": {
+      "types": "./dist/tax-invoice/get-email-public-keys.d.mts",
+      "import": "./dist/tax-invoice/get-email-public-keys.mjs"
+    },
+    "./tax-invoice/get-tax-certificate-registration-url": {
+      "types": "./dist/tax-invoice/get-tax-certificate-registration-url.d.mts",
+      "import": "./dist/tax-invoice/get-tax-certificate-registration-url.mjs"
+    },
+    "./tax-invoice/get-tax-certificate-expiration-date": {
+      "types": "./dist/tax-invoice/get-tax-certificate-expiration-date.d.mts",
+      "import": "./dist/tax-invoice/get-tax-certificate-expiration-date.mjs"
+    },
+    "./tax-invoice/check-tax-certificate-validation": {
+      "types": "./dist/tax-invoice/check-tax-certificate-validation.d.mts",
+      "import": "./dist/tax-invoice/check-tax-certificate-validation.mjs"
+    },
+    "./tax-invoice/get-tax-certificate-info": {
+      "types": "./dist/tax-invoice/get-tax-certificate-info.d.mts",
+      "import": "./dist/tax-invoice/get-tax-certificate-info.mjs"
+    },
+    "./tax-invoice/get-charge-info": {
+      "types": "./dist/tax-invoice/get-charge-info.d.mts",
+      "import": "./dist/tax-invoice/get-charge-info.mjs"
+    },
+    "./tax-invoice/get-unit-cost": {
+      "types": "./dist/tax-invoice/get-unit-cost.d.mts",
+      "import": "./dist/tax-invoice/get-unit-cost.mjs"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -56,7 +1310,6 @@
   },
   "scripts": {
     "build": "tsdown",
-    "build:preview": "jiti build/preview.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "lint": "oxlint --type-aware",
@@ -69,7 +1322,6 @@
     "clean": "del node_modules dist"
   },
   "dependencies": {
-    "@connextable/popbill-compat": "workspace:*",
     "@connextable/popbill-runtime": "workspace:*",
     "@connextable/popbill-spec": "workspace:*",
     "@connextable/popbill-utils": "workspace:*"

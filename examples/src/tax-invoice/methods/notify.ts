@@ -1,3 +1,11 @@
+import {
+  resendInvoiceEmail,
+  resendInvoiceSMS,
+  resendInvoiceFAX,
+  getEmailSendSettings,
+  updateEmailSendSettings,
+  getSendToNTSSettings,
+} from '@connextable/popbill/tax-invoice'
 import type { MethodDefinition } from './types.ts'
 import { DEFAULT_TAX_INVOICE_EMAIL_TYPE, type TaxInvoiceEmailType, type UpdateEmailSendSettingsInput } from '../types.ts'
 import { createDocumentRequest, prepareIssuedInvoiceKey } from './helpers.ts'
@@ -16,7 +24,7 @@ export const NOTIFY_METHODS = {
         ...createDocumentRequest(context, managementKey),
         receiverEmailAddress: context.config.receiverEmail,
       }
-      await runner.run('resendInvoiceEmail', input, () => context.service.resendInvoiceEmail(input), summarizeOperationResult)
+      await runner.run('resendInvoiceEmail', input, () => resendInvoiceEmail(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -34,7 +42,7 @@ export const NOTIFY_METHODS = {
         receiverPhoneNumber: context.config.receiverPhoneNumber,
         messageBody: 'examples resend sms by method',
       }
-      await runner.run('resendInvoiceSMS', input, () => context.service.resendInvoiceSMS(input), summarizeOperationResult)
+      await runner.run('resendInvoiceSMS', input, () => resendInvoiceSMS(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -51,7 +59,7 @@ export const NOTIFY_METHODS = {
         senderNumber: context.config.senderFaxNumber,
         receiverNumber: context.config.receiverFaxNumber,
       }
-      await runner.run('resendInvoiceFAX', input, () => context.service.resendInvoiceFAX(input), summarizeOperationResult)
+      await runner.run('resendInvoiceFAX', input, () => resendInvoiceFAX(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -61,7 +69,7 @@ export const NOTIFY_METHODS = {
       const input = {
         businessNumber: context.businessNumber,
       }
-      await runner.run('getEmailSendSettings', input, () => context.service.getEmailSendSettings(input), summarizeArrayLength)
+      await runner.run('getEmailSendSettings', input, () => getEmailSendSettings(context.client, input), summarizeArrayLength)
     },
   },
 
@@ -75,7 +83,7 @@ export const NOTIFY_METHODS = {
       const settingsResult = await runner.run(
         'setup.getEmailSendSettings',
         businessInput,
-        () => context.service.getEmailSendSettings(businessInput),
+        () => getEmailSendSettings(context.client, businessInput),
         summarizeArrayLength
       )
 
@@ -89,7 +97,7 @@ export const NOTIFY_METHODS = {
         emailType: emailType ?? DEFAULT_TAX_INVOICE_EMAIL_TYPE,
         sendEnabled: true,
       }
-      await runner.run('updateEmailSendSettings', input, () => context.service.updateEmailSendSettings(input), summarizeOperationResult)
+      await runner.run('updateEmailSendSettings', input, () => updateEmailSendSettings(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -99,7 +107,7 @@ export const NOTIFY_METHODS = {
       const input = {
         businessNumber: context.businessNumber,
       }
-      await runner.run('getSendToNTSSettings', input, () => context.service.getSendToNTSSettings(input), summarizeGenericObject)
+      await runner.run('getSendToNTSSettings', input, () => getSendToNTSSettings(context.client, input), summarizeGenericObject)
     },
   },
 } as const satisfies Record<string, MethodDefinition>

@@ -1,3 +1,4 @@
+import { getSenderNumbers, sendShortMessage, getMessagesByRequestNumber } from '@connextable/popbill/message'
 import { createPopbillClient } from '@connextable/popbill'
 
 /** Read-only by default. Set POPBILL_RUN_MESSAGE_SEND=true to send one test SMS. */
@@ -8,24 +9,23 @@ export async function runMessageExample(send = false) {
     userId: process.env.POPBILL_USER_ID ?? '',
     isTest: true,
   })
-  const service = client.services.message
   const businessNumber = process.env.POPBILL_CORP_NUM ?? ''
   const senderNumber = process.env.POPBILL_MESSAGE_SENDER_NUMBER ?? ''
-  const senders = await service.getSenderNumbers({ businessNumber })
+  const senders = await getSenderNumbers(client, { businessNumber })
   if (!send) return { senders }
   const receiverNumber = process.env.POPBILL_MESSAGE_RECEIVER_NUMBER ?? ''
   if (!senderNumber || !receiverNumber) throw new Error('Set POPBILL_MESSAGE_SENDER_NUMBER and POPBILL_MESSAGE_RECEIVER_NUMBER.')
   const requestNumber = 'EXAMPLE-' + Date.now()
   // Persist this value before sending when recovery across process restarts is required.
   console.log({ requestNumber })
-  const receipt = await service.sendShortMessage({
+  const receipt = await sendShortMessage(client, {
     businessNumber,
     senderNumber,
     body: '문자 SDK 테스트',
     recipients: [{ receiverNumber }],
     requestNumber,
   })
-  return { senders, receipt, messages: await service.getMessagesByRequestNumber({ businessNumber, requestNumber }) }
+  return { senders, receipt, messages: await getMessagesByRequestNumber(client, { businessNumber, requestNumber }) }
 }
 
 const mode = process.argv.slice(2).filter((argument) => argument !== '--')[0] ?? 'senders'

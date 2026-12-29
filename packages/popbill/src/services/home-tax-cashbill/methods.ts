@@ -1,5 +1,3 @@
-import type { HomeTaxCashbillService } from './types'
-
 export const HOME_TAX_CASHBILL_METHODS = [
   // 인증관리
   'getAuthenticationRegistrationUrl',
@@ -20,4 +18,4 @@ export const HOME_TAX_CASHBILL_METHODS = [
   'getFlatRateRegistrationUrl',
   'getFlatRateState',
   'getChargeInfo',
-] as const satisfies readonly (keyof HomeTaxCashbillService)[]
+] as const

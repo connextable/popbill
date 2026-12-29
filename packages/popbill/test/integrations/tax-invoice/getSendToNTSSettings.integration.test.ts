@@ -1,10 +1,11 @@
+import { getSendToNTSSettings } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
 describeTaxInvoiceIntegration('popbill tax-invoice integration: getSendToNTSSettings', () => {
   test('getSendToNTSSettings succeeds', async () => {
     const context = testkit.createTaxInvoiceMethodContext()
-    const response = await context.service.getSendToNTSSettings({
+    const response = await getSendToNTSSettings(context.client, {
       businessNumber: context.businessNumber,
     })
 

@@ -1,5 +1,18 @@
+import {
+  getStatementInfo,
+  resendStatementSMS,
+  registerStatement,
+  updateStatement,
+  issueStatement,
+  searchStatements,
+  getStatementViewURL,
+  cancelIssuedStatement,
+  deleteStatement,
+} from '@/services/statement'
+import { getInvoiceInfo } from '@/services/tax-invoice'
 import { expectTypeOf } from 'vitest'
-import { createPopbillClient, type ResendStatementSMSInput } from '@/index'
+import { createPopbillClient } from '@/index'
+import type { ResendStatementSMSInput } from '@/services/statement'
 
 const BUSINESS_NUMBER = '1234567890'
 const DOCUMENT_KEY = { businessNumber: BUSINESS_NUMBER, documentTypeCode: 121, managementKey: 'STMT/001?x' } as const
@@ -23,10 +36,10 @@ describe('statement client and HTTP mock contract', () => {
       .mockResolvedValueOnce(Response.json({ session_token: 'statement-token', expiration: '2099-01-01T00:00:00Z', serviceID: 'POPBILL_TEST' }))
       .mockResolvedValueOnce(Response.json({ code: 1, message: '문자 전송 완료' }))
     vi.stubGlobal('fetch', fetchMock)
-    const service = createPopbillClient({ ...CONFIG, isTest: true }).services.statement
+    const client = createPopbillClient({ ...CONFIG, isTest: true })
 
     await expect(
-      service.resendStatementSMS({
+      resendStatementSMS(client, {
         ...DOCUMENT_KEY,
         senderPhoneNumber: '07043042991',
         receiverPhoneNumber: '01012345678',
@@ -64,7 +77,7 @@ describe('statement client and HTTP mock contract', () => {
       .mockResolvedValueOnce(Response.json(ok))
       .mockResolvedValueOnce(Response.json(ok))
     vi.stubGlobal('fetch', fetchMock)
-    const service = createPopbillClient({ ...CONFIG, isTest: true }).services.statement
+    const client = createPopbillClient({ ...CONFIG, isTest: true })
     const document = {
       documentTypeCode: 121 as const,
       managementKey: DOCUMENT_KEY.managementKey,
@@ -80,16 +93,16 @@ describe('statement client and HTTP mock contract', () => {
     }
     const before = structuredClone(document)
 
-    await expect(service.registerStatement({ businessNumber: BUSINESS_NUMBER, document })).resolves.toEqual({
+    await expect(registerStatement(client, { businessNumber: BUSINESS_NUMBER, document })).resolves.toEqual({
       resultCode: 1,
       resultMessage: 'mock success',
     })
-    await expect(service.updateStatement({ ...DOCUMENT_KEY, document })).resolves.toEqual({ resultCode: 1, resultMessage: 'mock success' })
-    await expect(service.issueStatement({ ...DOCUMENT_KEY, historyMemo: '발행 메모', emailSubject: '명세서 발행' })).resolves.toEqual({
+    await expect(updateStatement(client, { ...DOCUMENT_KEY, document })).resolves.toEqual({ resultCode: 1, resultMessage: 'mock success' })
+    await expect(issueStatement(client, { ...DOCUMENT_KEY, historyMemo: '발행 메모', emailSubject: '명세서 발행' })).resolves.toEqual({
       resultCode: 1,
       resultMessage: 'mock success',
     })
-    await expect(service.getStatementInfo(DOCUMENT_KEY)).resolves.toMatchObject({
+    await expect(getStatementInfo(client, DOCUMENT_KEY)).resolves.toMatchObject({
       itemKey: 'ITEM-001',
       stateCode: 300,
       totalSupplyCostAmount: '00020.50',
@@ -97,7 +110,7 @@ describe('statement client and HTTP mock contract', () => {
       isOpen: false,
     })
     await expect(
-      service.searchStatements({
+      searchStatements(client, {
         businessNumber: BUSINESS_NUMBER,
         searchDateType: 'W',
         startDate: '20261101',
@@ -107,12 +120,12 @@ describe('statement client and HTTP mock contract', () => {
         queryText: '회사 & 상품/?',
       })
     ).resolves.toMatchObject({ totalCount: 1, statementSummaries: [{ itemKey: 'ITEM-001' }] })
-    await expect(service.getStatementViewURL(DOCUMENT_KEY)).resolves.toEqual({ accessUrl: 'https://statement.example.test/view' })
-    await expect(service.cancelIssuedStatement({ ...DOCUMENT_KEY, historyMemo: '취소 메모' })).resolves.toEqual({
+    await expect(getStatementViewURL(client, DOCUMENT_KEY)).resolves.toEqual({ accessUrl: 'https://statement.example.test/view' })
+    await expect(cancelIssuedStatement(client, { ...DOCUMENT_KEY, historyMemo: '취소 메모' })).resolves.toEqual({
       resultCode: 1,
       resultMessage: 'mock success',
     })
-    await expect(service.deleteStatement(DOCUMENT_KEY)).resolves.toEqual({ resultCode: 1, resultMessage: 'mock success' })
+    await expect(deleteStatement(client, DOCUMENT_KEY)).resolves.toEqual({ resultCode: 1, resultMessage: 'mock success' })
 
     expect(document).toEqual(before)
     const requests = fetchMock.mock.calls.map(([input, init]) => ({ url: requestUrl(input), init: init!, headers: new Headers(init?.headers) }))
@@ -178,14 +191,14 @@ describe('statement client and HTTP mock contract', () => {
     const testClient = createPopbillClient({ ...CONFIG, isTest: true })
     const productionClient = createPopbillClient({ ...CONFIG, isTest: false, userId: 'production-user' })
 
-    await testClient.services.statement.getStatementInfo(DOCUMENT_KEY)
-    await productionClient.services.statement.getStatementInfo(DOCUMENT_KEY)
-    await testClient.services.taxInvoice.getInvoiceInfo({
+    await getStatementInfo(testClient, DOCUMENT_KEY)
+    await getStatementInfo(productionClient, DOCUMENT_KEY)
+    await getInvoiceInfo(testClient, {
       businessNumber: BUSINESS_NUMBER,
       invoiceDocumentKeyType: 'SELL',
       invoiceManagementKey: 'INV-001',
     })
-    await testClient.services.statement.getStatementInfo(DOCUMENT_KEY)
+    await getStatementInfo(testClient, DOCUMENT_KEY)
 
     const requests = fetchMock.mock.calls.map(([input, init]) => ({ url: requestUrl(input), init: init!, headers: new Headers(init?.headers) }))
     const tokens = requests.filter(({ url }) => url.pathname.endsWith('/Token'))
@@ -217,9 +230,9 @@ describe('statement client and HTTP mock contract', () => {
       .mockResolvedValueOnce(Response.json({ code: -12001, message: '발행 실패' }, { status: 400 }))
     vi.stubGlobal('fetch', fetchMock)
     const onError = vi.fn<(error: unknown) => void>()
-    const service = createPopbillClient({ ...CONFIG, isTest: true, onError }).services.statement
+    const client = createPopbillClient({ ...CONFIG, isTest: true, onError })
 
-    await expect(service.issueStatement(DOCUMENT_KEY)).rejects.toMatchObject({
+    await expect(issueStatement(client, DOCUMENT_KEY)).rejects.toMatchObject({
       code: -12001,
       message: '발행 실패',
       operation: 'statement.issueStatement',

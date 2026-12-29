@@ -14,6 +14,12 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -31,7 +37,17 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "plusFriendID": "fixture"
+      }
+    ],
+    "result": [
+      {
+        "channelSearchId": "fixture"
+      }
+    ]
   },
   {
     "name": "getSenderNumberManagementURL",
@@ -48,6 +64,12 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -65,7 +87,17 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "number": "1234567890"
+      }
+    ],
+    "result": [
+      {
+        "phoneNumber": "1234567890"
+      }
+    ]
   },
   {
     "name": "checkSenderNumberRegistration",
@@ -83,6 +115,14 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -100,6 +140,12 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -118,6 +164,46 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "plusFriendID": "fixture",
+      "templateCode": "fixture",
+      "templateName": "fixture",
+      "template": "fixture",
+      "ads": "fixture",
+      "appendix": "fixture",
+      "btns": [
+        {
+          "n": "fixture",
+          "t": "fixture"
+        }
+      ],
+      "secureYN": true,
+      "emphasizeType": "fixture",
+      "emphasizeTitle": "fixture",
+      "emphasizeSubtitle": "fixture",
+      "state": "fixture",
+      "stateDT": "fixture"
+    },
+    "result": {
+      "channelSearchId": "fixture",
+      "templateCode": "fixture",
+      "templateName": "fixture",
+      "messageBody": "fixture",
+      "advertisingText": "fixture",
+      "appendix": "fixture",
+      "buttons": [
+        {
+          "label": "fixture",
+          "typeCode": "fixture"
+        }
+      ],
+      "secure": true,
+      "emphasisType": "fixture",
+      "emphasizedTitle": "fixture",
+      "emphasizedSubtitle": "fixture",
+      "stateCode": "fixture",
+      "stateChangedAt": "fixture"
     }
   },
   {
@@ -135,7 +221,17 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "templateCode": "fixture"
+      }
+    ],
+    "result": [
+      {
+        "templateCode": "fixture"
+      }
+    ]
   },
   {
     "name": "getBrandTemplateManagementURL",
@@ -152,6 +248,12 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -170,6 +272,102 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "plusFriendID": "fixture",
+      "templateCode": "fixture",
+      "templateName": "fixture",
+      "templateType": "fixture",
+      "state": 1,
+      "stateDT": "fixture",
+      "header": "fixture",
+      "content": "fixture",
+      "imageUrl": "fixture",
+      "imageLink": "fixture",
+      "item": [
+        {
+          "title": "fixture",
+          "imageUrl": "fixture",
+          "linkMobile": "fixture"
+        }
+      ],
+      "commerce": {
+        "title": "fixture",
+        "regularPrice": 1
+      },
+      "head": {
+        "header": "fixture",
+        "content": "fixture",
+        "imageUrl": "fixture"
+      },
+      "carousel": [
+        {
+          "imageUrl": "fixture"
+        }
+      ],
+      "tail": {
+        "linkMobile": "fixture"
+      },
+      "btns": [
+        {
+          "n": "fixture",
+          "t": "fixture"
+        }
+      ],
+      "coupon": {
+        "title": "fixture",
+        "description": "fixture"
+      },
+      "addContent": "fixture",
+      "adultYN": true
+    },
+    "result": {
+      "channelSearchId": "fixture",
+      "templateCode": "fixture",
+      "templateName": "fixture",
+      "templateType": "fixture",
+      "heading": "fixture",
+      "messageBody": "fixture",
+      "imageUrl": "fixture",
+      "imageLink": "fixture",
+      "listItems": [
+        {
+          "title": "fixture",
+          "imageUrl": "fixture",
+          "mobileUrl": "fixture"
+        }
+      ],
+      "commerce": {
+        "title": "fixture",
+        "regularPrice": 1
+      },
+      "carouselHead": {
+        "heading": "fixture",
+        "messageBody": "fixture",
+        "imageUrl": "fixture"
+      },
+      "carouselItems": [
+        {
+          "imageUrl": "fixture"
+        }
+      ],
+      "carouselTail": {
+        "mobileUrl": "fixture"
+      },
+      "buttons": [
+        {
+          "label": "fixture",
+          "typeCode": "fixture"
+        }
+      ],
+      "coupon": {
+        "title": "fixture",
+        "description": "fixture"
+      },
+      "additionalContent": "fixture",
+      "adultOnly": true,
+      "stateCode": 1,
+      "stateChangedAt": "fixture"
     }
   },
   {
@@ -187,7 +385,17 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "templateCode": "fixture"
+      }
+    ],
+    "result": [
+      {
+        "templateCode": "fixture"
+      }
+    ]
   },
   {
     "name": "uploadBrandImageFromPath",
@@ -205,6 +413,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -224,6 +442,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -242,6 +470,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -261,6 +499,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -279,6 +527,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -298,6 +556,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -316,7 +584,21 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
-    }
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "result": [
+        {
+          "imageUrl": "fixture"
+        }
+      ]
+    },
+    "result": [
+      {
+        "imageUrl": "fixture"
+      }
+    ]
   },
   {
     "name": "uploadBrandWideListImageFromBinary",
@@ -339,7 +621,21 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
-    }
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "result": [
+        {
+          "imageUrl": "fixture"
+        }
+      ]
+    },
+    "result": [
+      {
+        "imageUrl": "fixture"
+      }
+    ]
   },
   {
     "name": "uploadBrandCarouselFeedImageFromPath",
@@ -357,7 +653,21 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
-    }
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "result": [
+        {
+          "imageUrl": "fixture"
+        }
+      ]
+    },
+    "result": [
+      {
+        "imageUrl": "fixture"
+      }
+    ]
   },
   {
     "name": "uploadBrandCarouselFeedImageFromBinary",
@@ -380,7 +690,21 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
-    }
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "result": [
+        {
+          "imageUrl": "fixture"
+        }
+      ]
+    },
+    "result": [
+      {
+        "imageUrl": "fixture"
+      }
+    ]
   },
   {
     "name": "uploadBrandCommerceImageFromPath",
@@ -398,6 +722,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -417,6 +751,16 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"image\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "imageUrl": "fixture",
+      "formField": "fixture",
+      "code": "1",
+      "message": "fixture"
+    },
+    "result": {
+      "imageUrl": "fixture",
+      "formField": "fixture"
     }
   },
   {
@@ -435,7 +779,21 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
-    }
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "result": [
+        {
+          "imageUrl": "fixture"
+        }
+      ]
+    },
+    "result": [
+      {
+        "imageUrl": "fixture"
+      }
+    ]
   },
   {
     "name": "uploadBrandCarouselCommerceImageFromBinary",
@@ -458,6 +816,20 @@
       "scopes": ["member", "153", "154", "155", "156", "157", "158", "159"],
       "contentType": "multipart/form-data;charset=utf-8; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"images\"; filename=\"fixture.bin\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
-    }
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "result": [
+        {
+          "imageUrl": "fixture"
+        }
+      ]
+    },
+    "result": [
+      {
+        "imageUrl": "fixture"
+      }
+    ]
   }
 ]

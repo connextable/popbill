@@ -1,3 +1,4 @@
+import { getInvoicesInfo } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -6,7 +7,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: getInvoicesInfo'
     const context = testkit.createTaxInvoiceMethodContext()
     const managementKey = await testkit.createDraftInvoice(context, 'GIS')
 
-    const response = await context.service.getInvoicesInfo({
+    const response = await getInvoicesInfo(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       invoiceManagementKeys: [managementKey],

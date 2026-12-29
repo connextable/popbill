@@ -1,3 +1,18 @@
+import {
+  issueInvoiceImmediately,
+  registerInvoice,
+  updateInvoice,
+  issueInvoice,
+  cancelIssuedInvoice,
+  deleteInvoice,
+  sendInvoiceToNTS,
+  requestReverseIssueImmediately,
+  requestReverseIssue,
+  cancelReverseIssueRequest,
+  refuseReverseIssueRequest,
+  submitBulkIssue,
+  getBulkIssueSubmissionResult,
+} from '@connextable/popbill/tax-invoice'
 import { createManagementKey, createSubmissionIdentifier } from '../taxinvoice-fixtures.ts'
 import { createCounterpartExampleContext } from '../context.ts'
 import type { MethodDefinition } from './types.ts'
@@ -19,7 +34,7 @@ export const ISSUE_METHODS = {
     description: '등록과 동시에 즉시 발행',
     async run(context, runner) {
       const input = createImmediateIssueInput(context, 'IMD')
-      await runner.run('issueInvoiceImmediately', input, () => context.service.issueInvoiceImmediately(input), summarizeOperationResult)
+      await runner.run('issueInvoiceImmediately', input, () => issueInvoiceImmediately(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -32,7 +47,7 @@ export const ISSUE_METHODS = {
         taxInvoiceDocument: createDocument(context, managementKey),
       }
 
-      await runner.run('registerInvoice', input, () => context.service.registerInvoice(input), summarizeOperationResult)
+      await runner.run('registerInvoice', input, () => registerInvoice(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -45,7 +60,7 @@ export const ISSUE_METHODS = {
       }
 
       const input = createUpdateDocumentInput(context, managementKey, 'UPD')
-      await runner.run('updateInvoice', input, () => context.service.updateInvoice(input), summarizeOperationResult)
+      await runner.run('updateInvoice', input, () => updateInvoice(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -65,7 +80,7 @@ export const ISSUE_METHODS = {
         emailSubject: 'examples issue by method',
         forceIssue: false,
       }
-      await runner.run('issueInvoice', input, () => context.service.issueInvoice(input), summarizeOperationResult)
+      await runner.run('issueInvoice', input, () => issueInvoice(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -81,7 +96,7 @@ export const ISSUE_METHODS = {
         ...createDocumentRequest(context, managementKey),
         historyMemo: 'examples cancel issue by method',
       }
-      await runner.run('cancelIssuedInvoice', input, () => context.service.cancelIssuedInvoice(input), summarizeOperationResult)
+      await runner.run('cancelIssuedInvoice', input, () => cancelIssuedInvoice(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -94,7 +109,7 @@ export const ISSUE_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('deleteInvoice', input, () => context.service.deleteInvoice(input), summarizeOperationResult)
+      await runner.run('deleteInvoice', input, () => deleteInvoice(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -107,7 +122,7 @@ export const ISSUE_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('sendInvoiceToNTS', input, () => context.service.sendInvoiceToNTS(input), summarizeOperationResult)
+      await runner.run('sendInvoiceToNTS', input, () => sendInvoiceToNTS(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -115,7 +130,7 @@ export const ISSUE_METHODS = {
     description: '등록과 동시에 역발행 요청',
     async run(context, runner) {
       const input = createImmediateReverseRequestInput(context, 'RIM')
-      await runner.run('requestReverseIssueImmediately', input, () => context.service.requestReverseIssueImmediately(input), summarizeOperationResult)
+      await runner.run('requestReverseIssueImmediately', input, () => requestReverseIssueImmediately(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -135,7 +150,7 @@ export const ISSUE_METHODS = {
         ...createDocumentRequest(context, buyerManagementKey, 'BUY'),
         historyMemo: 'examples reverse request by method',
       }
-      await runner.run('requestReverseIssue', input, () => context.service.requestReverseIssue(input), summarizeOperationResult)
+      await runner.run('requestReverseIssue', input, () => requestReverseIssue(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -151,7 +166,7 @@ export const ISSUE_METHODS = {
         ...createDocumentRequest(context, keys.requestManagementKey, 'BUY'),
         historyMemo: 'examples reverse request cancel by method',
       }
-      await runner.run('cancelReverseIssueRequest', input, () => context.service.cancelReverseIssueRequest(input), summarizeOperationResult)
+      await runner.run('cancelReverseIssueRequest', input, () => cancelReverseIssueRequest(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -173,7 +188,7 @@ export const ISSUE_METHODS = {
         ...createDocumentRequest(supplierContext, keys.refuseManagementKey, 'SELL'),
         historyMemo: 'examples reverse request refuse by method',
       }
-      await runner.run('refuseReverseIssueRequest', input, () => supplierContext.service.refuseReverseIssueRequest(input), summarizeOperationResult)
+      await runner.run('refuseReverseIssueRequest', input, () => refuseReverseIssueRequest(supplierContext.client, input), summarizeOperationResult)
     },
   },
 
@@ -186,7 +201,7 @@ export const ISSUE_METHODS = {
         taxInvoiceDocuments: [createDocument(context, createManagementKey('B01')), createDocument(context, createManagementKey('B02'))],
         forceIssue: false,
       }
-      await runner.run('submitBulkIssue', input, () => context.service.submitBulkIssue(input), summarizeOperationResult)
+      await runner.run('submitBulkIssue', input, () => submitBulkIssue(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -204,7 +219,7 @@ export const ISSUE_METHODS = {
       const setupResult = await runner.run(
         'setup.submitBulkIssue',
         setupInput,
-        () => context.service.submitBulkIssue(setupInput),
+        () => submitBulkIssue(context.client, setupInput),
         summarizeOperationResult
       )
       if (!setupResult.ok) {
@@ -215,7 +230,7 @@ export const ISSUE_METHODS = {
         businessNumber: context.businessNumber,
         submissionIdentifier,
       }
-      await runner.run('getBulkIssueSubmissionResult', input, () => context.service.getBulkIssueSubmissionResult(input), summarizeOperationResult)
+      await runner.run('getBulkIssueSubmissionResult', input, () => getBulkIssueSubmissionResult(context.client, input), summarizeOperationResult)
     },
   },
 } as const satisfies Record<string, MethodDefinition>

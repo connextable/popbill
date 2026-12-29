@@ -1,4 +1,4 @@
-import * as api from '@/services/kakao/functions'
+import * as api from '@/services/kakao'
 import { wireCases } from './wire'
 
 wireCases('kakao-w19', api)

@@ -1,3 +1,4 @@
+import { resendInvoiceEmail } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: resendInvoiceEma
     const managementKey = await testkit.createIssuedInvoice(context, 'EML')
 
     testkit.expectApiSuccess(
-      await context.service.resendInvoiceEmail({
+      await resendInvoiceEmail(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

@@ -1,3 +1,4 @@
+import { getInvoiceInfo, getInvoicesInfo } from '@/services/tax-invoice'
 import { PopbillErrorStage, PopbillErrorType, createPopbillClient } from '@/index'
 
 const CLIENT_CONFIG = {
@@ -59,7 +60,7 @@ describe('tax-invoice getInvoiceInfo', () => {
     const fetchMock = stubSuccessfulFetch()
     const client = createPopbillClient(CLIENT_CONFIG)
 
-    expect(await client.services.taxInvoice.getInvoiceInfo(GET_INFO_INPUT)).toMatchObject({
+    expect(await getInvoiceInfo(client, GET_INFO_INPUT)).toMatchObject({
       itemKey: '123456789012345678',
       taxType: '과세',
       writtenDate: '20260224',
@@ -95,7 +96,7 @@ describe('tax-invoice getInvoiceInfo', () => {
     { config: { acceptEncoding: 'br' }, header: 'Accept-Encoding', value: 'br' },
   ])('forwards configured $header', async ({ config, header, value }) => {
     const fetchMock = stubSuccessfulFetch()
-    await createPopbillClient({ ...CLIENT_CONFIG, ...config }).services.taxInvoice.getInvoiceInfo(GET_INFO_INPUT)
+    await getInvoiceInfo(createPopbillClient({ ...CLIENT_CONFIG, ...config }), GET_INFO_INPUT)
 
     const headers = fetchMock.mock.calls[1]?.[1]?.headers as Record<string, string>
     expect(headers[header]).toBe(value)
@@ -103,7 +104,7 @@ describe('tax-invoice getInvoiceInfo', () => {
 
   test('defaults to the production authentication and API hosts', async () => {
     const fetchMock = stubSuccessfulFetch('POPBILL')
-    await createPopbillClient({ ...CLIENT_CONFIG, isTest: undefined }).services.taxInvoice.getInvoiceInfo(GET_INFO_INPUT)
+    await getInvoiceInfo(createPopbillClient({ ...CLIENT_CONFIG, isTest: undefined }), GET_INFO_INPUT)
 
     expect(getFetchRequestUrl(fetchMock, 0)).toBe('https://auth.linkhub.co.kr/POPBILL/Token')
     expect(getFetchRequestUrl(fetchMock, 1)).toBe('https://popbill.linkhub.co.kr/Taxinvoice/SELL/20260224-001')
@@ -124,9 +125,9 @@ describe('tax-invoice getInvoiceInfo', () => {
       )
     vi.stubGlobal('fetch', fetchMock)
     const onError = vi.fn<(error: unknown) => void>()
-    const service = createPopbillClient({ ...CLIENT_CONFIG, onError }).services.taxInvoice
+    const client = createPopbillClient({ ...CLIENT_CONFIG, onError })
 
-    const result = await service.getInvoicesInfo({
+    const result = await getInvoicesInfo(client, {
       businessNumber: GET_INFO_INPUT.businessNumber,
       invoiceDocumentKeyType: GET_INFO_INPUT.invoiceDocumentKeyType,
       invoiceManagementKeys: ['KNOWN', 'FUTURE', 'MISSING', 'NULL'],
@@ -154,7 +155,7 @@ describe('tax-invoice getInvoiceInfo', () => {
       operation: 'taxInvoice.getInvoiceInfo',
     }
 
-    await expect(client.services.taxInvoice.getInvoiceInfo({ ...GET_INFO_INPUT, businessNumber: '' })).rejects.toMatchObject(expectedError)
+    await expect(getInvoiceInfo(client, { ...GET_INFO_INPUT, businessNumber: '' })).rejects.toMatchObject(expectedError)
     expect(onError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining(expectedError))
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -175,7 +176,7 @@ describe('tax-invoice getInvoiceInfo', () => {
       status: 401,
     }
 
-    await expect(client.services.taxInvoice.getInvoiceInfo(GET_INFO_INPUT)).rejects.toMatchObject(expectedError)
+    await expect(getInvoiceInfo(client, GET_INFO_INPUT)).rejects.toMatchObject(expectedError)
     expect(onError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining(expectedError))
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })

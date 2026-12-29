@@ -1,3 +1,4 @@
+import { searchInvoices } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 import {
@@ -11,7 +12,7 @@ import {
 describeTaxInvoiceIntegration('popbill tax-invoice integration: searchInvoices', () => {
   test('searchInvoices succeeds', async () => {
     const context = testkit.createTaxInvoiceMethodContext()
-    const response = await context.service.searchInvoices({
+    const response = await searchInvoices(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       searchDateType: TaxInvoiceDateType.Registered,

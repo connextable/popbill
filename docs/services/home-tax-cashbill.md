@@ -2,24 +2,26 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/README.md#수집조회-예제) · [API 레퍼런스](../sdk/popbill/home-tax-cashbill/index.md)
 
-`client.services.homeTaxCashbill`에서 매입·매출 현금영수증을 수집하고 검색·집계합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마친 뒤 `getAuthenticationRegistrationUrl`로 인증정보를 등록하거나 `registerDepartmentUser`로 홈택스 부서사용자를 등록합니다. 정액제 신청·상태도 [API 레퍼런스](../sdk/popbill/home-tax-cashbill/index.md)에서 확인합니다.
+`@connextable/popbill/home-tax-cashbill`에서 매입·매출 현금영수증을 수집하고 검색·집계합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마친 뒤 `getAuthenticationRegistrationUrl`로 인증정보를 등록하거나 `registerDepartmentUser`로 홈택스 부서사용자를 등록합니다. 정액제 신청·상태도 [API 레퍼런스](../sdk/popbill/home-tax-cashbill/index.md)에서 확인합니다.
 
 ## 수집 요청과 결과 조회
 
 다음 예제는 매출 현금영수증의 수집 작업을 요청하고 결과를 조회합니다. 상태가 아직 진행 중이면 같은 `jobId`로 나중에 다시 확인합니다.
 
 ```ts
-const service = client.services.homeTaxCashbill
-const { jobId } = await service.requestCollection({
+import { requestCollection } from '@connextable/popbill/home-tax-cashbill/request-collection'
+import { getCollectionJobState } from '@connextable/popbill/home-tax-cashbill/get-collection-job-state'
+import { searchCashbills } from '@connextable/popbill/home-tax-cashbill/search-cashbills'
+const { jobId } = await requestCollection(client, {
   businessNumber: '1234567890',
   receiptDirection: 'SELL',
   startDate: '20260901',
   endDate: '20260930',
 })
 
-const state = await service.getCollectionJobState({ businessNumber: '1234567890', jobId })
+const state = await getCollectionJobState(client, { businessNumber: '1234567890', jobId })
 if (state.collectionSucceeded === true) {
-  const result = await service.searchCashbills({ businessNumber: '1234567890', jobId, pageNumber: 1, pageSize: 500 })
+  const result = await searchCashbills(client, { businessNumber: '1234567890', jobId, pageNumber: 1, pageSize: 500 })
   console.log(result.receipts)
 }
 ```

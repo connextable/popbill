@@ -1,4 +1,17 @@
-import { StatementItemCodes } from '@/index'
+import * as invoice from '@/services/tax-invoice'
+import {
+  registerStatement,
+  getStatementInfo,
+  updateStatement,
+  getStatementDetailInfo,
+  issueStatement,
+  getStatementViewURL,
+  cancelIssuedStatement,
+  deleteStatement,
+  checkStatementManagementKeyInUse,
+  issueStatementImmediately,
+  StatementItemCodes,
+} from '@/services/statement'
 import {
   createStatementDocument,
   createStatementIntegrationContext,
@@ -13,19 +26,19 @@ describeStatementIntegration('popbill statement real integration', () => {
     await withOwnedStatement(context, async (managementKey) => {
       const key = { businessNumber: context.businessNumber, documentTypeCode: StatementItemCodes.TradeStatement, managementKey }
       const document = createStatementDocument(context, managementKey)
-      expect((await context.service.registerStatement({ businessNumber: context.businessNumber, document })).resultCode).toBe(1)
-      expect((await context.service.getStatementInfo(key)).stateCode).toBe(100)
+      expect((await registerStatement(context.client, { businessNumber: context.businessNumber, document })).resultCode).toBe(1)
+      expect((await getStatementInfo(context.client, key)).stateCode).toBe(100)
       expect(
-        (await context.service.updateStatement({ ...key, document: { ...document, remarkOne: 'updated integration statement' } })).resultCode
+        (await updateStatement(context.client, { ...key, document: { ...document, remarkOne: 'updated integration statement' } })).resultCode
       ).toBe(1)
-      expect((await context.service.getStatementDetailInfo(key)).remarkOne).toBe('updated integration statement')
-      expect((await context.service.issueStatement({ ...key, historyMemo: 'integration issue' })).resultCode).toBe(1)
-      expect((await context.service.getStatementViewURL(key)).accessUrl).toMatch(/^https?:\/\//)
-      expect((await context.service.getStatementInfo(key)).managementKey).toBe(managementKey)
-      expect((await context.service.cancelIssuedStatement({ ...key, historyMemo: 'integration cancel' })).resultCode).toBe(1)
-      expect((await context.service.getStatementInfo(key)).stateCode).toBe(500)
-      expect((await context.service.deleteStatement(key)).resultCode).toBe(1)
-      expect((await context.service.checkStatementManagementKeyInUse(key)).isInUse).toBe(false)
+      expect((await getStatementDetailInfo(context.client, key)).remarkOne).toBe('updated integration statement')
+      expect((await issueStatement(context.client, { ...key, historyMemo: 'integration issue' })).resultCode).toBe(1)
+      expect((await getStatementViewURL(context.client, key)).accessUrl).toMatch(/^https?:\/\//)
+      expect((await getStatementInfo(context.client, key)).managementKey).toBe(managementKey)
+      expect((await cancelIssuedStatement(context.client, { ...key, historyMemo: 'integration cancel' })).resultCode).toBe(1)
+      expect((await getStatementInfo(context.client, key)).stateCode).toBe(500)
+      expect((await deleteStatement(context.client, key)).resultCode).toBe(1)
+      expect((await checkStatementManagementKeyInUse(context.client, key)).isInUse).toBe(false)
     })
   }, 180_000)
 
@@ -33,12 +46,12 @@ describeStatementIntegration('popbill statement real integration', () => {
     const context = createStatementIntegrationContext()
     await withOwnedStatement(context, async (managementKey) => {
       const document = createStatementDocument(context, managementKey)
-      const issued = await context.service.issueStatementImmediately({ businessNumber: context.businessNumber, document })
+      const issued = await issueStatementImmediately(context.client, { businessNumber: context.businessNumber, document })
       expect(issued.resultCode).toBe(1)
       expect(issued.documentNumber).toBeTruthy()
       expect(
         (
-          await context.service.getStatementInfo({
+          await getStatementInfo(context.client, {
             businessNumber: context.businessNumber,
             documentTypeCode: StatementItemCodes.TradeStatement,
             managementKey,
@@ -47,10 +60,9 @@ describeStatementIntegration('popbill statement real integration', () => {
         'Enable automatic acceptance in the sandbox statement settings before running the attachment test'
       ).toBe(300)
       await withOwnedDraftInvoice(context, `${managementKey.slice(0, 22)}TI`, async (invoiceKey) => {
-        const invoice = context.client.services.taxInvoice
         expect(
           (
-            await invoice.registerInvoice({
+            await invoice.registerInvoice(context.client, {
               businessNumber: context.businessNumber,
               taxInvoiceDocument: {
                 writtenDate: document.writtenDate,
@@ -67,8 +79,8 @@ describeStatementIntegration('popbill statement real integration', () => {
           ).resultCode
         ).toBe(1)
         const attachment = { ...invoiceKey, statementItemCode: StatementItemCodes.TradeStatement, statementManagementKey: managementKey }
-        expect((await invoice.attachInvoiceStatement(attachment)).resultCode).toBe(1)
-        expect((await invoice.detachInvoiceStatement(attachment)).resultCode).toBe(1)
+        expect((await invoice.attachInvoiceStatement(context.client, attachment)).resultCode).toBe(1)
+        expect((await invoice.detachInvoiceStatement(context.client, attachment)).resultCode).toBe(1)
       })
     })
   }, 180_000)

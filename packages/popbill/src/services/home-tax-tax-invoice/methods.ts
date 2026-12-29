@@ -1,4 +1,3 @@
-import type { HomeTaxTaxInvoiceService } from './types'
 export const HOME_TAX_TAX_INVOICE_METHODS = [
   // 인증관리
   'getAuthenticationRegistrationUrl',
@@ -24,4 +23,4 @@ export const HOME_TAX_TAX_INVOICE_METHODS = [
   'getFlatRateApplicationUrl',
   'getFlatRateState',
   'getChargeInfo',
-] as const satisfies readonly (keyof HomeTaxTaxInvoiceService)[]
+] as const

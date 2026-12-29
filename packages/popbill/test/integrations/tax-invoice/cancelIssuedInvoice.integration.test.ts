@@ -1,3 +1,4 @@
+import { cancelIssuedInvoice } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: cancelIssuedInvo
     const managementKey = await testkit.createIssuedInvoice(context, 'CIS')
 
     testkit.expectApiSuccess(
-      await context.service.cancelIssuedInvoice({
+      await cancelIssuedInvoice(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

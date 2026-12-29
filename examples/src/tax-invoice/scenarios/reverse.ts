@@ -1,3 +1,4 @@
+import { requestReverseIssueImmediately, cancelReverseIssueRequest, refuseReverseIssueRequest } from '@connextable/popbill/tax-invoice'
 import { createManagementKey } from '../taxinvoice-fixtures.ts'
 import { createCounterpartExampleContext } from '../context.ts'
 import type { ExampleContext, Runner, ScenarioDefinition } from '../types.ts'
@@ -17,7 +18,7 @@ export const reverseScenario: ScenarioDefinition = {
     await runner.run(
       'requestReverseIssueImmediately',
       reverseImmediateInput,
-      () => context.service.requestReverseIssueImmediately(reverseImmediateInput),
+      () => requestReverseIssueImmediately(context.client, reverseImmediateInput),
       summarizeOperationResult
     )
 
@@ -32,7 +33,7 @@ export const reverseScenario: ScenarioDefinition = {
       await runner.run(
         'cancelReverseIssueRequest',
         cancelReverseInput,
-        () => context.service.cancelReverseIssueRequest(cancelReverseInput),
+        () => cancelReverseIssueRequest(context.client, cancelReverseInput),
         summarizeOperationResult
       )
     }
@@ -54,7 +55,7 @@ export const reverseScenario: ScenarioDefinition = {
       await runner.run(
         'refuseReverseIssueRequest',
         refuseReverseInput,
-        () => supplierContext.service.refuseReverseIssueRequest(refuseReverseInput),
+        () => refuseReverseIssueRequest(supplierContext.client, refuseReverseInput),
         summarizeOperationResult
       )
     }

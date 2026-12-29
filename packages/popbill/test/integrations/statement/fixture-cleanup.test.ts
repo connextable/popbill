@@ -1,3 +1,4 @@
+import { registerInvoice } from '@/services/tax-invoice'
 import { createPopbillClient } from '@/index'
 import { withOwnedDraftInvoice, type StatementIntegrationContext } from './integration-context'
 
@@ -18,14 +19,13 @@ test('deletes an owned draft invoice when its registration response is lost', as
   })
   const context: StatementIntegrationContext = {
     client,
-    service: client.services.statement,
     businessNumber: '1234567890',
     counterpartBusinessNumber: '8888888888',
   }
 
   await expect(
     withOwnedDraftInvoice(context, 'OWNED-RESPONSE-LOST', async (key) => {
-      await client.services.taxInvoice.registerInvoice({
+      await registerInvoice(client, {
         businessNumber: key.businessNumber,
         taxInvoiceDocument: { supplier: { businessNumber: key.businessNumber, managementKey: key.invoiceManagementKey } },
       })

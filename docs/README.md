@@ -23,6 +23,8 @@
 
 ## 마이그레이션 기록
 
+[2.x → 3.0 전환 가이드](./migration/3.0.md)에서 함수 경로와 인증 공유, 오류 처리를 확인합니다.
+
 [1.1 → 2.0 이전 가이드](./migration/2.0.md)는 응답 타입 변경과 호출부 수정 방법을 설명합니다.
 
 [구현 범위와 의도적인 계약 차이](./migration/service-coverage.md)는 공개 범위와 제한을 설명합니다. [modern 구현 이력](./migration/popbill-modern.todo.md)과 [compat 구현 이력](./migration/popbill-compat.todo.md)은 진행 이력이며 사용 가이드가 아닙니다. 완료 당시의 검사 결과는 [검증 기록](./migration/validation-history.md)에 보관합니다.

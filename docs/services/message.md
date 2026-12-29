@@ -2,7 +2,7 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/src/message/README.md) · [API 레퍼런스](../sdk/popbill/message/index.md)
 
-`client.services.message`에서 문자를 전송합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마치고 팝빌에 발신번호를 등록합니다. 아래의 사업자번호·발신번호·수신번호는 테스트 환경 값으로 바꿉니다.
+`@connextable/popbill/message`에서 문자를 전송합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마치고 팝빌에 발신번호를 등록합니다. 아래의 사업자번호·발신번호·수신번호는 테스트 환경 값으로 바꿉니다.
 
 ## 문자 보내기
 
@@ -11,14 +11,16 @@
 전송 전에 `requestNumber`를 저장합니다. 다음 예제는 단문을 접수하고 접수번호로 결과를 조회합니다. 결과 조회 시점에는 전송이 진행 중일 수 있습니다.
 
 ```ts
-const receipt = await client.services.message.sendShortMessage({
+import { sendShortMessage } from '@connextable/popbill/message/send-short-message'
+import { getMessagesByReceiptNumber } from '@connextable/popbill/message/get-messages-by-receipt-number'
+const receipt = await sendShortMessage(client, {
   businessNumber: '1234567890',
   requestNumber: 'DELIVERY-1',
   senderNumber: '07012345678',
   recipients: [{ receiverNumber: '01012345678', referenceKey: 'ORDER-1' }],
   body: '배송 안내',
 })
-const result = await client.services.message.getMessagesByReceiptNumber({
+const result = await getMessagesByReceiptNumber(client, {
   businessNumber: '1234567890',
   receiptNumber: receipt.receiptNumber,
 })

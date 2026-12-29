@@ -1,6 +1,4 @@
-import type { WithPopbillCallOptions } from '@/client/call-options'
 import type { CashbillApprovalDocumentInput, CashbillCancellationReason, CashbillDocumentInput, CashbillPaymentInput } from './document'
-import type * as Response from './response'
 export * from './document'
 export type * from './response'
 
@@ -118,75 +116,3 @@ export interface UpdateCashbillEmailSendSettingsInput extends CashbillBusinessRe
 }
 export type GetCashbillChargeInfoInput = CashbillBusinessRequest
 export type GetCashbillUnitCostInput = CashbillBusinessRequest
-
-/** 사용자 ID는 client 생성 시 지정하며, compatibility 별칭을 제공하지 않습니다. */
-export interface CashbillService extends WithPopbillCallOptions<CashbillServiceOperations> {}
-
-interface CashbillServiceOperations {
-  /** Compat: `registIssue` */
-  issueCashbillImmediately(input: IssueCashbillImmediatelyInput): Promise<Response.CashbillIssueResult>
-  /** Compat: `revokeRegistIssue` */
-  revokeCashbill(input: RevokeCashbillInput): Promise<Response.CashbillIssueResult>
-  /** Compat: `bulkSubmit` */
-  submitCashbills(input: SubmitCashbillsInput): Promise<Response.CashbillBulkSubmissionResult>
-  /** Compat: `getBulkResult` */
-  getCashbillBulkResult(input: GetCashbillBulkResultInput): Promise<Response.CashbillBulkResult>
-  /** Compat: `register` */
-  registerCashbill(input: RegisterCashbillInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `revokeRegister` */
-  registerCashbillRevocation(input: RegisterCashbillRevocationInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `update` */
-  updateCashbill(input: UpdateCashbillInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `issue` */
-  issueCashbill(input: IssueCashbillInput): Promise<Response.CashbillIssueResult>
-  /** Compat: `cancelIssue` */
-  cancelIssuedCashbill(input: CancelIssuedCashbillInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `delete` */
-  deleteCashbill(input: DeleteCashbillInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `getInfo` */
-  getCashbillInfo(input: GetCashbillInfoInput): Promise<Response.CashbillInfo>
-  /** Compat: `getInfos` */
-  getCashbillsInfo(input: GetCashbillsInfoInput): Promise<Response.CashbillInfo[]>
-  /** Compat: `getDetailInfo` */
-  getCashbillDetailInfo(input: GetCashbillDetailInfoInput): Promise<Response.CashbillDocumentOutput>
-  /** Compat: `checkMgtKeyInUse` */
-  checkCashbillManagementKeyInUse(input: CheckCashbillManagementKeyInUseInput): Promise<Response.CashbillManagementKeyUsage>
-  /** Compat: `search` */
-  searchCashbills(input: SearchCashbillsInput): Promise<Response.CashbillSearchResult>
-  /** Compat: `getLogs` */
-  getCashbillLogs(input: GetCashbillLogsInput): Promise<Response.CashbillLogEntry[]>
-  /** Compat: `getURL` */
-  getCashbillBoxURL(input: GetCashbillBoxURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getPopUpURL` */
-  getCashbillPopupURL(input: GetCashbillPopupURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getViewURL` */
-  getCashbillViewURL(input: GetCashbillViewURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getPrintURL` */
-  getCashbillPrintURL(input: GetCashbillPrintURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getEPrintURL` */
-  getReceiverCashbillPrintURL(input: GetReceiverCashbillPrintURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getMassPrintURL` */
-  getBulkCashbillPrintURL(input: GetBulkCashbillPrintURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getMailURL` */
-  getCashbillMailURL(input: GetCashbillMailURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getPDFURL` */
-  getCashbillPDFURL(input: GetCashbillPDFURLInput): Promise<Response.CashbillAccessUrl>
-  /** Compat: `getPDF` */
-  downloadCashbillPDF(input: DownloadCashbillPDFInput): Promise<Buffer>
-  /** Compat: `sendEmail` */
-  resendCashbillEmail(input: ResendCashbillEmailInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `sendSMS` */
-  resendCashbillSMS(input: ResendCashbillSMSInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `sendFAX` */
-  resendCashbillFAX(input: ResendCashbillFAXInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `assignMgtKey` */
-  assignCashbillManagementKey(input: AssignCashbillManagementKeyInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `listEmailConfig` */
-  getEmailSendSettings(input: GetCashbillEmailSendSettingsInput): Promise<Response.CashbillEmailSendSetting[]>
-  /** Compat: `updateEmailConfig` */
-  updateEmailSendSettings(input: UpdateCashbillEmailSendSettingsInput): Promise<Response.CashbillOperationResult>
-  /** Compat: `getChargeInfo` */
-  getChargeInfo(input: GetCashbillChargeInfoInput): Promise<Response.CashbillChargeInfo>
-  /** Compat: `getUnitCost` */
-  getUnitCost(input: GetCashbillUnitCostInput): Promise<Response.CashbillUnitCost>
-}

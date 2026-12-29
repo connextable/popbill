@@ -1,6 +1,4 @@
-import type { WithPopbillCallOptions } from '@/client/call-options'
 import type { StatementDocumentInput, StatementItemCode } from './document'
-import type * as response from './response'
 
 export * from './document'
 export type * from './response'
@@ -147,77 +145,3 @@ export interface UpdateStatementEmailSendSettingsInput extends StatementBusiness
 
 export type GetStatementChargeInfoInput = StatementTypeRequest
 export type GetStatementUnitCostInput = StatementTypeRequest
-
-/** 전자명세서 modern API입니다. 사용자 ID는 client 생성 시 지정합니다. */
-export interface StatementService extends WithPopbillCallOptions<StatementServiceOperations> {}
-
-interface StatementServiceOperations {
-  /** 즉시발행합니다. Compat: `registIssue` */
-  issueStatementImmediately(input: IssueStatementImmediatelyInput): Promise<response.StatementIssueResult>
-  /** 임시저장합니다. Compat: `register` */
-  registerStatement(input: RegisterStatementInput): Promise<response.StatementOperationResult>
-  /** 임시저장 문서를 수정합니다. Compat: `update` */
-  updateStatement(input: UpdateStatementInput): Promise<response.StatementOperationResult>
-  /** 저장 문서를 발행합니다. Compat: `issue` */
-  issueStatement(input: IssueStatementInput): Promise<response.StatementOperationResult>
-  /** 발행을 취소합니다. Compat: `cancel` */
-  cancelIssuedStatement(input: CancelIssuedStatementInput): Promise<response.StatementOperationResult>
-  /** 문서를 삭제합니다. Compat: `delete` */
-  deleteStatement(input: DeleteStatementInput): Promise<response.StatementOperationResult>
-  /** 요약과 상태를 조회합니다. Compat: `getInfo` */
-  getStatementInfo(input: GetStatementInfoInput): Promise<response.StatementInfo>
-  /** 여러 문서의 상태를 조회합니다. Compat: `getInfos` */
-  getStatementsInfo(input: GetStatementsInfoInput): Promise<response.StatementInfo[]>
-  /** 문서 상세를 조회합니다. Compat: `getDetailInfo` */
-  getStatementDetailInfo(input: GetStatementDetailInfoInput): Promise<response.StatementDocumentOutput>
-  /** 관리번호 사용 여부를 조회합니다. Compat: `checkMgtKeyInUse` */
-  checkStatementManagementKeyInUse(input: CheckStatementManagementKeyInUseInput): Promise<response.StatementManagementKeyUsage>
-  /** 조건에 맞는 문서를 검색합니다. Compat: `search` */
-  searchStatements(input: SearchStatementsInput): Promise<response.StatementSearchResult>
-  /** 처리 이력을 조회합니다. Compat: `getLogs` */
-  getStatementLogs(input: GetStatementLogsInput): Promise<response.StatementLogEntry[]>
-  /** 문서함 URL을 조회합니다. Compat: `getURL` */
-  getStatementBoxURL(input: GetStatementBoxURLInput): Promise<response.StatementAccessUrl>
-  /** 문서 팝업 URL을 조회합니다. Compat: `getPopUpURL` */
-  getStatementPopupURL(input: GetStatementPopupURLInput): Promise<response.StatementAccessUrl>
-  /** 문서 보기 URL을 조회합니다. Compat: `getViewURL` */
-  getStatementViewURL(input: GetStatementViewURLInput): Promise<response.StatementAccessUrl>
-  /** 발신자용 인쇄 URL을 조회합니다. Compat: `getPrintURL` */
-  getSenderStatementPrintURL(input: GetSenderStatementPrintURLInput): Promise<response.StatementAccessUrl>
-  /** 수신자용 인쇄 URL을 조회합니다. Compat: `getEPrintURL` */
-  getReceiverStatementPrintURL(input: GetReceiverStatementPrintURLInput): Promise<response.StatementAccessUrl>
-  /** 여러 문서의 인쇄 URL을 조회합니다. Compat: `getMassPrintURL` */
-  getBulkStatementPrintURL(input: GetBulkStatementPrintURLInput): Promise<response.StatementAccessUrl>
-  /** 안내메일 링크 URL을 조회합니다. Compat: `getMailURL` */
-  getStatementMailURL(input: GetStatementMailURLInput): Promise<response.StatementAccessUrl>
-  /** 인감 및 첨부서류 등록 URL을 조회합니다. Compat: `getSealURL` */
-  getSealAndAttachmentRegistrationURL(input: GetStatementSealAndAttachmentRegistrationURLInput): Promise<response.StatementAccessUrl>
-  /** 경로의 파일을 첨부합니다. Compat: `attachFile` */
-  attachFileFromPath(input: AttachStatementFileFromPathInput): Promise<response.StatementOperationResult>
-  /** 바이너리 파일을 첨부합니다. Compat: `attachFileBinary` */
-  attachFileFromBinary(input: AttachStatementFileFromBinaryInput): Promise<response.StatementOperationResult>
-  /** 첨부파일을 삭제합니다. Compat: `deleteFile` */
-  deleteAttachedFile(input: DeleteStatementAttachedFileInput): Promise<response.StatementOperationResult>
-  /** 첨부파일을 조회합니다. Compat: `getFiles` */
-  getAttachedFiles(input: GetStatementAttachedFilesInput): Promise<response.StatementAttachedFile[]>
-  /** 안내메일을 재전송합니다. Compat: `sendEmail` */
-  resendStatementEmail(input: ResendStatementEmailInput): Promise<response.StatementOperationResult>
-  /** 문자를 재전송합니다. Compat: `sendSMS` */
-  resendStatementSMS(input: ResendStatementSMSInput): Promise<response.StatementOperationResult>
-  /** 팩스를 재전송합니다. Compat: `sendFAX` */
-  resendStatementFAX(input: ResendStatementFAXInput): Promise<response.StatementOperationResult>
-  /** 문서를 선팩스로 전송합니다. Compat: `FAXSend` */
-  sendStatementFAX(input: SendStatementFAXInput): Promise<response.StatementFAXReceipt>
-  /** 다른 전자명세서를 첨부합니다. Compat: `attachStatement` */
-  attachStatement(input: AttachStatementInput): Promise<response.StatementOperationResult>
-  /** 전자명세서 첨부를 해제합니다. Compat: `detachStatement` */
-  detachStatement(input: DetachStatementInput): Promise<response.StatementOperationResult>
-  /** 이메일 전송 설정을 조회합니다. Compat: `listEmailConfig` */
-  getEmailSendSettings(input: GetStatementEmailSendSettingsInput): Promise<response.StatementEmailSendSetting[]>
-  /** 이메일 전송 설정을 수정합니다. Compat: `updateEmailConfig` */
-  updateEmailSendSettings(input: UpdateStatementEmailSendSettingsInput): Promise<response.StatementOperationResult>
-  /** 과금 정보를 조회합니다. Compat: `getChargeInfo` */
-  getChargeInfo(input: GetStatementChargeInfoInput): Promise<response.StatementChargeInfo>
-  /** 발행 단가를 조회합니다. Compat: `getUnitCost` */
-  getUnitCost(input: GetStatementUnitCostInput): Promise<response.StatementUnitCost>
-}

@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest'
 import { createPopbillClient, PopbillError } from '@/core'
-import * as api from '@/services/closedown/functions'
+import * as api from '@/services/closedown'
 import { checkBusinessStatus } from '@/services/closedown/operations/check-business-status'
 test('one client shares credentials across direct and service imports', async () => {
   const calls: Request[] = []

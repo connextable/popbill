@@ -1,3 +1,4 @@
+import { resendInvoiceSMS } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: resendInvoiceSMS
     const managementKey = await testkit.createIssuedInvoice(context, 'SMS')
 
     testkit.expectApiSuccess(
-      await context.service.resendInvoiceSMS({
+      await resendInvoiceSMS(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

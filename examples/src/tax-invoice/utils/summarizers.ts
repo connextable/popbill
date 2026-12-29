@@ -42,15 +42,7 @@ export function summarizeAccessUrl(value: any): Record<string, unknown> {
 }
 
 export function summarizeInvoiceInfo(value: any): Record<string, unknown> {
-  return pick(value, [
-    'itemKey',
-    'stateCode',
-    'writtenDate',
-    'taxType',
-    'totalSupplyCost',
-    'totalTax',
-    'supplierManagementKey',
-  ])
+  return pick(value, ['itemKey', 'stateCode', 'writtenDate', 'taxType', 'totalSupplyCost', 'totalTax', 'supplierManagementKey'])
 }
 
 export function summarizeDocumentOutput(value: any): Record<string, unknown> {

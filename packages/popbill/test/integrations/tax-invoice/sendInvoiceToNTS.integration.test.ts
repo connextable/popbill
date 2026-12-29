@@ -1,3 +1,4 @@
+import { sendInvoiceToNTS } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: sendInvoiceToNTS
     const managementKey = await testkit.createIssuedInvoice(context, 'NTS')
 
     testkit.expectApiSuccess(
-      await context.service.sendInvoiceToNTS({
+      await sendInvoiceToNTS(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

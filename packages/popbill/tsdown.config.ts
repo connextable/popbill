@@ -1,9 +1,10 @@
+import { inventory } from './build/entries.ts'
 import { defineConfig } from 'tsdown'
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/webhook/index.ts'],
+  entry: inventory(process.cwd()).entry,
   dts: { tsconfig: 'tsconfig.lib.json' },
-  shims: true,
+  logLevel: 'warn',
   format: ['esm'],
   exports: false,
 })

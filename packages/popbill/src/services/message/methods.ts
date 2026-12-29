@@ -1,4 +1,3 @@
-import type { MessageService } from './types'
 export const MESSAGE_METHODS = [
   // 발신번호/수신거부
   'getSenderNumberRegistrationURL',
@@ -25,4 +24,4 @@ export const MESSAGE_METHODS = [
   // 과금정보
   'getUnitCost',
   'getChargeInfo',
-] as const satisfies readonly (keyof MessageService)[]
+] as const

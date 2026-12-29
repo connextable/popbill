@@ -15,6 +15,17 @@
       "scopes": ["member", "171"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "unitCost": "1.23",
+      "result": "1",
+      "corpName": "fixture"
+    },
+    "result": {
+      "companyName": "fixture",
+      "resultCode": "1"
     }
   },
   {
@@ -32,6 +43,16 @@
       "scopes": ["member", "171"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "unitCost": "1.23",
+      "result": "1",
+      "corpName": "fixture"
+    },
+    "result": {
+      "unitCost": "1.23"
     }
   },
   {
@@ -49,6 +70,16 @@
       "scopes": ["member", "171"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "unitCost": "1.23",
+      "result": "1",
+      "corpName": "fixture"
+    },
+    "result": {
+      "unitCost": "1.23"
     }
   }
 ]

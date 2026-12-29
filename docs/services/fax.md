@@ -2,14 +2,16 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/src/fax/README.md) · [API 레퍼런스](../sdk/popbill/fax/index.md)
 
-`client.services.fax`에서 파일을 전송하고 결과를 조회합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마치고 팝빌에 발신번호를 등록합니다. 아래 예제의 사업자번호·전화번호·파일 경로는 테스트 환경 값으로 바꿉니다.
+`@connextable/popbill/fax`에서 파일을 전송하고 결과를 조회합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마치고 팝빌에 발신번호를 등록합니다. 아래 예제의 사업자번호·전화번호·파일 경로는 테스트 환경 값으로 바꿉니다.
 
 ## 파일 전송과 접수 확인
 
 요청번호는 전송 전에 저장합니다. 로컬 파일 경로는 `sendFaxFromPaths`, 파일명과 `Buffer`는 `sendFaxFromBinary`로 전달합니다. 한 요청의 파일 수는 1~30개이며 파일 배열의 순서대로 전송합니다.
 
 ```ts
-const receipt = await client.services.fax.sendFaxFromPaths({
+import { sendFaxFromPaths } from '@connextable/popbill/fax/send-fax-from-paths'
+import { getFaxResultsByReceipt } from '@connextable/popbill/fax/get-fax-results-by-receipt'
+const receipt = await sendFaxFromPaths(client, {
   businessNumber: '1234567890',
   requestNumber: 'FAX-ORDER-001',
   senderPhoneNumber: '07012345678',
@@ -17,7 +19,7 @@ const receipt = await client.services.fax.sendFaxFromPaths({
   filePaths: ['/path/to/document.pdf'],
 })
 
-const results = await client.services.fax.getFaxResultsByReceipt({
+const results = await getFaxResultsByReceipt(client, {
   businessNumber: '1234567890',
   receiptNumber: receipt.receiptNumber,
 })

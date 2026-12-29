@@ -1,3 +1,4 @@
+import { issueInvoiceImmediately, getInvoiceDetailInfo, sendInvoiceToNTS, cancelIssuedInvoice, deleteInvoice } from '@connextable/popbill/tax-invoice'
 import type { ExampleContext, Runner, ScenarioDefinition } from '../types.ts'
 import { createManagementKey } from '../taxinvoice-fixtures.ts'
 import { createDocument, createDraftInvoice, createIssuedInvoice } from '../workflows/invoice.ts'
@@ -17,7 +18,7 @@ export const issueScenario: ScenarioDefinition = {
     await runner.run(
       'issueInvoiceImmediately',
       immediateInput,
-      () => context.service.issueInvoiceImmediately(immediateInput),
+      () => issueInvoiceImmediately(context.client, immediateInput),
       summarizeOperationResult
     )
 
@@ -33,7 +34,7 @@ export const issueScenario: ScenarioDefinition = {
       await runner.run(
         'getInvoiceDetailInfo (lineItems verify)',
         issuedDetailInput,
-        () => context.service.getInvoiceDetailInfo(issuedDetailInput),
+        () => getInvoiceDetailInfo(context.client, issuedDetailInput),
         summarizeDocumentOutput
       )
 
@@ -42,7 +43,7 @@ export const issueScenario: ScenarioDefinition = {
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: issuedKey,
       }
-      await runner.run('sendInvoiceToNTS', sendToNTSInput, () => context.service.sendInvoiceToNTS(sendToNTSInput), summarizeOperationResult)
+      await runner.run('sendInvoiceToNTS', sendToNTSInput, () => sendInvoiceToNTS(context.client, sendToNTSInput), summarizeOperationResult)
     }
 
     const cancelTargetKey = await createIssuedInvoice(context, runner, 'CNL')
@@ -53,7 +54,7 @@ export const issueScenario: ScenarioDefinition = {
         invoiceManagementKey: cancelTargetKey,
         historyMemo: 'examples cancel issue',
       }
-      await runner.run('cancelIssuedInvoice', cancelInput, () => context.service.cancelIssuedInvoice(cancelInput), summarizeOperationResult)
+      await runner.run('cancelIssuedInvoice', cancelInput, () => cancelIssuedInvoice(context.client, cancelInput), summarizeOperationResult)
     }
 
     const deleteTargetKey = await createDraftInvoice(context, runner, 'DEL')
@@ -63,7 +64,7 @@ export const issueScenario: ScenarioDefinition = {
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: deleteTargetKey,
       }
-      await runner.run('deleteInvoice', deleteInput, () => context.service.deleteInvoice(deleteInput), summarizeOperationResult)
+      await runner.run('deleteInvoice', deleteInput, () => deleteInvoice(context.client, deleteInput), summarizeOperationResult)
     }
   },
 }

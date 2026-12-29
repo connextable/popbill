@@ -14,6 +14,12 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "fixture"
+    },
+    "result": {
+      "url": "fixture"
     }
   },
   {
@@ -31,6 +37,12 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "certificateExpiration": "20261231235959"
+    },
+    "result": {
+      "expiresAt": "20261231235959"
     }
   },
   {
@@ -48,6 +60,14 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -67,6 +87,14 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"id\":\"fixture\",\"pwd\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -84,6 +112,14 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -101,6 +137,14 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -118,6 +162,14 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -138,6 +190,12 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "jobId": "123456789012345678"
     }
   },
   {
@@ -156,6 +214,35 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "jobID": "123456789012345678",
+      "queryType": "fixture",
+      "queryDateType": "fixture",
+      "queryStDate": "20260101",
+      "queryEnDate": "20260101",
+      "jobState": "fixture",
+      "errorCode": "fixture",
+      "errorReason": "fixture",
+      "collectCount": 1,
+      "regDT": "fixture",
+      "jobStartDT": "fixture",
+      "jobEndDT": "fixture"
+    },
+    "result": {
+      "jobId": "123456789012345678",
+      "receiptDirection": "fixture",
+      "dateType": "fixture",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCode": "fixture",
+      "resultCode": "fixture",
+      "resultMessage": "fixture",
+      "collectedCount": 1,
+      "collectionSucceeded": false,
+      "requestedAt": "fixture",
+      "startedAt": "fixture",
+      "completedAt": "fixture"
     }
   },
   {
@@ -173,7 +260,20 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "jobID": "123456789012345678",
+        "jobState": "fixture"
+      }
+    ],
+    "result": [
+      {
+        "jobId": "123456789012345678",
+        "stateCode": "fixture",
+        "collectionSucceeded": false
+      }
+    ]
   },
   {
     "name": "searchCashbills",
@@ -191,6 +291,24 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}]
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "receipts": [{}]
     }
   },
   {
@@ -209,6 +327,20 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "count": 1,
+      "supplyCostTotal": 1,
+      "taxTotal": 1,
+      "serviceFeeTotal": 1,
+      "amountTotal": 1
+    },
+    "result": {
+      "receiptCount": 1,
+      "supplyAmountTotal": 1,
+      "taxAmountTotal": 1,
+      "serviceFeeAmountTotal": 1,
+      "totalAmount": 1
     }
   },
   {
@@ -226,6 +358,12 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "fixture"
+    },
+    "result": {
+      "url": "fixture"
     }
   },
   {
@@ -243,6 +381,28 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "referenceID": "fixture",
+      "state": 1,
+      "closeRequestYN": true,
+      "useRestrictYN": true,
+      "closeOnExpired": true,
+      "unPaidYN": true,
+      "baseDate": 1,
+      "contractDT": "fixture",
+      "useEndDate": "20260101"
+    },
+    "result": {
+      "businessNumber": "fixture",
+      "stateCode": 1,
+      "cancellationRequested": true,
+      "useRestricted": true,
+      "cancelOnExpiration": true,
+      "hasUnpaidBalance": true,
+      "renewalPaymentDay": 1,
+      "contractStartedAt": "fixture",
+      "expiresOn": "20260101"
     }
   },
   {
@@ -260,6 +420,119 @@
       "scopes": ["member", "141"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "종량제"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "종량제"
+    }
+  },
+  {
+    "name": "registerDepartmentUser#options",
+    "input": {
+      "departmentUserId": "fixture",
+      "departmentUserPassword": "fixture",
+      "representativeIdentityPrefix": "1234567",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/HomeTax/Cashbill/DeptUser",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "141"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\",\"pwd\":\"fixture\",\"secAuth\":\"1234567\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
+    }
+  },
+  {
+    "name": "searchCashbills#options",
+    "input": {
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "tradeTypes": ["N"],
+      "tradeUsages": ["P"],
+      "jobId": "123456789012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/HomeTax/Cashbill/123456789012345678?TradeType=N&TradeUsage=P&Page=1&PerPage=1&Order=A",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "141"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}]
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "receipts": [{}]
+    }
+  },
+  {
+    "name": "getCashbillSummary#options",
+    "input": {
+      "tradeTypes": ["N"],
+      "tradeUsages": ["P"],
+      "jobId": "123456789012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/HomeTax/Cashbill/123456789012345678/Summary?TradeType=N&TradeUsage=P",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "141"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "count": 1,
+      "supplyCostTotal": 1,
+      "taxTotal": 1,
+      "serviceFeeTotal": 1,
+      "amountTotal": 1
+    },
+    "result": {
+      "receiptCount": 1,
+      "supplyAmountTotal": 1,
+      "taxAmountTotal": 1,
+      "serviceFeeAmountTotal": 1,
+      "totalAmount": 1
     }
   }
 ]

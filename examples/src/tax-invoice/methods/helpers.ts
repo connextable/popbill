@@ -1,3 +1,4 @@
+import { attachFileFromPath, getAttachedFiles } from '@connextable/popbill/tax-invoice'
 import { createManagementKey, createTempAttachmentFile } from '../taxinvoice-fixtures.ts'
 import {
   TaxInvoiceCloseDownStateCodes,
@@ -144,7 +145,7 @@ export async function prepareAttachedFileIdentifier(context: ExampleContext, run
   const attachResult = await runner.run(
     'setup.attachFileFromPath',
     attachInput,
-    () => context.service.attachFileFromPath(attachInput),
+    () => attachFileFromPath(context.client, attachInput),
     summarizeOperationResult
   )
   if (!attachResult.ok) {
@@ -154,7 +155,7 @@ export async function prepareAttachedFileIdentifier(context: ExampleContext, run
   const filesResult = await runner.run(
     'setup.getAttachedFiles',
     documentInput,
-    () => context.service.getAttachedFiles(documentInput),
+    () => getAttachedFiles(context.client, documentInput),
     summarizeArrayLength
   )
 

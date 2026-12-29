@@ -22,7 +22,8 @@ function createFixture() {
     mkdirSync(packageDirectory, { recursive: true })
     cpSync(path.join(repoRoot, 'packages', packageName, 'package.json'), path.join(packageDirectory, 'package.json'))
     cpSync(path.join(repoRoot, 'packages', packageName, 'src/services'), path.join(packageDirectory, 'src/services'), { recursive: true })
-    cpSync(path.join(repoRoot, 'packages', packageName, 'src/internal'), path.join(packageDirectory, 'src/internal'), { recursive: true })
+    if (packageName === 'popbill-compat')
+      cpSync(path.join(repoRoot, 'packages', packageName, 'src/internal'), path.join(packageDirectory, 'src/internal'), { recursive: true })
     if (packageName === 'popbill')
       cpSync(path.join(repoRoot, 'packages/popbill/src/webhook'), path.join(packageDirectory, 'src/webhook'), { recursive: true })
   }
@@ -50,7 +51,7 @@ test('documents optional call cancellation without changing input or response co
   const result = fixture.run()
   expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: '' })
   expect(fixture.read('popbill/common/methods/get-company-info.md')).toContain('options?: PopbillCallOptions')
-  expect(fixture.read('popbill/common/methods/get-company-info.md')).toContain('input: Input.CommonBusinessInput')
+  expect(fixture.read('popbill/common/methods/get-company-info.md')).toContain('request: CommonBusinessInput')
   const index = JSON.parse(fixture.read('generated/method-index.json')) as {
     methods: { sdk: string; service: string; signature: string }[]
   }
@@ -363,11 +364,12 @@ test('rejects duplicated method entries and mappings to missing compat methods',
   expect(duplicate.stderr).toContain('StatementService.getUnitCost is listed more than once')
 
   writeFileSync(methodsPath, methods)
-  const typesPath = path.join(fixture.directory, 'packages/popbill/src/services/statement/types/index.ts')
-  writeFileSync(typesPath, readFileSync(typesPath, 'utf8').replace('Compat: `getUnitCost`', 'Compat: `missingCompatMethod`'))
+  const compatMethods = path.join(fixture.directory, 'packages/popbill-compat/src/services/statement/methods.ts')
+  const typesPath = path.join(fixture.directory, 'packages/popbill-compat/src/services/statement/types.ts')
+  for (const file of [compatMethods, typesPath]) writeFileSync(file, readFileSync(file, 'utf8').replaceAll('getUnitCost', 'unavailableUnitCost'))
   const mapping = fixture.run()
   expect(mapping.status).not.toBe(0)
-  expect(mapping.stderr).toContain('StatementService.getUnitCost maps to missing StatementService.missingCompatMethod')
+  expect(mapping.stderr).toContain('StatementService.getUnitCost maps to missing StatementService.getUnitCost')
 })
 
 test('keeps compat parameter types from source instead of substituting handwritten constraints', () => {
@@ -417,12 +419,11 @@ test('retains unresolved indexed tuple cycles without recursion or invented para
 })
 
 test('matches each named function with its individual path and omits client and options from DTO schemas', () => {
-  const methods = readOperations(repoRoot, contracts, 'functions')
+  const methods = readOperations(repoRoot, contracts)
   expect(methods.get('closedown')).toEqual(
     readOperations(
       repoRoot,
-      contracts.filter((row) => row.service === 'closedown'),
-      'functions'
+      contracts.filter((row) => row.service === 'closedown')
     ).get('closedown')
   )
   const all = [...methods.values()].flat()
@@ -435,8 +436,7 @@ test('matches each named function with its individual path and omits client and 
   expect(() =>
     readOperations(
       repoRoot,
-      contracts.map((row) => (row.method === 'sendImageMessage' ? { ...row, slug: 'send-short-message' } : row)),
-      'functions'
+      contracts.map((row) => (row.method === 'sendImageMessage' ? { ...row, slug: 'send-short-message' } : row))
     )
   ).toThrow('Inconsistent entry')
 })

@@ -1,7 +1,11 @@
+import { getErrorDefinition } from '@/error-codes'
+import { getCompanyInfo, getMemberPointBalance } from '@/services/common'
+import { downloadInvoicePDF } from '@/services/tax-invoice'
+import * as common from '@/services/common'
 import { once } from 'node:events'
 import { createServer, type Server, type ServerResponse } from 'node:http'
-import { createPopbillClient } from '@/client'
-import type { PopbillApiError } from '@/errors'
+import { createPopbillClient } from '@/index'
+import type { PopbillError } from '@/index'
 
 const nativeFetch = globalThis.fetch
 const business = { businessNumber: '1234567890' }
@@ -75,9 +79,9 @@ describe('client transport and call options', () => {
       .fn<typeof fetch>()
       .mockImplementation(async (target) => (urlOf(target).pathname.endsWith('/Token') ? tokenResponse('second') : companyResponse('second')))
     const second = createPopbillClient({ ...config, fetch: secondFetch })
-    await expect(first.services.common.getCompanyInfo(business)).resolves.toMatchObject({ companyName: 'first' })
-    await expect(first.services.common.getMemberPointBalance(business)).resolves.toEqual({ remainingPoints: '100.5' })
-    await expect(second.services.common.getCompanyInfo(business)).resolves.toMatchObject({ companyName: 'second' })
+    await expect(getCompanyInfo(first, business)).resolves.toMatchObject({ companyName: 'first' })
+    await expect(getMemberPointBalance(first, business)).resolves.toEqual({ remainingPoints: '100.5' })
+    await expect(getCompanyInfo(second, business)).resolves.toMatchObject({ companyName: 'second' })
     expect(paths).toEqual(['/Time', '/POPBILL_TEST/Token', '/CorpInfo', '/Time', '/POPBILL_TEST/Token', '/POPBILL_TEST/Point'])
     expect(secondFetch).toHaveBeenCalledTimes(2)
     expect(globalFetch).not.toHaveBeenCalled()
@@ -85,29 +89,25 @@ describe('client transport and call options', () => {
 
   test('rejects a pre-cancelled call without HTTP and preserves an arbitrary reason through onError', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>()
-    const onError = vi.fn<(error: PopbillApiError) => void>()
+    const onError = vi.fn<(error: PopbillError) => void>()
     const client = createPopbillClient({ ...config, fetch, onError })
     const reason = { code: -11000000, message: 'caller cancelled' }
-    const error: unknown = await client.services.common
-      .getCompanyInfo(business, { signal: AbortSignal.abort(reason) })
-      .catch((failure: unknown) => failure)
+    const error: unknown = await getCompanyInfo(client, business, { signal: AbortSignal.abort(reason) }).catch((failure: unknown) => failure)
     expect(error).toMatchObject({ type: 'unknown', stage: 'unknown', retriable: false, abort: { source: 'signal', reason } })
-    expect((error as PopbillApiError).abort?.reason).toBe(reason)
-    expect((error as PopbillApiError).raw).toBe(reason)
+    expect((error as PopbillError).abort?.reason).toBe(reason)
+    expect((error as PopbillError).raw).toBe(reason)
     expect(fetch).not.toHaveBeenCalled()
     expect(onError).toHaveBeenCalledExactlyOnceWith(error)
   })
 
   test.each([Object.create(null) as unknown, Symbol('cancelled'), null, 42])('retains non-Error cancellation reasons', async (reason) => {
     const fetch = vi.fn<typeof globalThis.fetch>()
-    const onError = vi.fn<(error: PopbillApiError) => void>()
+    const onError = vi.fn<(error: PopbillError) => void>()
     const client = createPopbillClient({ ...config, fetch, onError })
-    const error = await client.services.common
-      .getCompanyInfo(business, { signal: AbortSignal.abort(reason) })
-      .catch((failure: unknown) => failure as PopbillApiError)
+    const error = await getCompanyInfo(client, business, { signal: AbortSignal.abort(reason) }).catch((failure: unknown) => failure as PopbillError)
     expect(error).toMatchObject({ type: 'unknown', stage: 'unknown', retriable: false })
-    expect((error as PopbillApiError).raw).toBe(reason)
-    expect((error as PopbillApiError).abort?.reason).toBe(reason)
+    expect((error as PopbillError).raw).toBe(reason)
+    expect((error as PopbillError).abort?.reason).toBe(reason)
     expect(fetch).not.toHaveBeenCalled()
     expect(onError).toHaveBeenCalledExactlyOnceWith(error)
   })
@@ -120,7 +120,7 @@ describe('client transport and call options', () => {
       .fn<typeof globalThis.fetch>()
       .mockImplementation(async (target) => (urlOf(target).pathname.endsWith('/Token') ? tokenResponse() : Response.json(response)))
     const client = createPopbillClient({ ...config, fetch })
-    const error: unknown = await client.services.common[method](business).catch((failure: unknown) => failure)
+    const error: unknown = await common[method](client, business).catch((failure: unknown) => failure)
     expect(error).toMatchObject({ type: 'unknown', stage: 'unknown', retriable: false, raw: expect.any(TypeError) })
     expect(fetch).toHaveBeenCalledTimes(2)
   })
@@ -128,7 +128,7 @@ describe('client transport and call options', () => {
   test('retains actual input validation without starting HTTP', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>()
     const client = createPopbillClient({ ...config, fetch })
-    await expect(client.services.common.getCompanyInfo({ businessNumber: '' })).rejects.toMatchObject({
+    await expect(getCompanyInfo(client, { businessNumber: '' })).rejects.toMatchObject({
       type: 'input_validation',
       stage: 'validate_input',
     })
@@ -146,16 +146,16 @@ describe('client transport and call options', () => {
     { label: 'non-stringifiable object', reason: Object.create(null) as unknown },
   ])('preserves the transport origin of $label failures', async ({ reason }) => {
     for (const stage of ['issue_token', 'request_api'] as const) {
-      const onError = vi.fn<(error: PopbillApiError) => void>()
+      const onError = vi.fn<(error: PopbillError) => void>()
       const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async (target) => {
         if (stage === 'request_api' && urlOf(target).pathname.endsWith('/Token')) return tokenResponse()
         throw reason
       })
       const client = createPopbillClient({ ...config, fetch, onError })
-      const error = await client.services.common.getCompanyInfo(business).catch((failure: unknown) => failure as PopbillApiError)
-      expect(error).toMatchObject({ code: -99999999, type: 'unknown', stage, knownCode: false, retriable: false })
-      expect((error as PopbillApiError).raw).toBe(reason)
-      expect((error as PopbillApiError).status).toBeUndefined()
+      const error = await getCompanyInfo(client, business).catch((failure: unknown) => failure as PopbillError)
+      expect(error).toMatchObject({ code: -99999999, type: 'unknown', stage, retriable: false })
+      expect((error as PopbillError).raw).toBe(reason)
+      expect((error as PopbillError).status).toBeUndefined()
       expect(onError).toHaveBeenCalledExactlyOnceWith(error)
       expect(fetch).toHaveBeenCalledTimes(stage === 'issue_token' ? 1 : 2)
     }
@@ -167,11 +167,12 @@ describe('client transport and call options', () => {
       ...config,
       fetch: async (target) => (urlOf(target).pathname.endsWith('/Token') ? tokenResponse() : Response.json(body, { status: 400 })),
     })
-    await expect(client.services.common.getCompanyInfo(business)).rejects.toMatchObject({
+    expect(getErrorDefinition(body.code)).toBeDefined()
+    await expect(getCompanyInfo(client, business)).rejects.toMatchObject({
       code: body.code,
       type: 'api_response',
       stage: 'request_api',
-      knownCode: true,
+
       status: 400,
       raw: body,
     })
@@ -181,8 +182,8 @@ describe('client transport and call options', () => {
     const transport = delayedAuthentication()
     const client = createPopbillClient({ ...config, fetch: transport.fetch })
     const controller = new AbortController()
-    const first = client.services.common.getCompanyInfo(business, { signal: controller.signal }).catch((error: unknown) => error)
-    const second = client.services.common.getCompanyInfo(business)
+    const first = getCompanyInfo(client, business, { signal: controller.signal }).catch((error: unknown) => error)
+    const second = getCompanyInfo(client, business)
     await transport.started.promise
     const reason = new Error('cancel first caller')
     controller.abort(reason)
@@ -191,7 +192,7 @@ describe('client transport and call options', () => {
     expect(transport.businessTokens).toEqual([])
     transport.firstToken.resolve(tokenResponse())
     await second
-    await client.services.common.getCompanyInfo(business)
+    await getCompanyInfo(client, business)
     expect(transport.getTokenCount()).toBe(1)
     expect(transport.businessTokens).toEqual(['Bearer session', 'Bearer session'])
   })
@@ -200,15 +201,15 @@ describe('client transport and call options', () => {
     const transport = delayedAuthentication()
     const client = createPopbillClient({ ...config, fetch: transport.fetch })
     const controller = new AbortController()
-    const first = client.services.common.getCompanyInfo(business, { signal: controller.signal }).catch((error: unknown) => error)
+    const first = getCompanyInfo(client, business, { signal: controller.signal }).catch((error: unknown) => error)
     await transport.started.promise
     controller.abort()
     expect(await first).toMatchObject({ abort: { source: 'signal' } })
     expect(transport.getAuthSignal()?.aborted).toBe(true)
-    await client.services.common.getCompanyInfo(business)
+    await getCompanyInfo(client, business)
     transport.firstToken.resolve(tokenResponse('stale-session'))
     await new Promise<void>((resolve) => setImmediate(resolve))
-    await client.services.common.getCompanyInfo(business)
+    await getCompanyInfo(client, business)
     expect(transport.getTokenCount()).toBe(2)
     expect(transport.businessTokens).toEqual(['Bearer fresh-session', 'Bearer fresh-session'])
   })
@@ -218,9 +219,9 @@ describe('client transport and call options', () => {
       .fn<typeof globalThis.fetch>()
       .mockImplementation(async (target) => (urlOf(target).pathname.endsWith('/Token') ? tokenResponse() : companyResponse()))
     const client = createPopbillClient({ ...config, fetch })
-    await client.services.common.getCompanyInfo(business)
+    await getCompanyInfo(client, business)
     const controller = new AbortController()
-    const next = client.services.common.getCompanyInfo(business, { signal: controller.signal }).catch((error: unknown) => error)
+    const next = getCompanyInfo(client, business, { signal: controller.signal }).catch((error: unknown) => error)
     controller.abort()
     expect(await next).toMatchObject({ abort: { source: 'signal' } })
     expect(fetch).toHaveBeenCalledTimes(2)
@@ -231,7 +232,7 @@ describe('client transport and call options', () => {
     const client = createPopbillClient({ ...config, fetch: transport.fetch })
     const controller = new AbortController()
     const options = { signal: controller.signal }
-    const result = client.services.common.getCompanyInfo(business, options).catch((error: unknown) => error)
+    const result = getCompanyInfo(client, business, options).catch((error: unknown) => error)
     await transport.started.promise
     options.signal = new AbortController().signal
     controller.abort()
@@ -259,8 +260,8 @@ describe('client transport and call options', () => {
     })
     const client = createPopbillClient({ ...config, fetch })
     const controller = new AbortController()
-    const first = client.services.common.getCompanyInfo(business, { signal: controller.signal }).catch((error: unknown) => error)
-    const second = client.services.common.getCompanyInfo(business)
+    const first = getCompanyInfo(client, business, { signal: controller.signal }).catch((error: unknown) => error)
+    const second = getCompanyInfo(client, business)
     await bothStarted.promise
     controller.abort()
     expect(await first).toMatchObject({ stage: 'request_api', abort: { source: 'signal' } })
@@ -277,7 +278,7 @@ describe('client transport and call options', () => {
         })
     )
     const client = createPopbillClient({ ...config, fetch, requestTimeoutMs: 25 })
-    await expect(client.services.common.getCompanyInfo(business)).rejects.toMatchObject({
+    await expect(getCompanyInfo(client, business)).rejects.toMatchObject({
       type: 'timeout',
       retriable: false,
       stage: 'issue_token',
@@ -296,7 +297,7 @@ describe('client transport and call options', () => {
     })
     const client = createPopbillClient({ ...config, useLocalTime: false, fetch })
     const controller = new AbortController()
-    const result = client.services.common.getCompanyInfo(business, { signal: controller.signal }).catch((error: unknown) => error)
+    const result = getCompanyInfo(client, business, { signal: controller.signal }).catch((error: unknown) => error)
     await started.promise
     controller.abort()
     expect(await result).toMatchObject({ stage: 'issue_token', abort: { source: 'signal' } })
@@ -350,9 +351,9 @@ describe('native response body failures through the public client', () => {
     })
     const promise =
       kind === 'json'
-        ? client.services.common.getCompanyInfo(business, { signal })
-        : client.services.taxInvoice.downloadInvoicePDF({ ...business, invoiceDocumentKeyType: 'SELL', invoiceManagementKey: 'KEY' }, { signal })
-    return promise.catch((error: unknown) => error as PopbillApiError)
+        ? getCompanyInfo(client, business, { signal })
+        : downloadInvoicePDF(client, { ...business, invoiceDocumentKeyType: 'SELL', invoiceManagementKey: 'KEY' }, { signal })
+    return promise.catch((error: unknown) => error as PopbillError)
   }
 
   test.each(['json', 'binary'] as const)('preserves caller cancellation during %s body reads', async (kind) => {
@@ -361,7 +362,7 @@ describe('native response body failures through the public client', () => {
     await headers.promise
     const reason = { message: 'stop reading', code: 20 }
     controller.abort(reason)
-    const error = (await result) as PopbillApiError
+    const error = (await result) as PopbillError
     expect(error).toMatchObject({ retriable: false, stage: 'request_api', abort: { source: 'signal' } })
     expect(error.abort?.reason).toBe(reason)
     expect(error.raw).toBe(reason)
@@ -369,7 +370,7 @@ describe('native response body failures through the public client', () => {
 
   test.each(['json', 'binary'] as const)('classifies %s body timeouts without losing the cause', async (kind) => {
     const controller = new AbortController()
-    const error = (await invoke(kind, controller.signal, 250)) as PopbillApiError
+    const error = (await invoke(kind, controller.signal, 250)) as PopbillError
     expect(error).toMatchObject({ type: 'timeout', code: -99999997, retriable: false, stage: 'request_api', abort: { source: 'request_timeout' } })
     expect(error.raw).toBeInstanceOf(DOMException)
     expect(error.abort?.reason).toBe(error.raw)
@@ -381,7 +382,7 @@ describe('native response body failures through the public client', () => {
     const result = invoke(kind)
     await headers.promise
     response!.destroy()
-    const error = (await result) as PopbillApiError
+    const error = (await result) as PopbillError
     expect(error).toMatchObject({ type: 'network', code: -99999998, retriable: false, stage: 'request_api' })
     expect(error.raw).toMatchObject({ name: 'TypeError', cause: { code: 'UND_ERR_SOCKET' } })
   })

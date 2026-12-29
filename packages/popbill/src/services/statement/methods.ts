@@ -1,5 +1,3 @@
-import type { StatementService } from './types'
-
 export const STATEMENT_METHODS = [
   // 발행/취소
   'issueStatementImmediately',
@@ -40,4 +38,4 @@ export const STATEMENT_METHODS = [
   // 과금정보
   'getChargeInfo',
   'getUnitCost',
-] as const satisfies readonly (keyof StatementService)[]
+] as const

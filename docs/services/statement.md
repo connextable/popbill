@@ -2,16 +2,17 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/README.md#전자명세서-예제) · [API 레퍼런스](../sdk/popbill/statement/index.md)
 
-`client.services.statement`에서 전자명세서를 등록·발행하고 상태·상세를 조회합니다. 아래 예제는 [modern SDK 설정](../../packages/popbill/README.md)을 마친 클라이언트를 사용합니다.
+`@connextable/popbill/statement`에서 전자명세서를 등록·발행하고 상태·상세를 조회합니다. 아래 예제는 [modern SDK 설정](../../packages/popbill/README.md)을 마친 클라이언트를 사용합니다.
 
 ## 문서유형 선택과 조회
 
 `managementKey`는 등록할 때 지정한 관리번호입니다. 다음 예제는 이미 저장된 거래명세서를 조회합니다.
 
 ```ts
-import { StatementItemCodes } from '@connextable/popbill'
+import { getStatementInfo } from '@connextable/popbill/statement/get-statement-info'
+import { StatementItemCodes } from '@connextable/popbill/statement'
 
-const statement = await client.services.statement.getStatementInfo({
+const statement = await getStatementInfo(client, {
   businessNumber: process.env.POPBILL_CORP_NUM!,
   documentTypeCode: StatementItemCodes.TradeStatement,
   managementKey: 'EXISTING-STATEMENT-001',
@@ -36,7 +37,7 @@ console.log(statement)
 
 문서함 URL은 `StatementBoxScopes.TemporaryDocumentBox`(임시 문서함) 또는 `StatementBoxScopes.IssuedDocumentBox`(발행 문서함)를 지정합니다. `resendStatementSMS`의 `messageBody`는 필수이며 기본 문구로 대체하지 않습니다.
 
-세금계산서에 전자명세서를 첨부할 때는 `client.services.taxInvoice.attachInvoiceStatement`를 사용합니다. `TaxInvoiceStatementItemCodes`는 기존 세금계산서 연동용으로 계속 제공합니다. 첨부할 명세서는 발행완료 상태여야 합니다.
+세금계산서에 전자명세서를 첨부할 때는 `@connextable/popbill/tax-invoice`의 `attachInvoiceStatement`를 사용합니다. `TaxInvoiceStatementItemCodes`는 기존 세금계산서 연동용으로 계속 제공합니다. 첨부할 명세서는 발행완료 상태여야 합니다.
 
 ## 취소와 삭제
 

@@ -1,4 +1,3 @@
-import type { WithPopbillCallOptions } from '@/client/call-options'
 export type AccountCheckServiceType = '성명' | '실명'
 export type AccountIdentityNumberType = 'P' | 'B'
 export interface AccountHolderNameInput {
@@ -41,17 +40,4 @@ export interface AccountCheckChargeInfo {
 }
 export interface AccountCheckUnitCost {
   unitCost: string
-}
-
-export interface AccountCheckService extends WithPopbillCallOptions<AccountCheckServiceOperations> {}
-
-interface AccountCheckServiceOperations {
-  /** 예금주 성명 조회. Compat: `checkAccountInfo` */
-  checkAccountHolderName(request: AccountHolderNameInput): Promise<AccountHolderInfo>
-  /** 실명번호를 이용한 예금주 조회. Compat: `checkDepositorInfo` */
-  verifyAccountHolderIdentity(request: AccountHolderIdentityInput): Promise<AccountHolderIdentityInfo>
-  /** 과금정보 조회. Compat: `getChargeInfo` */
-  getChargeInfo(request: AccountCheckChargeInput): Promise<AccountCheckChargeInfo>
-  /** 단가 조회. Compat: `getUnitCost` */
-  getUnitCost(request: AccountCheckChargeInput): Promise<AccountCheckUnitCost>
 }

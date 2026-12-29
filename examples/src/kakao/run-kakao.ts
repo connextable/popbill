@@ -1,3 +1,4 @@
+import { listBusinessChannels, listNotificationTemplates, sendNotificationMessage, getMessagesByRequestNumber } from '@connextable/popbill/kakao'
 import { createPopbillClient } from '@connextable/popbill'
 import { pathToFileURL } from 'node:url'
 
@@ -12,9 +13,8 @@ export async function runKakaoExample(mode: 'list' | 'send' = 'list') {
     userId: process.env.POPBILL_USER_ID ?? '',
     isTest: true,
   })
-  const service = client.services.kakao
-  const channels = await service.listBusinessChannels({ businessNumber })
-  const templates = await service.listNotificationTemplates({ businessNumber })
+  const channels = await listBusinessChannels(client, { businessNumber })
+  const templates = await listNotificationTemplates(client, { businessNumber })
   if (mode === 'list') return { channels, templates }
 
   const templateCode = process.env.POPBILL_KAKAO_TEMPLATE_CODE ?? ''
@@ -25,8 +25,8 @@ export async function runKakaoExample(mode: 'list' | 'send' = 'list') {
   const requestNumber = 'KAKAO-EXAMPLE-' + Date.now()
   // Persist requestNumber before the request to recover a lost send response.
   console.log({ requestNumber })
-  const receipt = await service.sendNotificationMessage({ businessNumber, templateCode, receiverPhoneNumber, messageBody, requestNumber })
-  return { channels, templates, receipt, messages: await service.getMessagesByRequestNumber({ businessNumber, requestNumber }) }
+  const receipt = await sendNotificationMessage(client, { businessNumber, templateCode, receiverPhoneNumber, messageBody, requestNumber })
+  return { channels, templates, receipt, messages: await getMessagesByRequestNumber(client, { businessNumber, requestNumber }) }
 }
 
 async function main(): Promise<void> {

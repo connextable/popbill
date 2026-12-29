@@ -1,11 +1,19 @@
+import { attachInvoiceStatement, detachInvoiceStatement } from '@connextable/popbill/tax-invoice'
 import {
-  createPopbillClient,
-  StatementItemCodes,
-  StatementStateCodes,
-  type StatementDocumentInput,
-  type StatementInfo,
-  type StatementService,
-} from '@connextable/popbill'
+  checkStatementManagementKeyInUse,
+  issueStatementImmediately,
+  registerStatement,
+  issueStatement,
+  getStatementInfo,
+  cancelIssuedStatement,
+  deleteStatement,
+  updateStatement,
+  getStatementDetailInfo,
+  getStatementViewURL,
+  getSenderStatementPrintURL,
+} from '@connextable/popbill/statement'
+import { StatementItemCodes, StatementStateCodes, type StatementDocumentInput, type StatementInfo } from '@connextable/popbill/statement'
+import { createPopbillClient, type PopbillClient } from '@connextable/popbill'
 import { parseBooleanValue, parsePositiveIntegerValue, readEnvironmentString } from '../shared/environment.ts'
 import { logError, logInfo, logWarn, printHeader } from '../shared/log.ts'
 import { createSharedRunner, type SharedRunner } from '../shared/runner.ts'
@@ -50,7 +58,6 @@ async function main(): Promise<void> {
     requestTimeoutMs: parsePositiveIntegerValue(readEnvironmentString('POPBILL_REQUEST_TIMEOUT_MS', '30000'), 30_000),
     acceptEncoding: readEnvironmentString('POPBILL_ACCEPT_ENCODING', 'gzip'),
   })
-  const service = client.services.statement
   const businessNumber = readEnvironmentString('POPBILL_CORP_NUM', '')
   const managementKey = createManagementKey('STMT')
   const key = { businessNumber, documentTypeCode: StatementItemCodes.TradeStatement, managementKey }
@@ -60,21 +67,21 @@ async function main(): Promise<void> {
   logInfo('관리번호: 실패 시 이 번호로 상태를 조회한 뒤 정리합니다.', key)
 
   try {
-    const usage = await step(runner, 'checkStatementManagementKeyInUse', key, () => service.checkStatementManagementKeyInUse(key))
+    const usage = await step(runner, 'checkStatementManagementKeyInUse', key, () => checkStatementManagementKeyInUse(client, key))
     if (usage.isInUse) throw new Error(`Management key already exists: ${managementKey}`)
 
     if (mode === 'immediate') {
-      await issueWithRecovery(runner, service, key, 'issueStatementImmediately', () =>
-        service.issueStatementImmediately({ businessNumber, document, historyMemo: 'examples immediate issue' })
+      await issueWithRecovery(runner, client, key, 'issueStatementImmediately', () =>
+        issueStatementImmediately(client, { businessNumber, document, historyMemo: 'examples immediate issue' })
       )
     } else {
       const registerInput = { businessNumber, document }
-      await step(runner, 'registerStatement', registerInput, () => service.registerStatement(registerInput))
+      await step(runner, 'registerStatement', registerInput, () => registerStatement(client, registerInput))
       if (mode === 'taxinvoice-attachment') {
-        await issueWithRecovery(runner, service, key, 'issueStatement', () =>
-          service.issueStatement({ ...key, historyMemo: 'examples tax invoice attachment' })
+        await issueWithRecovery(runner, client, key, 'issueStatement', () =>
+          issueStatement(client, { ...key, historyMemo: 'examples tax invoice attachment' })
         )
-        const statementInfo = await step(runner, 'getStatementInfo', key, () => service.getStatementInfo(key))
+        const statementInfo = await step(runner, 'getStatementInfo', key, () => getStatementInfo(client, key))
         requireIssuedState(statementInfo.stateCode, managementKey)
         const attachmentInput = {
           businessNumber,
@@ -83,26 +90,26 @@ async function main(): Promise<void> {
           statementItemCode: key.documentTypeCode,
           statementManagementKey: managementKey,
         }
-        await step(runner, 'attachInvoiceStatement', attachmentInput, () => client.services.taxInvoice.attachInvoiceStatement(attachmentInput))
-        await step(runner, 'detachInvoiceStatement', attachmentInput, () => client.services.taxInvoice.detachInvoiceStatement(attachmentInput))
-        await step(runner, 'cancelIssuedStatement', key, () => service.cancelIssuedStatement({ ...key, historyMemo: 'examples cleanup' }))
-        await step(runner, 'deleteStatement', key, () => service.deleteStatement(key))
+        await step(runner, 'attachInvoiceStatement', attachmentInput, () => attachInvoiceStatement(client, attachmentInput))
+        await step(runner, 'detachInvoiceStatement', attachmentInput, () => detachInvoiceStatement(client, attachmentInput))
+        await step(runner, 'cancelIssuedStatement', key, () => cancelIssuedStatement(client, { ...key, historyMemo: 'examples cleanup' }))
+        await step(runner, 'deleteStatement', key, () => deleteStatement(client, key))
         return
       }
       const updateInput = { ...key, document: { ...document, remarkOne: 'examples updated before issue' } }
-      await step(runner, 'updateStatement', updateInput, () => service.updateStatement(updateInput))
-      await issueWithRecovery(runner, service, key, 'issueStatement', () =>
-        service.issueStatement({ ...key, historyMemo: 'examples lifecycle issue' })
+      await step(runner, 'updateStatement', updateInput, () => updateStatement(client, updateInput))
+      await issueWithRecovery(runner, client, key, 'issueStatement', () =>
+        issueStatement(client, { ...key, historyMemo: 'examples lifecycle issue' })
       )
     }
 
-    const info = await step(runner, 'getStatementInfo', key, () => service.getStatementInfo(key))
-    await step(runner, 'getStatementDetailInfo', key, () => service.getStatementDetailInfo(key))
-    await step(runner, 'getStatementViewURL', key, () => service.getStatementViewURL(key))
-    await step(runner, 'getSenderStatementPrintURL', key, () => service.getSenderStatementPrintURL(key))
+    const info = await step(runner, 'getStatementInfo', key, () => getStatementInfo(client, key))
+    await step(runner, 'getStatementDetailInfo', key, () => getStatementDetailInfo(client, key))
+    await step(runner, 'getStatementViewURL', key, () => getStatementViewURL(client, key))
+    await step(runner, 'getSenderStatementPrintURL', key, () => getSenderStatementPrintURL(client, key))
     requireIssuedState(info.stateCode, managementKey)
-    await step(runner, 'cancelIssuedStatement', key, () => service.cancelIssuedStatement({ ...key, historyMemo: 'examples cleanup' }))
-    await step(runner, 'deleteStatement', key, () => service.deleteStatement(key))
+    await step(runner, 'cancelIssuedStatement', key, () => cancelIssuedStatement(client, { ...key, historyMemo: 'examples cleanup' }))
+    await step(runner, 'deleteStatement', key, () => deleteStatement(client, key))
   } finally {
     logInfo('Statement example result', runner.stats)
     if (runner.stats.failed) {
@@ -119,15 +126,15 @@ async function step<T>(runner: SharedRunner, name: string, input: unknown, opera
 
 async function issueWithRecovery(
   runner: SharedRunner,
-  service: StatementService,
-  key: Parameters<StatementService['getStatementInfo']>[0],
+  client: PopbillClient,
+  key: Parameters<typeof getStatementInfo>[1],
   operationName: 'issueStatement' | 'issueStatementImmediately',
   operation: () => Promise<unknown>
 ): Promise<void> {
   const result = await runner.run(operationName, key, operation)
   if (!result.ok) {
     // A lost response does not establish that issue failed. Query the same key; never issue again here.
-    await runner.run('getStatementInfo after issue error', key, () => service.getStatementInfo(key))
+    await runner.run('getStatementInfo after issue error', key, () => getStatementInfo(client, key))
     throw result.error
   }
 }

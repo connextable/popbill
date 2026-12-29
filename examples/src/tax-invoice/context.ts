@@ -19,7 +19,7 @@ export function createExampleContext(config: RuntimeConfig): ExampleContext {
   })
 
   return {
-    service: client.services.taxInvoice,
+    client,
     businessNumber: config.corpNum,
     invoiceDocumentKeyType: 'SELL',
     today: formatDate(new Date()),

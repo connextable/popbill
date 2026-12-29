@@ -1,3 +1,4 @@
+import { requestCollection, getCollectionStatus, searchTransactions, summarizeTransactions } from '@connextable/popbill/easy-fin-bank'
 import { createPopbillClient } from '@connextable/popbill'
 import { parseBooleanValue, readEnvironmentString } from '../shared/environment.ts'
 
@@ -28,10 +29,9 @@ async function main(): Promise<void> {
     userId: required('POPBILL_USER_ID'),
     isTest: true,
   })
-  const service = client.services.easyFinBank
   const businessNumber = required('POPBILL_CORP_NUM')
   if (mode === 'request') {
-    const receipt = await service.requestCollection({
+    const receipt = await requestCollection(client, {
       businessNumber,
       bankCode: required('POPBILL_BANK_CODE'),
       accountNumber: required('POPBILL_BANK_ACCOUNT_NUMBER'),
@@ -42,21 +42,21 @@ async function main(): Promise<void> {
     return
   }
   const request = { businessNumber, collectionId: required('POPBILL_BANK_COLLECTION_ID') }
-  const state = await service.getCollectionStatus(request)
+  const state = await getCollectionStatus(client, request)
   console.log(state)
   if (mode === 'state') return
   if (!state.isSuccessful)
     throw new Error('Search requires stateCode=3 and resultCode=1. Check state again, or request a new collection after failure/expiration.')
   // Summaries avoid printing account transaction details from this example.
   if (mode === 'search') {
-    const result = await service.searchTransactions({ ...request, pageSize: 100 })
+    const result = await searchTransactions(client, { ...request, pageSize: 100 })
     console.log({
       totalCount: result.totalCount,
       pageNumber: result.pageNumber,
       pageSize: result.pageSize,
       returnedCount: result.transactions.length,
     })
-  } else console.log(await service.summarizeTransactions(request))
+  } else console.log(await summarizeTransactions(client, request))
 }
 
 await main()

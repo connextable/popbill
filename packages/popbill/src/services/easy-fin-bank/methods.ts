@@ -1,5 +1,3 @@
-import type { EasyFinBankService } from './types'
-
 export const EASY_FIN_BANK_METHODS = [
   // 계좌관리
   'getBankAccountManagementURL',
@@ -22,4 +20,4 @@ export const EASY_FIN_BANK_METHODS = [
   'getSubscriptionRegistrationURL',
   'getSubscriptionStatus',
   'getChargeInfo',
-] as const satisfies readonly (keyof EasyFinBankService)[]
+] as const

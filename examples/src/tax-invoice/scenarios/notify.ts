@@ -1,4 +1,12 @@
 import {
+  resendInvoiceEmail,
+  resendInvoiceSMS,
+  resendInvoiceFAX,
+  getEmailSendSettings,
+  updateEmailSendSettings,
+  getSendToNTSSettings,
+} from '@connextable/popbill/tax-invoice'
+import {
   DEFAULT_TAX_INVOICE_EMAIL_TYPE,
   type ExampleContext,
   type Runner,
@@ -27,7 +35,7 @@ export const notifyScenario: ScenarioDefinition = {
       ...documentInput,
       receiverEmailAddress: context.config.receiverEmail,
     }
-    await runner.run('resendInvoiceEmail', resendEmailInput, () => context.service.resendInvoiceEmail(resendEmailInput), summarizeOperationResult)
+    await runner.run('resendInvoiceEmail', resendEmailInput, () => resendInvoiceEmail(context.client, resendEmailInput), summarizeOperationResult)
 
     const resendSMSInput = {
       ...documentInput,
@@ -35,14 +43,14 @@ export const notifyScenario: ScenarioDefinition = {
       receiverPhoneNumber: context.config.receiverPhoneNumber,
       messageBody: 'examples resend sms',
     }
-    await runner.run('resendInvoiceSMS', resendSMSInput, () => context.service.resendInvoiceSMS(resendSMSInput), summarizeOperationResult)
+    await runner.run('resendInvoiceSMS', resendSMSInput, () => resendInvoiceSMS(context.client, resendSMSInput), summarizeOperationResult)
 
     const resendFAXInput = {
       ...documentInput,
       senderNumber: context.config.senderFaxNumber,
       receiverNumber: context.config.receiverFaxNumber,
     }
-    await runner.run('resendInvoiceFAX', resendFAXInput, () => context.service.resendInvoiceFAX(resendFAXInput), summarizeOperationResult)
+    await runner.run('resendInvoiceFAX', resendFAXInput, () => resendInvoiceFAX(context.client, resendFAXInput), summarizeOperationResult)
 
     const emailSendSettingsInput = {
       businessNumber: context.businessNumber,
@@ -50,7 +58,7 @@ export const notifyScenario: ScenarioDefinition = {
     const settingsResult = await runner.run(
       'getEmailSendSettings',
       emailSendSettingsInput,
-      () => context.service.getEmailSendSettings(emailSendSettingsInput),
+      () => getEmailSendSettings(context.client, emailSendSettingsInput),
       summarizeArrayLength
     )
 
@@ -67,14 +75,14 @@ export const notifyScenario: ScenarioDefinition = {
     await runner.run(
       'updateEmailSendSettings',
       updateEmailSendSettingsInput,
-      () => context.service.updateEmailSendSettings(updateEmailSendSettingsInput),
+      () => updateEmailSendSettings(context.client, updateEmailSendSettingsInput),
       summarizeOperationResult
     )
 
     await runner.run(
       'getSendToNTSSettings',
       emailSendSettingsInput,
-      () => context.service.getSendToNTSSettings(emailSendSettingsInput),
+      () => getSendToNTSSettings(context.client, emailSendSettingsInput),
       summarizeGenericObject
     )
   },

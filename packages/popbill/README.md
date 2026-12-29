@@ -31,6 +31,7 @@ npm install @connextable/popbill
 | `POPBILL_CORP_NUM`   | 사업자등록번호   |
 
 ```ts
+import { getTaxCertificateExpirationDate } from '@connextable/popbill/tax-invoice/get-tax-certificate-expiration-date'
 import { createPopbillClient } from '@connextable/popbill'
 
 const config = {
@@ -43,7 +44,7 @@ const config = {
 const client = createPopbillClient(config)
 
 try {
-  const { expirationDateTime } = await client.services.taxInvoice.getTaxCertificateExpirationDate({
+  const { expirationDateTime } = await getTaxCertificateExpirationDate(client, {
     businessNumber: process.env.POPBILL_CORP_NUM!,
   })
   console.log('인증서 만료:', expirationDateTime)
@@ -78,23 +79,21 @@ try {
 빠른 시작의 `config`를 재사용해 전송 함수를 지정하고, 호출 전체에 5초 기한을 적용하는 예입니다. `fetch` 함수 본문에 프록시, 서버 접근 제한, 관측 등 애플리케이션의 정책을 적용합니다.
 
 ```ts
+import { getCompanyInfo } from '@connextable/popbill/common/get-company-info'
 const clientWithTransport = createPopbillClient({
   ...config,
   fetch: (input, init) => fetch(input, init),
 })
 
 try {
-  const company = await clientWithTransport.services.common.getCompanyInfo(
-    { businessNumber: process.env.POPBILL_CORP_NUM! },
-    { signal: AbortSignal.timeout(5000) }
-  )
+  const company = await getCompanyInfo(clientWithTransport, { businessNumber: process.env.POPBILL_CORP_NUM! }, { signal: AbortSignal.timeout(5000) })
   console.log(company.companyName)
 } catch (error) {
   console.error(error)
 }
 ```
 
-모든 modern 서비스 메서드는 마지막 선택 인자로 `PopbillCallOptions`를 받습니다.
+모든 업무 함수는 세 번째 선택 인자로 `PopbillCallOptions`를 받습니다.
 
 | 설정 또는 상황                                      | 동작                                                                 |
 | --------------------------------------------------- | -------------------------------------------------------------------- |
@@ -110,16 +109,16 @@ try {
 
 ## 서비스
 
-`client.services`에서 다음 서비스를 이용합니다.
+함수 하나만 쓸 때는 `@connextable/popbill/closedown/check-business-status`에서 `checkBusinessStatus`를 가져옵니다. 여러 함수를 함께 쓰려면 `@connextable/popbill/closedown`처럼 서비스 경로를 사용합니다. 모든 업무 함수가 첫 번째 인수로 같은 클라이언트를 받을 수 있습니다. [2.x → 3.0 전환 가이드](../../docs/migration/3.0.md)
 
-| 구분        | 서비스                                 | 주요 기능                                             |
-| ----------- | -------------------------------------- | ----------------------------------------------------- |
-| 공통        | `common`                               | 회원, 담당자, 기업정보, 포인트, 결제, 환불            |
-| 전자문서    | `taxInvoice`, `cashbill`, `statement`  | 세금계산서, 현금영수증, 전자명세서의 발행, 조회, 취소 |
-| 홈택스 수집 | `homeTaxTaxInvoice`, `homeTaxCashbill` | 인증, 수집, 상태, 내역, 집계                          |
-| 사업자 조회 | `closedown`, `bizInfoCheck`            | 휴폐업 상태와 기업정보                                |
-| 금융 조회   | `easyFinBank`, `accountCheck`          | 계좌 관리, 거래내역 수집, 예금주 성명과 실명 조회     |
-| 메시징      | `kakao`, `message`, `fax`              | 알림톡, 친구톡, 브랜드 메시지, 문자, MMS, 팩스        |
+| 구분        | 서비스                                      | 주요 기능                                             |
+| ----------- | ------------------------------------------- | ----------------------------------------------------- |
+| 공통        | `common`                                    | 회원, 담당자, 기업정보, 포인트, 결제, 환불            |
+| 전자문서    | `tax-invoice`, `cashbill`, `statement`      | 세금계산서, 현금영수증, 전자명세서의 발행, 조회, 취소 |
+| 홈택스 수집 | `home-tax-tax-invoice`, `home-tax-cashbill` | 인증, 수집, 상태, 내역, 집계                          |
+| 사업자 조회 | `closedown`, `biz-info-check`               | 휴폐업 상태와 기업정보                                |
+| 금융 조회   | `easy-fin-bank`, `account-check`            | 계좌 관리, 거래내역 수집, 예금주 성명과 실명 조회     |
+| 메시징      | `kakao`, `message`, `fax`                   | 알림톡, 친구톡, 브랜드 메시지, 문자, MMS, 팩스        |
 
 - **메서드, 요청 및 응답 타입:** 설치한 패키지의 타입 선언 또는 [로컬 SDK 레퍼런스](../../docs/sdk/README.md). 레퍼런스는 [문서 생성](../../docs/development.md#sdk-레퍼런스-생성) 후 열람합니다.
 - **연동 흐름 및 레거시 차이:** [서비스 가이드](../../docs/README.md). modern API는 객체 인자를 받으며 레거시 호환 별칭을 제공하지 않습니다.
@@ -135,8 +134,10 @@ try {
 
 ## 응답과 오류 처리
 
+오류 코드 설명이 필요하면 `@connextable/popbill/error-codes`에서 `getErrorDefinition`을 가져와 `error.code`를 전달합니다.
+
 - **응답:** 상태 및 분류 코드는 새로운 서버 값, `null`, 누락을 보존합니다. 미확정 플래그는 `=== true`, `=== false`로 구분합니다. [응답 처리 기준](../../docs/migration/2.0.md#응답-코드와-미확정-값)
-- **실패:** Promise가 `PopbillApiError` 형태로 거절됩니다. `onError`에는 같은 최종 오류를 호출당 한 번 전달하며, 호출부에서도 오류를 처리해야 합니다.
+- **실패:** Promise가 `PopbillError` 형태로 거절됩니다. `onError`에는 같은 최종 오류를 호출당 한 번 전달하며, 호출부에서도 오류를 처리해야 합니다.
 - **재시도:** SDK는 자동 재시도하지 않습니다. 취소, SDK timeout, 본문 수신 실패는 `retriable: false`이며, `true`도 안전한 재전송을 보장하지 않습니다.
 
 **HTTP 중단은 서버에 접수된 작업을 취소하지 않습니다.** 전송이나 발행이 중단되면 관리번호나 요청번호로 처리 여부를 먼저 조회합니다.

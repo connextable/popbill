@@ -14,6 +14,12 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -31,6 +37,12 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "certificateExpiration": "20261231235959"
+    },
+    "result": {
+      "expiresAt": "20261231235959"
     }
   },
   {
@@ -48,6 +60,14 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -67,6 +87,14 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"id\":\"fixture\",\"pwd\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -84,6 +112,14 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -101,6 +137,14 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -118,6 +162,14 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -139,6 +191,12 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "jobId": "123456789012345678"
     }
   },
   {
@@ -157,6 +215,35 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "jobID": "123456789012345678",
+      "queryType": "fixture",
+      "queryDateType": "fixture",
+      "queryStDate": "20260101",
+      "queryEnDate": "20260101",
+      "jobState": "fixture",
+      "errorCode": "fixture",
+      "errorReason": "fixture",
+      "collectCount": 1,
+      "regDT": "fixture",
+      "jobStartDT": "fixture",
+      "jobEndDT": "fixture"
+    },
+    "result": {
+      "jobId": "123456789012345678",
+      "invoiceDirection": "fixture",
+      "searchDateType": "fixture",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCode": "fixture",
+      "resultCode": "fixture",
+      "resultMessage": "fixture",
+      "collectedCount": 1,
+      "isSearchable": false,
+      "requestedAt": "fixture",
+      "startedAt": "fixture",
+      "completedAt": "fixture"
     }
   },
   {
@@ -174,7 +261,13 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [
+      {
+        "isSearchable": false
+      }
+    ]
   },
   {
     "name": "searchTaxInvoices",
@@ -192,6 +285,29 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "invoices": [
+        {
+          "supplier": {},
+          "recipient": {},
+          "trustee": {},
+          "firstLineItem": {}
+        }
+      ]
     }
   },
   {
@@ -210,6 +326,18 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "count": 1,
+      "supplyCostTotal": 1,
+      "taxTotal": 1,
+      "amountTotal": 1
+    },
+    "result": {
+      "count": 1,
+      "totalSupplyCostAmount": 1,
+      "totalTaxAmount": 1,
+      "totalAmount": 1
     }
   },
   {
@@ -228,6 +356,138 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "ntsconfirmNum": "fixture",
+      "orgNTSConfirmNum": "fixture",
+      "serialNum": "fixture",
+      "invoiceType": 1,
+      "taxType": "fixture",
+      "purposeType": "fixture",
+      "modifyCode": 1,
+      "supplyCostTotal": "123.40",
+      "taxTotal": "123.40",
+      "totalAmount": "123.40",
+      "cash": "fixture",
+      "chkBill": "fixture",
+      "credit": "fixture",
+      "note": "fixture",
+      "detailList": [{}],
+      "remark1": "fixture",
+      "remark2": "fixture",
+      "remark3": "fixture",
+      "writeDate": "20260101",
+      "issueDT": "fixture",
+      "invoicerCorpNum": "fixture",
+      "invoicerMgtKey": "fixture",
+      "invoicerTaxRegID": "fixture",
+      "invoicerCorpName": "fixture",
+      "invoicerCEOName": "fixture",
+      "invoicerAddr": "fixture",
+      "invoicerBizType": "fixture",
+      "invoicerBizClass": "fixture",
+      "invoicerContactName": "fixture",
+      "invoicerDeptName": "fixture",
+      "invoicerTEL": "fixture",
+      "invoicerEmail": "test@example.invalid",
+      "invoiceeCorpNum": "fixture",
+      "invoiceeType": "fixture",
+      "invoiceeMgtKey": "fixture",
+      "invoiceeTaxRegID": "fixture",
+      "invoiceeCorpName": "fixture",
+      "invoiceeCEOName": "fixture",
+      "invoiceeAddr": "fixture",
+      "invoiceeBizType": "fixture",
+      "invoiceeBizClass": "fixture",
+      "invoiceeContactName1": "fixture",
+      "invoiceeDeptName1": "fixture",
+      "invoiceeTEL1": "fixture",
+      "invoiceeEmail1": "test@example.invalid",
+      "invoiceeContactName2": "fixture",
+      "invoiceeDeptName2": "fixture",
+      "invoiceeTEL2": "fixture",
+      "invoiceeEmail2": "test@example.invalid",
+      "trusteeCorpNum": "fixture",
+      "trusteeMgtKey": "fixture",
+      "trusteeTaxRegID": "fixture",
+      "trusteeCorpName": "fixture",
+      "trusteeCEOName": "fixture",
+      "trusteeAddr": "fixture",
+      "trusteeBizType": "fixture",
+      "trusteeBizClass": "fixture",
+      "trusteeContactName": "fixture",
+      "trusteeDeptName": "fixture",
+      "trusteeTEL": "fixture",
+      "trusteeEmail": "test@example.invalid"
+    },
+    "result": {
+      "confirmationNumber": "fixture",
+      "originalConfirmationNumber": "fixture",
+      "serialNumber": "fixture",
+      "invoiceTypeCode": 1,
+      "taxType": "fixture",
+      "purposeType": "fixture",
+      "modificationReasonCode": 1,
+      "supplier": {
+        "businessNumber": "fixture",
+        "managementKey": "fixture",
+        "taxRegistrationId": "fixture",
+        "companyName": "fixture",
+        "representativeName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessCategory": "fixture",
+        "contactName": "fixture",
+        "departmentName": "fixture",
+        "phoneNumber": "fixture",
+        "emailAddress": "test@example.invalid"
+      },
+      "recipient": {
+        "businessNumber": "fixture",
+        "managementKey": "fixture",
+        "taxRegistrationId": "fixture",
+        "companyName": "fixture",
+        "representativeName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessCategory": "fixture",
+        "partyType": "fixture",
+        "contactName": "fixture",
+        "departmentName": "fixture",
+        "phoneNumber": "fixture",
+        "emailAddress": "test@example.invalid",
+        "secondaryContactName": "fixture",
+        "secondaryDepartmentName": "fixture",
+        "secondaryPhoneNumber": "fixture",
+        "secondaryEmailAddress": "test@example.invalid"
+      },
+      "trustee": {
+        "businessNumber": "fixture",
+        "managementKey": "fixture",
+        "taxRegistrationId": "fixture",
+        "companyName": "fixture",
+        "representativeName": "fixture",
+        "address": "fixture",
+        "businessType": "fixture",
+        "businessCategory": "fixture",
+        "contactName": "fixture",
+        "departmentName": "fixture",
+        "phoneNumber": "fixture",
+        "emailAddress": "test@example.invalid"
+      },
+      "totalSupplyCostAmount": "123.40",
+      "totalTaxAmount": "123.40",
+      "totalAmount": "123.40",
+      "cashAmount": "fixture",
+      "checkAmount": "fixture",
+      "creditAmount": "fixture",
+      "noteAmount": "fixture",
+      "lineItems": [{}],
+      "remark1": "fixture",
+      "remark2": "fixture",
+      "remark3": "fixture",
+      "writtenDate": "20260101",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -246,6 +506,16 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "ResultCode": 1,
+      "Message": "fixture",
+      "retObject": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "xml": "fixture"
     }
   },
   {
@@ -264,6 +534,12 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -282,6 +558,12 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -299,6 +581,12 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "accessUrl": "https://example.invalid/"
     }
   },
   {
@@ -316,6 +604,28 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "referenceID": "fixture",
+      "state": 1,
+      "closeRequestYN": true,
+      "useRestrictYN": true,
+      "closeOnExpired": true,
+      "unPaidYN": true,
+      "baseDate": 1,
+      "contractDT": "fixture",
+      "useEndDate": "20260101"
+    },
+    "result": {
+      "businessNumber": "fixture",
+      "stateCode": 1,
+      "terminationRequested": true,
+      "usageRestricted": true,
+      "terminateOnExpiration": true,
+      "hasUnpaidBalance": true,
+      "billingDay": 1,
+      "contractedAt": "fixture",
+      "expiresOn": "20260101"
     }
   },
   {
@@ -333,6 +643,132 @@
       "scopes": ["member", "111"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    }
+  },
+  {
+    "name": "registerDepartmentUser#options",
+    "input": {
+      "departmentUserId": "fixture",
+      "departmentPassword": "fixture",
+      "identityNumber": "1234567",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/HomeTax/Taxinvoice/DeptUser",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "111"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"id\":\"fixture\",\"pwd\":\"fixture\",\"secAuth\":\"1234567\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "searchTaxInvoices#options",
+    "input": {
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "documentTypes": ["N"],
+      "taxTypes": ["N"],
+      "purposeTypes": ["N"],
+      "taxRegistrationParty": "B",
+      "hasTaxRegistrationId": false,
+      "taxRegistrationIds": ["fixture"],
+      "queryText": "fixture",
+      "jobId": "123456789012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/HomeTax/Taxinvoice/123456789012345678?Type=N&TaxType=N&PurposeType=N&TaxRegIDType=B&TaxRegID=fixture&TaxRegIDYN=0&SearchString=fixture&Page=1&PerPage=1&Order=A",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "111"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "code": 1,
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}]
+    },
+    "result": {
+      "resultCode": 1,
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "invoices": [
+        {
+          "supplier": {},
+          "recipient": {},
+          "trustee": {},
+          "firstLineItem": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "getTaxInvoiceTotals#options",
+    "input": {
+      "documentTypes": ["N"],
+      "taxTypes": ["N"],
+      "purposeTypes": ["N"],
+      "taxRegistrationParty": "B",
+      "hasTaxRegistrationId": false,
+      "taxRegistrationIds": ["fixture"],
+      "queryText": "fixture",
+      "jobId": "123456789012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/HomeTax/Taxinvoice/123456789012345678/Summary?Type=N&TaxType=N&PurposeType=N&TaxRegIDType=B&TaxRegID=fixture&TaxRegIDYN=0&SearchString=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "111"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "count": 1,
+      "supplyCostTotal": 1,
+      "taxTotal": 1,
+      "amountTotal": 1
+    },
+    "result": {
+      "count": 1,
+      "totalSupplyCostAmount": 1,
+      "totalTaxAmount": 1,
+      "totalAmount": 1
     }
   }
 ]

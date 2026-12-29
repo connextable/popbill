@@ -1,3 +1,4 @@
+import { getInvoiceMailURL } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -6,7 +7,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: getInvoiceMailUR
     const context = testkit.createTaxInvoiceMethodContext()
     const managementKey = await testkit.createIssuedInvoice(context, 'MLU')
 
-    const response = await context.service.getInvoiceMailURL({
+    const response = await getInvoiceMailURL(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       invoiceManagementKey: managementKey,

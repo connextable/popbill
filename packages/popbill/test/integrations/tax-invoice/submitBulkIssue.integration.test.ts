@@ -1,3 +1,4 @@
+import { submitBulkIssue } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -5,7 +6,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: submitBulkIssue'
   test('submitBulkIssue succeeds', async () => {
     const context = testkit.createTaxInvoiceMethodContext()
     testkit.expectApiSuccess(
-      await context.service.submitBulkIssue({
+      await submitBulkIssue(context.client, {
         businessNumber: context.businessNumber,
         submissionIdentifier: testkit.createSubmissionIdentifier('BULK'),
         taxInvoiceDocuments: [

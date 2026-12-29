@@ -1,3 +1,16 @@
+import * as common from '@/services/common'
+import * as taxInvoice from '@/services/tax-invoice'
+import * as cashbill from '@/services/cashbill'
+import * as statement from '@/services/statement'
+import * as homeTaxTaxInvoice from '@/services/home-tax-tax-invoice'
+import * as homeTaxCashbill from '@/services/home-tax-cashbill'
+import * as closedown from '@/services/closedown'
+import * as bizInfoCheck from '@/services/biz-info-check'
+import * as easyFinBank from '@/services/easy-fin-bank'
+import * as accountCheck from '@/services/account-check'
+import * as kakao from '@/services/kakao'
+import * as message from '@/services/message'
+import * as fax from '@/services/fax'
 import { afterEach, expect, test, vi } from 'vitest'
 import { createPopbillClient, type PopbillClient } from '@/index'
 
@@ -12,84 +25,84 @@ function requestBody(input: RequestInit | undefined): unknown {
   return JSON.parse(input.body) as unknown
 }
 interface ServiceCase {
-  name: keyof PopbillClient['services']
+  name: string
   path: string
   scopes: string[]
   call: (client: PopbillClient) => Promise<unknown>
 }
 const cases: ServiceCase[] = [
-  { name: 'common', path: '/CorpInfo', scopes: ['member'], call: (c) => c.services.common.getCompanyInfo({ businessNumber }) },
+  { name: 'common', path: '/CorpInfo', scopes: ['member'], call: (c) => common.getCompanyInfo(c, { businessNumber }) },
   {
     name: 'taxInvoice',
     path: '/Taxinvoice/ChargeInfo',
     scopes: ['member', '110'],
-    call: (c) => c.services.taxInvoice.getChargeInfo({ businessNumber }),
+    call: (c) => taxInvoice.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'cashbill',
     path: '/Cashbill/ChargeInfo',
     scopes: ['member', '140'],
-    call: (c) => c.services.cashbill.getChargeInfo({ businessNumber }),
+    call: (c) => cashbill.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'statement',
     path: '/Statement/ChargeInfo/121',
     scopes: ['member', '121', '122', '123', '124', '125', '126'],
-    call: (c) => c.services.statement.getChargeInfo({ businessNumber, documentTypeCode: 121 }),
+    call: (c) => statement.getChargeInfo(c, { businessNumber, documentTypeCode: 121 }),
   },
   {
     name: 'homeTaxTaxInvoice',
     path: '/HomeTax/Taxinvoice/ChargeInfo',
     scopes: ['member', '111'],
-    call: (c) => c.services.homeTaxTaxInvoice.getChargeInfo({ businessNumber }),
+    call: (c) => homeTaxTaxInvoice.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'homeTaxCashbill',
     path: '/HomeTax/Cashbill/ChargeInfo',
     scopes: ['member', '141'],
-    call: (c) => c.services.homeTaxCashbill.getChargeInfo({ businessNumber }),
+    call: (c) => homeTaxCashbill.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'closedown',
     path: '/CloseDown/ChargeInfo',
     scopes: ['member', '170'],
-    call: (c) => c.services.closedown.getChargeInfo({ businessNumber }),
+    call: (c) => closedown.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'bizInfoCheck',
     path: '/BizInfo/ChargeInfo',
     scopes: ['member', '171'],
-    call: (c) => c.services.bizInfoCheck.getChargeInfo({ businessNumber }),
+    call: (c) => bizInfoCheck.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'easyFinBank',
     path: '/EasyFin/Bank/ChargeInfo',
     scopes: ['member', '180'],
-    call: (c) => c.services.easyFinBank.getChargeInfo({ businessNumber }),
+    call: (c) => easyFinBank.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'accountCheck',
     path: '/EasyFin/AccountCheck/ChargeInfo',
     scopes: ['member', '182', '183'],
-    call: (c) => c.services.accountCheck.getChargeInfo({ businessNumber }),
+    call: (c) => accountCheck.getChargeInfo(c, { businessNumber }),
   },
   {
     name: 'kakao',
     path: '/KakaoTalk/ChargeInfo?Type=ATS',
     scopes: ['member', '153', '154', '155', '156', '157', '158', '159'],
-    call: (c) => c.services.kakao.getMessageChargeInfo({ businessNumber, messageType: 'ATS' }),
+    call: (c) => kakao.getMessageChargeInfo(c, { businessNumber, messageType: 'ATS' }),
   },
   {
     name: 'message',
     path: '/Message/ChargeInfo?Type=SMS',
     scopes: ['member', '150', '151', '152'],
-    call: (c) => c.services.message.getChargeInfo({ businessNumber, messageType: 'SMS' }),
+    call: (c) => message.getChargeInfo(c, { businessNumber, messageType: 'SMS' }),
   },
   {
     name: 'fax',
     path: '/FAX/ChargeInfo?receiveNumType=%EC%9D%BC%EB%B0%98',
     scopes: ['member', '160', '161'],
-    call: (c) => c.services.fax.getChargeInfo({ businessNumber }),
+    call: (c) => fax.getChargeInfo(c, { businessNumber }),
   },
 ]
 
@@ -128,21 +141,21 @@ test('errors from a newly registered service reach the client hook once', async 
   vi.stubGlobal('fetch', fetchMock)
   const onError = vi.fn<(error: unknown) => void>()
   const client = createPopbillClient({ ...config, onError })
-  await expect(client.services.closedown.getChargeInfo({ businessNumber })).rejects.toMatchObject({ code: -17000001 })
+  await expect(closedown.getChargeInfo(client, { businessNumber })).rejects.toMatchObject({ code: -17000001 })
   expect(onError).toHaveBeenCalledTimes(1)
 })
 
 test.each([
   { printCopy: 'supplier', value: '1' },
   { printCopy: 'buyer', value: '2' },
-] as const)('PDF $printCopy selection crosses the public client and compat boundary without losing bytes', async ({ printCopy, value }) => {
+] as const)('PDF $printCopy selection crosses the public client and HTTP boundary without losing bytes', async ({ printCopy, value }) => {
   const bytes = new Uint8Array([37, 80, 68, 70, 0, 128, 255])
   const fetchMock = vi
     .fn<typeof fetch>()
     .mockResolvedValueOnce(new Response(JSON.stringify({ session_token: 'test-token', expiration: '2100-01-01T00:00:00Z' })))
     .mockResolvedValueOnce(new Response(bytes, { headers: { 'Content-Type': 'application/pdf' } }))
   vi.stubGlobal('fetch', fetchMock)
-  const result = await createPopbillClient(config).services.taxInvoice.downloadInvoicePDF({
+  const result = await taxInvoice.downloadInvoicePDF(createPopbillClient(config), {
     businessNumber,
     invoiceDocumentKeyType: 'SELL',
     invoiceManagementKey: 'PDF-001',

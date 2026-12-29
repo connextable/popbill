@@ -1,3 +1,4 @@
+import { getBuyerInvoicePrintURL } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -6,7 +7,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: getBuyerInvoiceP
     const context = testkit.createTaxInvoiceMethodContext()
     const managementKey = await testkit.createIssuedInvoice(context, 'BUY')
 
-    const response = await context.service.getBuyerInvoicePrintURL({
+    const response = await getBuyerInvoicePrintURL(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       invoiceManagementKey: managementKey,

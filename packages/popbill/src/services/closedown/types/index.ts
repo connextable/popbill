@@ -1,4 +1,3 @@
-import type { WithPopbillCallOptions } from '@/client/call-options'
 export interface BusinessStatusInput {
   businessNumber: string
   targetBusinessNumber: string
@@ -28,17 +27,4 @@ export interface ClosedownChargeInfo {
 }
 export interface ClosedownUnitCost {
   unitCost: string
-}
-
-export interface ClosedownService extends WithPopbillCallOptions<ClosedownServiceOperations> {}
-
-interface ClosedownServiceOperations {
-  /** 사업자등록상태 단건 조회. Compat: `checkCorpNum` */
-  checkBusinessStatus(request: BusinessStatusInput): Promise<BusinessStatus>
-  /** 사업자등록상태 대량 조회. Compat: `checkCorpNums` */
-  checkBusinessStatuses(request: BusinessStatusesInput): Promise<BusinessStatus[]>
-  /** 과금정보 조회. Compat: `getChargeInfo` */
-  getChargeInfo(request: ClosedownChargeInput): Promise<ClosedownChargeInfo>
-  /** 단가 조회. Compat: `getUnitCost` */
-  getUnitCost(request: ClosedownChargeInput): Promise<ClosedownUnitCost>
 }

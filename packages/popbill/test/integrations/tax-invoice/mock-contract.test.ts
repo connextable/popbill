@@ -1,5 +1,9 @@
-import { createPopbillClient } from '@/index'
 import {
+  registerInvoice,
+  issueInvoice,
+  getInvoiceInfo,
+  searchInvoices,
+  getTaxInvoiceBoxURL,
   TaxInvoiceBoxScopes,
   TaxInvoiceDateType,
   TaxInvoiceDocumentKeyTypes,
@@ -7,6 +11,7 @@ import {
   TaxInvoiceSearchTaxationTypeCodes,
   TaxInvoiceSortOrder,
 } from '@/services/tax-invoice'
+import { createPopbillClient } from '@/index'
 
 const MOCK_CORP_NUM = '1234567890'
 const MOCK_COUNTERPART_CORP_NUM = '8888888888'
@@ -27,7 +32,7 @@ describe('tax-invoice facade mock contract', () => {
       .mockResolvedValueOnce(Response.json({ ...operationResult, list: [invoiceInfo] }))
       .mockResolvedValueOnce(Response.json({ url: 'https://mock.popbill.local/tax-invoice' }))
     vi.stubGlobal('fetch', fetchMock)
-    const service = createPopbillClient({
+    const client = createPopbillClient({
       linkId: 'MOCK_LINK_ID',
       secretKey: Buffer.from('mock-secret').toString('base64'),
       userId: 'mock-user',
@@ -35,12 +40,12 @@ describe('tax-invoice facade mock contract', () => {
       useLocalTime: true,
       requestTimeoutMs: 30_000,
       acceptEncoding: 'gzip',
-    }).services.taxInvoice
+    })
     const today = '20260224'
     const managementKey = 'MOCK-001'
 
     await expect(
-      service.registerInvoice({
+      registerInvoice(client, {
         businessNumber: MOCK_CORP_NUM,
         taxInvoiceDocument: {
           writtenDate: today,
@@ -51,7 +56,7 @@ describe('tax-invoice facade mock contract', () => {
     ).resolves.toMatchObject({ resultCode: 1, resultMessage: 'mock success' })
 
     await expect(
-      service.issueInvoice({
+      issueInvoice(client, {
         businessNumber: MOCK_CORP_NUM,
         invoiceDocumentKeyType: TaxInvoiceDocumentKeyTypes.Sales,
         invoiceManagementKey: managementKey,
@@ -61,14 +66,14 @@ describe('tax-invoice facade mock contract', () => {
       })
     ).resolves.toMatchObject({ resultCode: 1, nationalTaxServiceConfirmationNumber: 'NTS-001' })
 
-    const info = await service.getInvoiceInfo({
+    const info = await getInvoiceInfo(client, {
       businessNumber: MOCK_CORP_NUM,
       invoiceDocumentKeyType: TaxInvoiceDocumentKeyTypes.Sales,
       invoiceManagementKey: managementKey,
     })
     expect(info.itemKey).toBe('MOCK-ITEM-KEY')
 
-    const searchResult = await service.searchInvoices({
+    const searchResult = await searchInvoices(client, {
       businessNumber: MOCK_CORP_NUM,
       invoiceDocumentKeyType: TaxInvoiceDocumentKeyTypes.Sales,
       searchDateType: TaxInvoiceDateType.Registered,
@@ -85,7 +90,7 @@ describe('tax-invoice facade mock contract', () => {
     expect(searchResult.invoiceSummaries).toHaveLength(1)
 
     await expect(
-      service.getTaxInvoiceBoxURL({
+      getTaxInvoiceBoxURL(client, {
         businessNumber: MOCK_CORP_NUM,
         taxInvoiceBoxScope: TaxInvoiceBoxScopes.TemporaryDocumentBox,
       })

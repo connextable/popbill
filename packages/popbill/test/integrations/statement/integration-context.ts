@@ -1,12 +1,15 @@
+import { deleteInvoice, TaxInvoiceDocumentKeyTypes } from '@/services/tax-invoice'
 import { randomUUID } from 'node:crypto'
 import {
-  createPopbillClient,
+  getStatementInfo,
+  cancelIssuedStatement,
+  deleteStatement,
   StatementItemCodes,
   StatementPurposeTypes,
   StatementTaxationTypes,
-  TaxInvoiceDocumentKeyTypes,
   type StatementDocumentInput,
-} from '@/index'
+} from '@/services/statement'
+import { createPopbillClient } from '@/index'
 
 const runRealTests = /^(true|1|yes)$/i.test(process.env['POPBILL_RUN_STATEMENT_REAL_INTEGRATION_TESTS']?.trim() ?? '')
 const requiredNames = ['POPBILL_LINK_ID', 'POPBILL_SECRET_KEY', 'POPBILL_CORP_NUM', 'POPBILL_USER_ID'] as const
@@ -37,7 +40,6 @@ export function createStatementIntegrationContext() {
     client,
     businessNumber,
     counterpartBusinessNumber: process.env['POPBILL_COUNTERPART_CORP_NUM']?.trim() || '8888888888',
-    service: client.services.statement,
   }
 }
 
@@ -73,11 +75,11 @@ export async function withOwnedStatement(context: StatementIntegrationContext, r
     async () => {
       try {
         const key = { businessNumber: context.businessNumber, documentTypeCode: StatementItemCodes.TradeStatement, managementKey }
-        const info = await context.service.getStatementInfo(key)
+        const info = await getStatementInfo(context.client, key)
         if (info.stateCode !== 100 && info.stateCode !== 500) {
-          await context.service.cancelIssuedStatement({ ...key, historyMemo: 'integration cleanup' })
+          await cancelIssuedStatement(context.client, { ...key, historyMemo: 'integration cleanup' })
         }
-        await context.service.deleteStatement(key)
+        await deleteStatement(context.client, key)
       } catch (error) {
         if (!hasErrorCode(error, [-12000000, -12000004])) throw error
       }
@@ -99,7 +101,7 @@ export async function withOwnedDraftInvoice(
     () => run(key),
     async () => {
       try {
-        await context.client.services.taxInvoice.deleteInvoice(key)
+        await deleteInvoice(context.client, key)
       } catch (error) {
         if (!hasErrorCode(error, [-11000000, -11000005])) throw error
       }

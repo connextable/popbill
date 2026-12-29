@@ -1,4 +1,3 @@
-import type { CommonService } from './types'
 export const COMMON_METHODS = [
   // 회원관리
   'checkMemberRegistration',
@@ -34,4 +33,4 @@ export const COMMON_METHODS = [
   'requestPointRefund',
   'getPointRefundInfo',
   'getPointRefundHistory',
-] as const satisfies readonly (keyof CommonService)[]
+] as const

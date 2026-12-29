@@ -10,7 +10,9 @@ const compilerPath = path.join(path.dirname(require.resolve('typescript/package.
 // Compile these examples against the extracted packages, without workspace source aliases.
 // Explicit any checks catch declarations that silently degrade when dependencies were not built.
 const consumerSource = `
-import { createPopbillClient, type PopbillCallOptions, type PopbillApiError } from '@connextable/popbill'
+import { getCompanyInfo, getMemberPointBalance } from '@connextable/popbill/common'
+import { downloadInvoicePDF } from '@connextable/popbill/tax-invoice/download-invoice-pdf'
+import { createPopbillClient, type PopbillCallOptions, type PopbillError } from '@connextable/popbill'
 import { createPopbillWebhookReceiver, PopbillWebhookError } from '@connextable/popbill/webhook'
 import { PopbillWebhookTypes, type TaxInvoiceStateWebhookBody } from '@connextable/popbill-spec/webhook'
 import { createTaxinvoicePromiseService } from '@connextable/popbill-compat/factory'
@@ -35,7 +37,7 @@ export type PublicContractsRemainTyped = [
   RejectAny<IsAny<LegacyService>>,
   RejectAny<IsAny<JusoClient>>,
   RejectAny<IsAny<Awaited<ReturnType<LegacyService['getUnitCost']>>>>,
-  RejectAny<IsAny<Awaited<ReturnType<ModernClient['services']['common']['getMemberPointBalance']>>['remainingPoints']>>,
+  RejectAny<IsAny<Awaited<ReturnType<typeof getMemberPointBalance>>['remainingPoints']>>,
   RejectAny<IsAny<Awaited<ReturnType<JusoClient['services']['juso']['searchAddresses']>>['addresses'][number]['roadNameAddress']>>,
   RejectAny<IsAny<ReturnType<typeof sha1Base64>>>,
 ]
@@ -55,17 +57,17 @@ declare const juso: JusoClient
 const injectedModern = createPopbillClient({ linkId: 'LINK', secretKey: 'c2VjcmV0', userId: 'operator', fetch: globalThis.fetch })
 void injectedModern
 const callOptions: PopbillCallOptions = { signal: new AbortController().signal }
-modern.services.common.getCompanyInfo({ businessNumber: '1234567890' }, callOptions)
-modern.services.taxInvoice.downloadInvoicePDF({ businessNumber: '1234567890', invoiceDocumentKeyType: 'SELL', invoiceManagementKey: 'KEY' }, callOptions)
-declare const sdkError: PopbillApiError
+getCompanyInfo(modern, { businessNumber: '1234567890' }, callOptions)
+downloadInvoicePDF(modern, { businessNumber: '1234567890', invoiceDocumentKeyType: 'SELL', invoiceManagementKey: 'KEY' }, callOptions)
+declare const sdkError: PopbillError
 const abortSource: 'signal' | 'request_timeout' | undefined = sdkError.abort?.source
 void abortSource
-modern.services.common.getMemberPointBalance({ businessNumber: '1234567890' }).then((balance) => {
+getMemberPointBalance(modern, { businessNumber: '1234567890' }).then((balance) => {
   const remainingPoints: string = balance.remainingPoints
   return remainingPoints
 })
 // @ts-expect-error Modern methods take an object with a string business number.
-modern.services.common.getMemberPointBalance({ businessNumber: 1234567890 })
+getMemberPointBalance(modern, { businessNumber: 1234567890 })
 const unitCost: Promise<string> = legacy.getUnitCost('1234567890')
 void unitCost
 // @ts-expect-error The legacy unit-cost endpoint has no UserID parameter.

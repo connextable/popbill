@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest'
 import { createPopbillClient } from '@/core'
-import * as api from '@/services/tax-invoice/functions'
+import * as api from '@/services/tax-invoice'
 import { wireCases } from './wire'
 
 wireCases('tax-invoice-w11', api)

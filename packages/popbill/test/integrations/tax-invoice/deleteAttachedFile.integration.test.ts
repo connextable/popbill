@@ -1,3 +1,4 @@
+import { deleteAttachedFile } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -8,7 +9,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: deleteAttachedFi
     const fileIdentifier = await testkit.attachFileAndFindIdentifier(context, managementKey)
 
     testkit.expectApiSuccess(
-      await context.service.deleteAttachedFile({
+      await deleteAttachedFile(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

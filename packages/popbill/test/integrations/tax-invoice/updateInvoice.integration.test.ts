@@ -1,3 +1,4 @@
+import { updateInvoice } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -8,7 +9,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: updateInvoice', 
     testkit.expectApiSuccess(await testkit.registerDraftInvoice(context, managementKey))
 
     testkit.expectApiSuccess(
-      await context.service.updateInvoice({
+      await updateInvoice(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

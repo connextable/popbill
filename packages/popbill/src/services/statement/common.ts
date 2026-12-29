@@ -3,7 +3,6 @@ import { invalid } from '@/core/error'
 import { validateCorpNum, validateMgtKey } from '@/core/validation'
 import type { StatementItemCode } from './wire-types'
 
-
 const ITEM_CODES = new Set(['121', '122', '123', '124', '125', '126'])
 
 export async function request<T>(context: CallContext, corpNum: string, uri: string, userId?: string, method = 'GET', body?: unknown): Promise<T> {

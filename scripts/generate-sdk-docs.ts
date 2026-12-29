@@ -1,3 +1,4 @@
+import { readOperations } from './docs/function-signatures'
 import fs from 'node:fs'
 import path from 'node:path'
 import * as ts from '@typescript/typescript6'
@@ -27,6 +28,8 @@ interface MethodSignatureInfo extends MethodOverloadInfo {
   name: string
   summary: string
   compatMethodName: string | null
+  compatMethodNames?: string[]
+  path?: string
   overloads: MethodOverloadInfo[]
 }
 
@@ -252,6 +255,7 @@ const sourceFileCache = new Map<string, SourceWithAst>()
 main()
 
 function main() {
+  const operations = readOperations(rootDir)
   const generatedInputs: WriteGeneratedJsonInput[] = []
 
   for (const config of serviceConfigs) {
@@ -274,10 +278,8 @@ function main() {
     )
     const popbillTypeCatalog = buildTypeCatalog(popbillTypeSources)
 
-    const popbillTypesSource = popbillTypeSources.find((source) => findTypeDeclaration(source, config.modernInterface))
-    if (!popbillTypesSource) throw new Error(`Public service ${config.modernInterface} not found in ${popbillServiceRoot}/types`)
-    const popbillServiceDescription = parseInterfaceDescription(popbillTypesSource, config.modernInterface)
-    const popbillServiceMethods = parseMethodSignatures(popbillTypesSource, config.modernInterface)
+    const popbillServiceDescription = '@connextable/popbill/' + config.modernDirectory + '에서 가져오는 서비스 함수입니다.'
+    const popbillServiceMethods = operations.get(config.modernDirectory)!
     const popbillMethodByName = buildMethodByName(popbillServiceMethods)
 
     const compatTypesSource = readSourceFile(compatTypesPath)
@@ -308,8 +310,7 @@ function main() {
         continue
       }
 
-      const compatMethodName = method.compatMethodName ?? null
-      if (compatMethodName) {
+      for (const compatMethodName of method.compatMethodNames ?? []) {
         if (!compatMethodByName.has(compatMethodName)) {
           throw new Error(`${config.modernInterface}.${methodName} maps to missing ${config.compatService}.${compatMethodName}`)
         }
@@ -456,9 +457,8 @@ function writePopbillDocs({
     lines.push(`sdk: popbill`)
     lines.push(`service: ${config.modernService}`)
     lines.push(`method: ${methodName}`)
-    if (method.compatMethodName) {
-      lines.push(`compat_method: ${method.compatMethodName}`)
-    }
+    if (method.path) lines.push(`path: ${method.path}`)
+    if (method.compatMethodNames) lines.push(`compat_methods: [${method.compatMethodNames.join(', ')}]`)
     lines.push(`group: ${group}`)
     lines.push(`---`)
     lines.push('')
@@ -471,6 +471,7 @@ function writePopbillDocs({
     lines.push('## Signature')
     lines.push('')
     lines.push('```ts')
+    if (method.path) lines.push(`import { ${methodName} } from '${method.path}'`)
     lines.push(method.signature)
     lines.push('```')
     lines.push('')
@@ -521,12 +522,8 @@ function writePopbillDocs({
 
     lines.push('## Compatibility')
     lines.push('')
-    if (method.compatMethodName) {
-      lines.push(
-        `- Compat method: [\`${method.compatMethodName}\`](../../../popbill-compat/${config.compatDirectory}/methods/${toKebabCase(method.compatMethodName)}.md)`
-      )
-    } else {
-      lines.push('- Compat method: 없음')
+    for (const counterpart of method.compatMethodNames ?? []) {
+      lines.push(`- Compat method: [\`${counterpart}\`](../../../popbill-compat/${config.compatDirectory}/methods/${toKebabCase(counterpart)}.md)`)
     }
     lines.push(`- Group: \`${group}\``)
     lines.push('')
@@ -543,7 +540,7 @@ function writePopbillDocs({
   const indexLines = []
   indexLines.push(`# popbill / ${config.modernService}`)
   indexLines.push('')
-  indexLines.push(serviceDescription || `${config.modernInterface} modern facade 서비스 인터페이스입니다.`)
+  indexLines.push(serviceDescription || `${config.modernInterface} 함수 목록입니다.`)
   indexLines.push('')
 
   if (factory) {
@@ -749,6 +746,8 @@ function modernMethodEntries(config: ModernServiceConfig, groups: MethodGroupIte
             inputType: method.parameters[0]?.typeText ?? null,
             outputType: method.promiseReturnType ?? method.returnTypeText,
             compatMethodName: method.compatMethodName ?? null,
+            compatMethodNames: method.compatMethodNames ?? [],
+            path: method.path ?? '@connextable/popbill/webhook',
           },
         ]
       : []
@@ -1138,9 +1137,6 @@ function collectServiceMembers(source: SourceWithAst, name: string, visited = ne
     const inherited = (declaration.heritageClauses ?? []).flatMap((clause) =>
       clause.types.flatMap((type) => {
         const parentName = type.expression.getText(source.ast)
-        if (parentName === 'WithPopbillCallOptions' && type.typeArguments?.[0]) {
-          return membersFromType(source, type.typeArguments[0], nextVisited)
-        }
         return findTypeDeclaration(source, parentName) ? collectServiceMembers(source, parentName, nextVisited) : []
       })
     )
@@ -1157,9 +1153,6 @@ function collectServiceMembers(source: SourceWithAst, name: string, visited = ne
 function membersFromType(source: SourceWithAst, type: ts.TypeNode, visited: Set<string>): { source: SourceWithAst; member: ServiceMember }[] {
   if (ts.isParenthesizedTypeNode(type)) return membersFromType(source, type.type, visited)
   if (ts.isTypeReferenceNode(type)) {
-    if (type.typeName.getText(source.ast) === 'WithPopbillCallOptions' && type.typeArguments?.[0]) {
-      return membersFromType(source, type.typeArguments[0], visited)
-    }
     return collectServiceMembers(source, type.typeName.getText(source.ast), visited)
   }
   if (ts.isIntersectionTypeNode(type)) return type.types.flatMap((part) => membersFromType(source, part, visited))
@@ -1207,16 +1200,6 @@ function resolveIndexedTypeText(source: SourceWithAst, typeText: string): string
 
 function parseMethodSignatures(rootSource: SourceWithAst, interfaceName: string): MethodSignatureInfo[] {
   const methods: MethodSignatureInfo[] = []
-  const declaration = findTypeDeclaration(rootSource, interfaceName)
-  const withCallOptions =
-    declaration &&
-    ((ts.isTypeAliasDeclaration(declaration) &&
-      ts.isTypeReferenceNode(declaration.type) &&
-      declaration.type.typeName.getText(rootSource.ast) === 'WithPopbillCallOptions') ||
-      (ts.isInterfaceDeclaration(declaration) &&
-        declaration.heritageClauses?.some((clause) =>
-          clause.types.some((type) => type.expression.getText(rootSource.ast) === 'WithPopbillCallOptions')
-        )))
   for (const { source, member } of collectServiceMembers(rootSource, interfaceName)) {
     const callable = ts.isMethodSignature(member) ? member : member.type && ts.isFunctionTypeNode(member.type) ? member.type : undefined
     if (!callable) continue
@@ -1240,7 +1223,6 @@ function parseMethodSignatures(rootSource: SourceWithAst, interfaceName: string)
         },
       ]
     })
-    if (withCallOptions) parameters.push({ name: 'options', optional: true, typeText: 'PopbillCallOptions' })
     const returnTypeText = callable.type ? resolveIndexedTypeText(source, callable.type.getText(source.ast)) : 'void'
     const promiseReturnType = extractPromiseReturnType(callable.type, source.ast)
     const summary = getNodeDescription(member)

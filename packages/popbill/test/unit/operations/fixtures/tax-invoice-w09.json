@@ -15,6 +15,18 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "ntsConfirmNum": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "nationalTaxServiceConfirmationNumber": "fixture",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -34,6 +46,16 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"invoices\":[{}]}"
+    },
+    "response": {
+      "receiptID": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "receiptIdentifier": "fixture"
     }
   },
   {
@@ -52,6 +74,33 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "submitID": "fixture",
+      "receiptID": "fixture",
+      "submitCount": "fixture",
+      "successCount": "fixture",
+      "failCount": "fixture",
+      "txState": "fixture",
+      "txResultCode": "fixture",
+      "issueResult": [{}],
+      "receiptDT": "fixture",
+      "txStartDT": "fixture",
+      "txEndDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "submissionIdentifier": "fixture",
+      "receiptIdentifier": "fixture",
+      "transactionState": "fixture",
+      "transactionResultCode": "fixture",
+      "issueResults": [{}],
+      "receivedAt": "fixture",
+      "transactionStartedAt": "fixture",
+      "transactionCompletedAt": "fixture"
     }
   },
   {
@@ -70,6 +119,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -90,6 +147,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -110,6 +175,18 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"memo\":\"fixture\",\"forceIssue\":false}"
+    },
+    "response": {
+      "ntsConfirmNum": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "nationalTaxServiceConfirmationNumber": "fixture",
+      "issuedAt": "fixture"
     }
   },
   {
@@ -130,6 +207,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -149,6 +234,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -169,6 +262,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -189,6 +290,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -209,6 +318,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -228,6 +345,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -247,6 +372,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -266,6 +399,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -285,6 +426,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": "{}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -304,6 +453,14 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   },
   {
@@ -323,6 +480,405 @@
       "scopes": ["member", "110"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "issueInvoiceImmediately#options",
+    "input": {
+      "taxInvoiceDocument": {
+        "taxInvoiceSerialNumber": "1234567890",
+        "bookVolumeNumber": "1234567890",
+        "bookIssueNumber": "1234567890",
+        "writtenDate": "20260101",
+        "issueType": "정발행",
+        "issueTimingCode": "fixture",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "chargeDirection": "정과금",
+        "supplier": {},
+        "buyer": {},
+        "trustee": {},
+        "paymentSummary": {},
+        "modification": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "additionalContacts": [
+          {
+            "sequenceNumber": 1,
+            "emailAddress": "test@example.invalid"
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "writeSpecificationEnabled": false,
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false
+      },
+      "writeSpecification": false,
+      "forceIssue": false,
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "dealInvoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"writeSpecification\":false,\"writeDate\":\"20260101\",\"chargeDirection\":\"정과금\",\"issueType\":\"정발행\",\"purposeType\":\"영수\",\"issueTiming\":\"fixture\",\"taxType\":\"과세\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"kwon\":\"1234567890\",\"ho\":\"1234567890\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"detailList\":[{\"serialNum\":1}],\"addContactList\":[{\"serialNum\":1,\"email\":\"test@example.invalid\"}],\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\",\"dealInvoiceMgtKey\":\"fixture\"}"
+    },
+    "response": {
+      "ntsConfirmNum": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "nationalTaxServiceConfirmationNumber": "fixture",
+      "issuedAt": "fixture"
+    }
+  },
+  {
+    "name": "registerInvoice#options",
+    "input": {
+      "taxInvoiceDocument": {
+        "taxInvoiceSerialNumber": "1234567890",
+        "bookVolumeNumber": "1234567890",
+        "bookIssueNumber": "1234567890",
+        "writtenDate": "20260101",
+        "issueType": "정발행",
+        "issueTimingCode": "fixture",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "chargeDirection": "정과금",
+        "supplier": {},
+        "buyer": {},
+        "trustee": {},
+        "paymentSummary": {},
+        "modification": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "additionalContacts": [
+          {
+            "sequenceNumber": 1,
+            "emailAddress": "test@example.invalid"
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "writeSpecificationEnabled": false,
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false
+      },
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"writeSpecification\":false,\"writeDate\":\"20260101\",\"chargeDirection\":\"정과금\",\"issueType\":\"정발행\",\"purposeType\":\"영수\",\"issueTiming\":\"fixture\",\"taxType\":\"과세\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"kwon\":\"1234567890\",\"ho\":\"1234567890\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"detailList\":[{\"serialNum\":1}],\"addContactList\":[{\"serialNum\":1,\"email\":\"test@example.invalid\"}]}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "updateInvoice#options",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "taxInvoiceDocument": {
+        "taxInvoiceSerialNumber": "1234567890",
+        "bookVolumeNumber": "1234567890",
+        "bookIssueNumber": "1234567890",
+        "writtenDate": "20260101",
+        "issueType": "정발행",
+        "issueTimingCode": "fixture",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "chargeDirection": "정과금",
+        "supplier": {},
+        "buyer": {},
+        "trustee": {},
+        "paymentSummary": {},
+        "modification": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "additionalContacts": [
+          {
+            "sequenceNumber": 1,
+            "emailAddress": "test@example.invalid"
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "writeSpecificationEnabled": false,
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false
+      },
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "POST",
+      "override": "PATCH",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"writeSpecification\":false,\"writeDate\":\"20260101\",\"chargeDirection\":\"정과금\",\"issueType\":\"정발행\",\"purposeType\":\"영수\",\"issueTiming\":\"fixture\",\"taxType\":\"과세\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"kwon\":\"1234567890\",\"ho\":\"1234567890\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"detailList\":[{\"serialNum\":1}],\"addContactList\":[{\"serialNum\":1,\"email\":\"test@example.invalid\"}]}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "issueInvoice#options",
+    "input": {
+      "invoiceDocumentKeyType": "SELL",
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "forceIssue": false,
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "POST",
+      "override": "ISSUE",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\",\"forceIssue\":false}"
+    },
+    "response": {
+      "ntsConfirmNum": "fixture",
+      "issueDT": "fixture",
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture",
+      "nationalTaxServiceConfirmationNumber": "fixture",
+      "issuedAt": "fixture"
+    }
+  },
+  {
+    "name": "requestReverseIssueImmediately#options",
+    "input": {
+      "taxInvoiceDocument": {
+        "taxInvoiceSerialNumber": "1234567890",
+        "bookVolumeNumber": "1234567890",
+        "bookIssueNumber": "1234567890",
+        "writtenDate": "20260101",
+        "issueType": "정발행",
+        "issueTimingCode": "fixture",
+        "taxType": "과세",
+        "purposeType": "영수",
+        "chargeDirection": "정과금",
+        "supplier": {},
+        "buyer": {},
+        "trustee": {},
+        "paymentSummary": {},
+        "modification": {},
+        "lineItems": [
+          {
+            "lineNumber": 1
+          }
+        ],
+        "additionalContacts": [
+          {
+            "sequenceNumber": 1,
+            "emailAddress": "test@example.invalid"
+          }
+        ],
+        "remarkOne": "fixture",
+        "remarkTwo": "fixture",
+        "remarkThree": "fixture",
+        "writeSpecificationEnabled": false,
+        "includeBusinessLicenseImage": false,
+        "includeBankBookImage": false
+      },
+      "historyMemo": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice",
+      "verb": "POST",
+      "override": "REQUEST",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"writeSpecification\":false,\"writeDate\":\"20260101\",\"chargeDirection\":\"정과금\",\"issueType\":\"정발행\",\"purposeType\":\"영수\",\"issueTiming\":\"fixture\",\"taxType\":\"과세\",\"serialNum\":\"1234567890\",\"remark1\":\"fixture\",\"remark2\":\"fixture\",\"remark3\":\"fixture\",\"kwon\":\"1234567890\",\"ho\":\"1234567890\",\"businessLicenseYN\":false,\"bankBookYN\":false,\"detailList\":[{\"serialNum\":1}],\"addContactList\":[{\"serialNum\":1,\"email\":\"test@example.invalid\"}],\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "sendInvoice#options",
+    "input": {
+      "historyMemo": "fixture",
+      "emailSubject": "test@example.invalid",
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "POST",
+      "override": "SEND",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\",\"emailSubject\":\"test@example.invalid\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "cancelInvoiceSend#options",
+    "input": {
+      "historyMemo": "fixture",
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "POST",
+      "override": "CANCELSEND",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "acceptInvoice#options",
+    "input": {
+      "historyMemo": "fixture",
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "POST",
+      "override": "ACCEPT",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
+    }
+  },
+  {
+    "name": "denyInvoice#options",
+    "input": {
+      "historyMemo": "fixture",
+      "invoiceDocumentKeyType": "SELL",
+      "invoiceManagementKey": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Taxinvoice/SELL/fixture",
+      "verb": "POST",
+      "override": "DENY",
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "110"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "resultCode": 1,
+      "resultMessage": "fixture"
     }
   }
 ]

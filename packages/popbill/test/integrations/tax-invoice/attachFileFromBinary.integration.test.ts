@@ -1,3 +1,4 @@
+import { attachFileFromBinary } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: attachFileFromBi
     const managementKey = await testkit.createDraftInvoice(context, 'AFB')
 
     testkit.expectApiSuccess(
-      await context.service.attachFileFromBinary({
+      await attachFileFromBinary(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

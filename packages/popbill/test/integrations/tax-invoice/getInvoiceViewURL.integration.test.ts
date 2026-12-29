@@ -1,3 +1,4 @@
+import { getInvoiceViewURL } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -6,7 +7,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: getInvoiceViewUR
     const context = testkit.createTaxInvoiceMethodContext()
     const managementKey = await testkit.createIssuedInvoice(context, 'VIW')
 
-    const response = await context.service.getInvoiceViewURL({
+    const response = await getInvoiceViewURL(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       invoiceManagementKey: managementKey,

@@ -1,10 +1,11 @@
+import { getSealAndAttachmentRegistrationURL } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
 describeTaxInvoiceIntegration('popbill tax-invoice integration: getSealAndAttachmentRegistrationURL', () => {
   test('getSealAndAttachmentRegistrationURL succeeds', async () => {
     const context = testkit.createTaxInvoiceMethodContext()
-    const response = await context.service.getSealAndAttachmentRegistrationURL({
+    const response = await getSealAndAttachmentRegistrationURL(context.client, {
       businessNumber: context.businessNumber,
     })
 

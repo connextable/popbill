@@ -1,4 +1,4 @@
-import type { createPopbillClient } from '@connextable/popbill'
+import type { PopbillClient } from '@connextable/popbill'
 import {
   TaxInvoiceCloseDownStateCodes,
   TaxInvoiceDateType,
@@ -7,14 +7,12 @@ import {
   TaxInvoiceSearchTaxationTypeCodes,
   TaxInvoiceSortOrder,
   TaxInvoiceStatementItemCodes,
-} from '@connextable/popbill'
+} from '@connextable/popbill/tax-invoice'
 
 export { TaxInvoiceCloseDownStateCodes, TaxInvoiceDateType, TaxInvoiceSearchInvoiceTypeCodes, TaxInvoiceSearchTaxationTypeCodes, TaxInvoiceSortOrder }
 
-export type TaxInvoiceService = ReturnType<typeof createPopbillClient>['services']['taxInvoice']
-export type SearchInvoicesInput = Parameters<TaxInvoiceService['searchInvoices']>[0]
-export type AttachInvoiceStatementInput = Parameters<TaxInvoiceService['attachInvoiceStatement']>[0]
-export type UpdateEmailSendSettingsInput = Parameters<TaxInvoiceService['updateEmailSendSettings']>[0]
+import type { AttachInvoiceStatementInput, UpdateEmailSendSettingsInput } from '@connextable/popbill/tax-invoice'
+export type { SearchInvoicesInput, AttachInvoiceStatementInput, UpdateEmailSendSettingsInput } from '@connextable/popbill/tax-invoice'
 export type TaxInvoiceStatementItemCode = AttachInvoiceStatementInput['statementItemCode']
 export type TaxInvoiceEmailType = UpdateEmailSendSettingsInput['emailType']
 
@@ -45,7 +43,7 @@ export interface RuntimeConfig {
 }
 
 export interface ExampleContext {
-  service: TaxInvoiceService
+  client: PopbillClient
   businessNumber: string
   invoiceDocumentKeyType: 'SELL'
   today: string

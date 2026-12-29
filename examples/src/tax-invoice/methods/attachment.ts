@@ -1,3 +1,12 @@
+import {
+  attachFileFromPath,
+  attachFileFromBinary,
+  deleteAttachedFile,
+  getAttachedFiles,
+  attachInvoiceStatement,
+  detachInvoiceStatement,
+  assignInvoiceManagementKey,
+} from '@connextable/popbill/tax-invoice'
 import { createManagementKey, createTempAttachmentFile } from '../taxinvoice-fixtures.ts'
 import type { MethodDefinition } from './types.ts'
 import { createDocumentRequest, prepareAttachedFileIdentifier, prepareDraftInvoiceKey } from './helpers.ts'
@@ -18,7 +27,7 @@ export const ATTACHMENT_METHODS = {
         displayName: 'examples-path-file.txt',
         filePath: await createTempAttachmentFile(managementKey),
       }
-      await runner.run('attachFileFromPath', input, () => context.service.attachFileFromPath(input), summarizeOperationResult)
+      await runner.run('attachFileFromPath', input, () => attachFileFromPath(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -41,7 +50,7 @@ export const ATTACHMENT_METHODS = {
           ...input,
           fileData: `<Buffer ${input.fileData.length} bytes>`,
         },
-        () => context.service.attachFileFromBinary(input),
+        () => attachFileFromBinary(context.client, input),
         summarizeOperationResult
       )
     },
@@ -64,7 +73,7 @@ export const ATTACHMENT_METHODS = {
         ...createDocumentRequest(context, managementKey),
         fileIdentifier,
       }
-      await runner.run('deleteAttachedFile', input, () => context.service.deleteAttachedFile(input), summarizeOperationResult)
+      await runner.run('deleteAttachedFile', input, () => deleteAttachedFile(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -84,7 +93,7 @@ export const ATTACHMENT_METHODS = {
       const setupResult = await runner.run(
         'setup.attachFileFromPath',
         setupInput,
-        () => context.service.attachFileFromPath(setupInput),
+        () => attachFileFromPath(context.client, setupInput),
         summarizeOperationResult
       )
       if (!setupResult.ok) {
@@ -92,7 +101,7 @@ export const ATTACHMENT_METHODS = {
       }
 
       const input = createDocumentRequest(context, managementKey)
-      await runner.run('getAttachedFiles', input, () => context.service.getAttachedFiles(input), summarizeArrayLength)
+      await runner.run('getAttachedFiles', input, () => getAttachedFiles(context.client, input), summarizeArrayLength)
     },
   },
 
@@ -114,7 +123,7 @@ export const ATTACHMENT_METHODS = {
         statementItemCode: context.config.statementItemCode,
         statementManagementKey: context.config.statementManagementKey,
       }
-      await runner.run('attachInvoiceStatement', input, () => context.service.attachInvoiceStatement(input), summarizeOperationResult)
+      await runner.run('attachInvoiceStatement', input, () => attachInvoiceStatement(context.client, input), summarizeOperationResult)
     },
   },
 
@@ -139,14 +148,14 @@ export const ATTACHMENT_METHODS = {
       const setupResult = await runner.run(
         'setup.attachInvoiceStatement',
         setupInput,
-        () => context.service.attachInvoiceStatement(setupInput),
+        () => attachInvoiceStatement(context.client, setupInput),
         summarizeOperationResult
       )
       if (!setupResult.ok) {
         return
       }
 
-      await runner.run('detachInvoiceStatement', setupInput, () => context.service.detachInvoiceStatement(setupInput), summarizeOperationResult)
+      await runner.run('detachInvoiceStatement', setupInput, () => detachInvoiceStatement(context.client, setupInput), summarizeOperationResult)
     },
   },
 
@@ -165,7 +174,7 @@ export const ATTACHMENT_METHODS = {
         itemKey,
         invoiceManagementKey: createManagementKey('NEW'),
       }
-      await runner.run('assignInvoiceManagementKey', input, () => context.service.assignInvoiceManagementKey(input), summarizeOperationResult)
+      await runner.run('assignInvoiceManagementKey', input, () => assignInvoiceManagementKey(context.client, input), summarizeOperationResult)
     },
   },
 } as const satisfies Record<string, MethodDefinition>

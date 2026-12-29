@@ -1,3 +1,4 @@
+import { requestCollection, getCollectionJobState, searchCashbills, getCashbillSummary } from '@connextable/popbill/home-tax-cashbill'
 import { createPopbillClient } from '@connextable/popbill'
 import { parseBooleanValue, readEnvironmentString } from '../shared/environment.ts'
 
@@ -29,12 +30,11 @@ async function main(): Promise<void> {
     userId: required('POPBILL_USER_ID'),
     isTest: true,
   })
-  const service = client.services.homeTaxCashbill
   const businessNumber = required('POPBILL_CORP_NUM')
   if (mode === 'request') {
     const receiptDirection = required('POPBILL_HTCASHBILL_DIRECTION')
     if (receiptDirection !== 'SELL' && receiptDirection !== 'BUY') throw new Error('POPBILL_HTCASHBILL_DIRECTION must be SELL or BUY.')
-    const result = await service.requestCollection({
+    const result = await requestCollection(client, {
       businessNumber,
       receiptDirection,
       startDate: required('POPBILL_HTCASHBILL_START_DATE'),
@@ -44,12 +44,12 @@ async function main(): Promise<void> {
     return
   }
   const request = { businessNumber, jobId: required('POPBILL_HTCASHBILL_JOB_ID') }
-  const state = await service.getCollectionJobState(request)
+  const state = await getCollectionJobState(client, request)
   console.log(state)
   if (mode === 'state') return
   if (!state.collectionSucceeded)
     throw new Error('Search requires a completed job with resultCode=1. Check state again or request a new job after failure/expiration.')
-  console.log(mode === 'search' ? await service.searchCashbills({ ...request, pageSize: 100 }) : await service.getCashbillSummary(request))
+  console.log(mode === 'search' ? await searchCashbills(client, { ...request, pageSize: 100 }) : await getCashbillSummary(client, request))
 }
 
 await main()

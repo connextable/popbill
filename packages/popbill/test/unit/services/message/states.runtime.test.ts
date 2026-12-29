@@ -1,3 +1,4 @@
+import { getMessageStatesByReceiptNumbers, getMessagesByReceiptNumber, getMessagesByRequestNumber, searchMessages } from '@/services/message'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createPopbillClient } from '@/index'
 
@@ -22,14 +23,13 @@ it.each(['getMessagesByReceiptNumber', 'getMessagesByRequestNumber', 'searchMess
       userId: 'state-user',
       isTest: true,
     })
-    const message = client.services.message
     const businessNumber = '1234567890'
     const response =
       method === 'getMessagesByReceiptNumber'
-        ? await message.getMessagesByReceiptNumber({ businessNumber, receiptNumber: '026110300000000001' })
+        ? await getMessagesByReceiptNumber(client, { businessNumber, receiptNumber: '026110300000000001' })
         : method === 'getMessagesByRequestNumber'
-          ? await message.getMessagesByRequestNumber({ businessNumber, requestNumber: 'REQUEST-1' })
-          : await message.searchMessages({ businessNumber, startDate: '20261101', endDate: '20261103', stateCodes: ['1'] })
+          ? await getMessagesByRequestNumber(client, { businessNumber, requestNumber: 'REQUEST-1' })
+          : await searchMessages(client, { businessNumber, startDate: '20261101', endDate: '20261103', stateCodes: ['1'] })
     const messages = Array.isArray(response) ? response : response.items
     expect(messages.map(({ stateCode, resultCode }) => ({ stateCode, resultCode }))).toEqual(
       [null, '0', '000', 'FUTURE', undefined].map((code) => ({ stateCode: code, resultCode: code }))
@@ -53,7 +53,7 @@ it.each([false, null, [], { complete: false, receipts: [{ providerState: 0, extr
       isTest: true,
     })
     const receiptNumbers = Object.freeze(['026110300000000001', '026110300000000002'])
-    const response = await client.services.message.getMessageStatesByReceiptNumbers({ businessNumber: '1234567890', receiptNumbers })
+    const response = await getMessageStatesByReceiptNumbers(client, { businessNumber: '1234567890', receiptNumbers })
     expect(response).toEqual(providerResponse)
     expect(fetchMock).toHaveBeenCalledTimes(2)
     const [target, init] = fetchMock.mock.calls[1]!

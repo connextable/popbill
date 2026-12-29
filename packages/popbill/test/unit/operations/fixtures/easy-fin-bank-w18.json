@@ -14,6 +14,12 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "fixture"
+    },
+    "result": {
+      "url": "fixture"
     }
   },
   {
@@ -38,6 +44,14 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"BankCode\":\"0004\",\"AccountNumber\":\"1234567890\",\"AccountType\":\"법인\",\"IdentityNumber\":\"1234567890\",\"AccountPWD\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -60,6 +74,14 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"AccountPWD\":\"fixture\",\"BankCode\":\"0004\",\"AccountNumber\":\"1234567890\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -79,6 +101,40 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "bankCode": "0004",
+      "accountNumber": "1234567890",
+      "accountName": "fixture",
+      "accountType": "법인",
+      "memo": "fixture",
+      "contractState": 1,
+      "regDT": "fixture",
+      "state": 1,
+      "closeRequestYN": true,
+      "useRestrictYN": true,
+      "closeOnExpired": true,
+      "unPaidYN": true,
+      "baseDate": 1,
+      "contractDT": "fixture",
+      "useEndDate": "20260101"
+    },
+    "result": {
+      "bankCode": "0004",
+      "accountNumber": "1234567890",
+      "accountName": "fixture",
+      "accountType": "법인",
+      "memo": "fixture",
+      "accountStateCode": 1,
+      "subscriptionStateCode": 1,
+      "isClosureRequested": true,
+      "isUseRestricted": true,
+      "closesOnExpiration": true,
+      "hasUnpaidBalance": true,
+      "subscriptionRenewalDay": 1,
+      "registeredAt": "fixture",
+      "subscriptionStartedAt": "fixture",
+      "subscriptionExpiresOn": "20260101"
     }
   },
   {
@@ -96,7 +152,45 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "bankCode": "0004",
+        "accountNumber": "1234567890",
+        "accountName": "fixture",
+        "accountType": "법인",
+        "memo": "fixture",
+        "contractState": 1,
+        "regDT": "fixture",
+        "state": 1,
+        "closeRequestYN": true,
+        "useRestrictYN": true,
+        "closeOnExpired": true,
+        "unPaidYN": true,
+        "baseDate": 1,
+        "contractDT": "fixture",
+        "useEndDate": "20260101"
+      }
+    ],
+    "result": [
+      {
+        "bankCode": "0004",
+        "accountNumber": "1234567890",
+        "accountName": "fixture",
+        "accountType": "법인",
+        "memo": "fixture",
+        "accountStateCode": 1,
+        "subscriptionStateCode": 1,
+        "isClosureRequested": true,
+        "isUseRestricted": true,
+        "closesOnExpiration": true,
+        "hasUnpaidBalance": true,
+        "subscriptionRenewalDay": 1,
+        "registeredAt": "fixture",
+        "subscriptionStartedAt": "fixture",
+        "subscriptionExpiresOn": "20260101"
+      }
+    ]
   },
   {
     "name": "requestBankAccountClosure",
@@ -115,6 +209,15 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "code": 1,
+      "message": "ok"
     }
   },
   {
@@ -134,6 +237,15 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "code": 1,
+      "message": "ok"
     }
   },
   {
@@ -153,6 +265,14 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"BankCode\":\"0004\",\"AccountNumber\":\"1234567890\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -174,6 +294,14 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "collectionId": "123456789012345678"
     }
   },
   {
@@ -192,6 +320,29 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "jobID": "123456789012345678",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "jobState": "fixture",
+      "errorCode": "fixture",
+      "errorReason": "fixture",
+      "regDT": "fixture",
+      "jobStartDT": "fixture",
+      "jobEndDT": "fixture"
+    },
+    "result": {
+      "collectionId": "123456789012345678",
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCode": "fixture",
+      "resultCode": "fixture",
+      "resultMessage": "fixture",
+      "isSuccessful": false,
+      "requestedAt": "fixture",
+      "startedAt": "fixture",
+      "completedAt": "fixture"
     }
   },
   {
@@ -209,7 +360,34 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "jobID": "123456789012345678",
+        "startDate": "20260101",
+        "endDate": "20260101",
+        "jobState": "fixture",
+        "errorCode": "fixture",
+        "errorReason": "fixture",
+        "regDT": "fixture",
+        "jobStartDT": "fixture",
+        "jobEndDT": "fixture"
+      }
+    ],
+    "result": [
+      {
+        "collectionId": "123456789012345678",
+        "startDate": "20260101",
+        "endDate": "20260101",
+        "stateCode": "fixture",
+        "resultCode": "fixture",
+        "resultMessage": "fixture",
+        "isSuccessful": false,
+        "requestedAt": "fixture",
+        "startedAt": "fixture",
+        "completedAt": "fixture"
+      }
+    ]
   },
   {
     "name": "searchTransactions",
@@ -227,6 +405,60 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "balance": "fixture",
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [
+        {
+          "tid": "fixture",
+          "trserial": 1,
+          "accIn": "fixture",
+          "accOut": "fixture",
+          "balance": "fixture",
+          "remark1": "fixture",
+          "remark2": "fixture",
+          "remark3": "fixture",
+          "remark4": "fixture",
+          "memo": "fixture",
+          "trdate": "20260101",
+          "trdt": "fixture",
+          "regDT": "fixture"
+        }
+      ],
+      "lastScrapDT": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "balance": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "transactions": [
+        {
+          "transactionId": "fixture",
+          "transactionSequence": 1,
+          "depositAmount": "fixture",
+          "withdrawalAmount": "fixture",
+          "balance": "fixture",
+          "remark1": "fixture",
+          "remark2": "fixture",
+          "remark3": "fixture",
+          "remark4": "fixture",
+          "memo": "fixture",
+          "transactionDate": "20260101",
+          "transactedAt": "fixture",
+          "registeredAt": "fixture"
+        }
+      ],
+      "lastCollectedAt": "fixture"
     }
   },
   {
@@ -245,6 +477,20 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "count": 1,
+      "cntAccIn": 1,
+      "cntAccOut": 1,
+      "totalAccIn": 1,
+      "totalAccOut": 1
+    },
+    "result": {
+      "transactionCount": 1,
+      "depositCount": 1,
+      "withdrawalCount": 1,
+      "totalDepositAmount": 1,
+      "totalWithdrawalAmount": 1
     }
   },
   {
@@ -264,6 +510,15 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "ok",
+      "jobID": "123456789012345678"
+    },
+    "result": {
+      "code": 1,
+      "message": "ok"
     }
   },
   {
@@ -281,6 +536,12 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "fixture"
+    },
+    "result": {
+      "url": "fixture"
     }
   },
   {
@@ -300,6 +561,28 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "referenceID": "fixture",
+      "state": 1,
+      "closeRequestYN": true,
+      "useRestrictYN": true,
+      "closeOnExpired": true,
+      "unPaidYN": true,
+      "baseDate": 1,
+      "contractDT": "fixture",
+      "useEndDate": "20260101"
+    },
+    "result": {
+      "accountReferenceId": "fixture",
+      "stateCode": 1,
+      "isClosureRequested": true,
+      "isUseRestricted": true,
+      "closesOnExpiration": true,
+      "hasUnpaidBalance": true,
+      "renewalDay": 1,
+      "startedAt": "fixture",
+      "expiresOn": "20260101"
     }
   },
   {
@@ -317,6 +600,200 @@
       "scopes": ["member", "180"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "fixture",
+      "rateSystem": "fixture"
+    }
+  },
+  {
+    "name": "registerBankAccount#options",
+    "input": {
+      "account": {
+        "bankCode": "0004",
+        "accountNumber": "1234567890",
+        "accountType": "법인",
+        "identityNumber": "1234567890",
+        "accountPassword": "fixture",
+        "accountName": "fixture",
+        "internetBankingId": "fixture",
+        "inquiryId": "fixture",
+        "inquiryPassword": "fixture",
+        "memo": "fixture"
+      },
+      "subscriptionMonths": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/Bank/BankAccount/Regist?UsePeriod=1",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "180"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"BankCode\":\"0004\",\"AccountNumber\":\"1234567890\",\"AccountType\":\"법인\",\"IdentityNumber\":\"1234567890\",\"AccountPWD\":\"fixture\",\"AccountName\":\"fixture\",\"BankID\":\"fixture\",\"FastID\":\"fixture\",\"FastPWD\":\"fixture\",\"Memo\":\"fixture\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
+    }
+  },
+  {
+    "name": "updateBankAccount#options",
+    "input": {
+      "account": {
+        "accountPassword": "fixture",
+        "accountName": "fixture",
+        "internetBankingId": "fixture",
+        "inquiryId": "fixture",
+        "inquiryPassword": "fixture",
+        "memo": "fixture"
+      },
+      "bankCode": "0004",
+      "accountNumber": "1234567890",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/Bank/BankAccount/0004/1234567890/Update",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "180"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"AccountPWD\":\"fixture\",\"AccountName\":\"fixture\",\"BankID\":\"fixture\",\"FastID\":\"fixture\",\"FastPWD\":\"fixture\",\"Memo\":\"fixture\",\"BankCode\":\"0004\",\"AccountNumber\":\"1234567890\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
+    }
+  },
+  {
+    "name": "searchTransactions#options",
+    "input": {
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "transactionTypes": ["I"],
+      "queryText": "fixture",
+      "collectionId": "123456789012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/Bank/123456789012345678?TradeType=I&SearchString=fixture&Page=1&PerPage=1&Order=A",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "180"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture",
+      "balance": "fixture",
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [
+        {
+          "tid": "fixture",
+          "trserial": 1,
+          "accIn": "fixture",
+          "accOut": "fixture",
+          "balance": "fixture",
+          "remark1": "fixture",
+          "remark2": "fixture",
+          "remark3": "fixture",
+          "remark4": "fixture",
+          "memo": "fixture",
+          "trdate": "20260101",
+          "trdt": "fixture",
+          "regDT": "fixture"
+        }
+      ],
+      "lastScrapDT": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "balance": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "transactions": [
+        {
+          "transactionId": "fixture",
+          "transactionSequence": 1,
+          "depositAmount": "fixture",
+          "withdrawalAmount": "fixture",
+          "balance": "fixture",
+          "remark1": "fixture",
+          "remark2": "fixture",
+          "remark3": "fixture",
+          "remark4": "fixture",
+          "memo": "fixture",
+          "transactionDate": "20260101",
+          "transactedAt": "fixture",
+          "registeredAt": "fixture"
+        }
+      ],
+      "lastCollectedAt": "fixture"
+    }
+  },
+  {
+    "name": "summarizeTransactions#options",
+    "input": {
+      "transactionTypes": ["I"],
+      "queryText": "fixture",
+      "collectionId": "123456789012345678",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/EasyFin/Bank/123456789012345678/Summary?TradeType=I&SearchString=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "180"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "count": 1,
+      "cntAccIn": 1,
+      "cntAccOut": 1,
+      "totalAccIn": 1,
+      "totalAccOut": 1
+    },
+    "result": {
+      "transactionCount": 1,
+      "depositCount": 1,
+      "withdrawalCount": 1,
+      "totalDepositAmount": 1,
+      "totalWithdrawalAmount": 1
     }
   }
 ]

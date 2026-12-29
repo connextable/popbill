@@ -1,3 +1,6 @@
+import { checkAccountHolderName } from '@connextable/popbill/account-check'
+import { checkBusinessStatus } from '@connextable/popbill/closedown'
+import { getCompanyInfo } from '@connextable/popbill/biz-info-check'
 import { createPopbillClient } from '@connextable/popbill'
 import { parseBooleanValue, readEnvironmentString } from '../shared/environment.ts'
 
@@ -26,7 +29,7 @@ async function main(): Promise<void> {
   const businessNumber = required('POPBILL_CORP_NUM')
   if (mode === 'account') {
     console.log(
-      await client.services.accountCheck.checkAccountHolderName({
+      await checkAccountHolderName(client, {
         businessNumber,
         bankCode: required('POPBILL_LOOKUP_BANK_CODE'),
         accountNumber: required('POPBILL_LOOKUP_ACCOUNT_NUMBER'),
@@ -37,8 +40,8 @@ async function main(): Promise<void> {
   const targetBusinessNumber = required('POPBILL_LOOKUP_TARGET_CORP_NUM')
   console.log(
     mode === 'status'
-      ? await client.services.closedown.checkBusinessStatus({ businessNumber, targetBusinessNumber })
-      : await client.services.bizInfoCheck.getCompanyInfo({ businessNumber, targetBusinessNumber })
+      ? await checkBusinessStatus(client, { businessNumber, targetBusinessNumber })
+      : await getCompanyInfo(client, { businessNumber, targetBusinessNumber })
   )
 }
 

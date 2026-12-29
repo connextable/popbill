@@ -1,3 +1,4 @@
+import { submitBulkIssue, getBulkIssueSubmissionResult } from '@connextable/popbill/tax-invoice'
 import { createManagementKey, createSubmissionIdentifier } from '../taxinvoice-fixtures.ts'
 import type { ExampleContext, Runner, ScenarioDefinition } from '../types.ts'
 import { createDocument } from '../workflows/invoice.ts'
@@ -17,7 +18,7 @@ export const bulkScenario: ScenarioDefinition = {
     const submitResult = await runner.run(
       'submitBulkIssue',
       submitBulkIssueInput,
-      () => context.service.submitBulkIssue(submitBulkIssueInput),
+      () => submitBulkIssue(context.client, submitBulkIssueInput),
       summarizeOperationResult
     )
     if (!submitResult.ok) {
@@ -31,7 +32,7 @@ export const bulkScenario: ScenarioDefinition = {
     await runner.run(
       'getBulkIssueSubmissionResult',
       getBulkIssueSubmissionResultInput,
-      () => context.service.getBulkIssueSubmissionResult(getBulkIssueSubmissionResultInput),
+      () => getBulkIssueSubmissionResult(context.client, getBulkIssueSubmissionResultInput),
       summarizeOperationResult
     )
   },

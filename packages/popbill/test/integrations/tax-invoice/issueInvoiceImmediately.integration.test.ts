@@ -1,3 +1,4 @@
+import { issueInvoiceImmediately } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -6,7 +7,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: issueInvoiceImme
     const context = testkit.createTaxInvoiceMethodContext()
     const managementKey = testkit.createManagementKey('IMD')
     testkit.expectApiSuccess(
-      await context.service.issueInvoiceImmediately({
+      await issueInvoiceImmediately(context.client, {
         businessNumber: context.businessNumber,
         taxInvoiceDocument: testkit.createTaxInvoiceDocument({
           businessNumber: context.businessNumber,

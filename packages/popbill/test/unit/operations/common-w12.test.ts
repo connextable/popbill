@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { createPopbillClient } from '@/core'
-import { checkBusinessStatus } from '@/services/closedown/functions'
-import * as api from '@/services/common/functions'
+import { checkBusinessStatus } from '@/services/closedown'
+import * as api from '@/services/common'
 import { wireCases } from './wire'
 
 wireCases('common-w12', api)

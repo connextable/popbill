@@ -1,5 +1,3 @@
-import type { CashbillService } from './types'
-
 export const CASHBILL_METHODS = [
   // 발행/취소
   'issueCashbillImmediately',
@@ -39,4 +37,4 @@ export const CASHBILL_METHODS = [
   // 과금정보
   'getChargeInfo',
   'getUnitCost',
-] as const satisfies readonly (keyof CashbillService)[]
+] as const

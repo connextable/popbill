@@ -1,10 +1,11 @@
+import { getTaxCertificateExpirationDate } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
 describeTaxInvoiceIntegration('popbill tax-invoice integration: getTaxCertificateExpirationDate', () => {
   test('getTaxCertificateExpirationDate succeeds', async () => {
     const context = testkit.createTaxInvoiceMethodContext()
-    const response = await context.service.getTaxCertificateExpirationDate({
+    const response = await getTaxCertificateExpirationDate(context.client, {
       businessNumber: context.businessNumber,
     })
 

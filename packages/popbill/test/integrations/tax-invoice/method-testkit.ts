@@ -1,7 +1,15 @@
+import {
+  registerInvoice,
+  issueInvoice,
+  requestReverseIssue,
+  attachFileFromPath,
+  getAttachedFiles,
+  TaxInvoiceDocumentKeyTypes,
+} from '@/services/tax-invoice'
+import type { PopbillClient } from '@/index'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { TaxInvoiceDocumentKeyTypes } from '@/services/tax-invoice'
 import {
   TaxInvoiceChargeDirectionValues,
   TaxInvoiceIssueTypes,
@@ -13,14 +21,13 @@ import {
   type TaxInvoiceIssueResult,
   type TaxInvoiceIssueType,
   type TaxInvoiceOperationResult,
-  type TaxInvoiceService,
 } from '@/services/tax-invoice/types'
 import { createTaxInvoiceIntegrationClient, getTaxInvoiceIntegrationEnv } from './integration-context'
 
 type IntegrationEnv = ReturnType<typeof getTaxInvoiceIntegrationEnv>
 
 export interface TaxInvoiceMethodContext {
-  service: TaxInvoiceService
+  client: PopbillClient
   env: IntegrationEnv
   businessNumber: string
   invoiceDocumentKeyType: typeof TaxInvoiceDocumentKeyTypes.Sales
@@ -35,10 +42,10 @@ export interface ReverseInvoiceKeys {
 
 export function createTaxInvoiceMethodContext(): TaxInvoiceMethodContext {
   const env = getTaxInvoiceIntegrationEnv()
-  const service = createTaxInvoiceIntegrationClient().services.taxInvoice
+  const client = createTaxInvoiceIntegrationClient()
 
   return {
-    service,
+    client,
     env,
     businessNumber: env.corpNum,
     invoiceDocumentKeyType: TaxInvoiceDocumentKeyTypes.Sales,
@@ -48,7 +55,7 @@ export function createTaxInvoiceMethodContext(): TaxInvoiceMethodContext {
 }
 
 export async function registerDraftInvoice(context: TaxInvoiceMethodContext, managementKey: string) {
-  return context.service.registerInvoice({
+  return registerInvoice(context.client, {
     businessNumber: context.businessNumber,
     taxInvoiceDocument: createTaxInvoiceDocument({
       businessNumber: context.businessNumber,
@@ -70,7 +77,7 @@ export async function createIssuedInvoice(context: TaxInvoiceMethodContext, pref
   const managementKey = await createDraftInvoice(context, prefix)
 
   expectApiSuccess(
-    await context.service.issueInvoice({
+    await issueInvoice(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       invoiceManagementKey: managementKey,
@@ -88,7 +95,7 @@ export async function createReverseDraftInvoiceKeys(context: TaxInvoiceMethodCon
   const buyerManagementKey = createManagementKey(`${prefix}BUY`)
 
   expectApiSuccess(
-    await context.service.registerInvoice({
+    await registerInvoice(context.client, {
       businessNumber: context.businessNumber,
       taxInvoiceDocument: createTaxInvoiceDocument({
         businessNumber: context.businessNumber,
@@ -112,7 +119,7 @@ export async function createReverseRequestedInvoice(context: TaxInvoiceMethodCon
   const keys = await createReverseDraftInvoiceKeys(context, prefix)
 
   expectApiSuccess(
-    await context.service.requestReverseIssue({
+    await requestReverseIssue(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: TaxInvoiceDocumentKeyTypes.Purchase,
       invoiceManagementKey: keys.requestManagementKey,
@@ -127,7 +134,7 @@ export async function attachFileAndFindIdentifier(context: TaxInvoiceMethodConte
   const filePath = await createTempFilePath(`attach-${managementKey}`)
 
   expectApiSuccess(
-    await context.service.attachFileFromPath({
+    await attachFileFromPath(context.client, {
       businessNumber: context.businessNumber,
       invoiceDocumentKeyType: context.invoiceDocumentKeyType,
       invoiceManagementKey: managementKey,
@@ -136,7 +143,7 @@ export async function attachFileAndFindIdentifier(context: TaxInvoiceMethodConte
     })
   )
 
-  const files = await context.service.getAttachedFiles({
+  const files = await getAttachedFiles(context.client, {
     businessNumber: context.businessNumber,
     invoiceDocumentKeyType: context.invoiceDocumentKeyType,
     invoiceManagementKey: managementKey,

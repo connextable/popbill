@@ -1,3 +1,4 @@
+import { deleteInvoice } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: deleteInvoice', 
     const managementKey = await testkit.createDraftInvoice(context, 'DEL')
 
     testkit.expectApiSuccess(
-      await context.service.deleteInvoice({
+      await deleteInvoice(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: context.invoiceDocumentKeyType,
         invoiceManagementKey: managementKey,

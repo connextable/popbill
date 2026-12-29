@@ -1,3 +1,12 @@
+import {
+  attachFileFromPath,
+  attachFileFromBinary,
+  getAttachedFiles,
+  deleteAttachedFile,
+  attachInvoiceStatement,
+  detachInvoiceStatement,
+  assignInvoiceManagementKey,
+} from '@connextable/popbill/tax-invoice'
 import { createManagementKey, createTempAttachmentFile } from '../taxinvoice-fixtures.ts'
 import type { ExampleContext, Runner, ScenarioDefinition } from '../types.ts'
 import { createDraftInvoice } from '../workflows/invoice.ts'
@@ -28,7 +37,7 @@ export const attachmentScenario: ScenarioDefinition = {
     await runner.run(
       'attachFileFromPath',
       attachFromPathInput,
-      () => context.service.attachFileFromPath(attachFromPathInput),
+      () => attachFileFromPath(context.client, attachFromPathInput),
       summarizeOperationResult
     )
 
@@ -43,14 +52,14 @@ export const attachmentScenario: ScenarioDefinition = {
         ...attachFromBinaryInput,
         fileData: `<Buffer ${attachFromBinaryInput.fileData.length} bytes>`,
       },
-      () => context.service.attachFileFromBinary(attachFromBinaryInput),
+      () => attachFileFromBinary(context.client, attachFromBinaryInput),
       summarizeOperationResult
     )
 
     const filesResult = await runner.run(
       'getAttachedFiles',
       documentInput,
-      () => context.service.getAttachedFiles(documentInput),
+      () => getAttachedFiles(context.client, documentInput),
       summarizeArrayLength
     )
 
@@ -65,7 +74,7 @@ export const attachmentScenario: ScenarioDefinition = {
         await runner.run(
           'deleteAttachedFile',
           deleteAttachedFileInput,
-          () => context.service.deleteAttachedFile(deleteAttachedFileInput),
+          () => deleteAttachedFile(context.client, deleteAttachedFileInput),
           summarizeOperationResult
         )
       } else {
@@ -83,14 +92,14 @@ export const attachmentScenario: ScenarioDefinition = {
       await runner.run(
         'attachInvoiceStatement',
         statementInput,
-        () => context.service.attachInvoiceStatement(statementInput),
+        () => attachInvoiceStatement(context.client, statementInput),
         summarizeOperationResult
       )
 
       await runner.run(
         'detachInvoiceStatement',
         statementInput,
-        () => context.service.detachInvoiceStatement(statementInput),
+        () => detachInvoiceStatement(context.client, statementInput),
         summarizeOperationResult
       )
     } else {
@@ -109,7 +118,7 @@ export const attachmentScenario: ScenarioDefinition = {
       await runner.run(
         'assignInvoiceManagementKey',
         assignInput,
-        () => context.service.assignInvoiceManagementKey(assignInput),
+        () => assignInvoiceManagementKey(context.client, assignInput),
         summarizeOperationResult
       )
     } else {

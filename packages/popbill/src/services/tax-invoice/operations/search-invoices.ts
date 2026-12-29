@@ -6,7 +6,6 @@ import { validateCorpNum, validateSearchDate, validateSearchDateType, validateTa
 import type * as Spec from '@connextable/popbill-spec'
 import type { PopbillClient, PopbillCallOptions } from '@/core/client'
 import { execute, type CallContext } from '@/core/execute'
-import type * as DTO from '../types'
 
 const KOREA_TIME_ZONE = 'Asia/Seoul'
 const SEARCH_STATE_CODE_PATTERN = /^\d[\d*][\d*]$/
@@ -20,9 +19,9 @@ const KOREA_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
 /** 검색조건으로 문서를 조회합니다. */
 export function searchInvoices(
   client: PopbillClient,
-  request: DTO.SearchInvoicesInput,
+  request: taxInvoiceTypes.SearchInvoicesInput,
   options?: PopbillCallOptions
-): Promise<DTO.TaxInvoiceSearchResult> {
+): Promise<taxInvoiceTypes.TaxInvoiceSearchResult> {
   return execute(client, options, 'taxInvoice.searchInvoices', ['member', '110'], async (context) => {
     const normalizedSearchRequest = normalizeSearchInvoicesRequest(request)
     const taxInvoiceApiResponse = await requestSearch(

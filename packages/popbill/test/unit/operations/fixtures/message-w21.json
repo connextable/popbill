@@ -14,6 +14,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "url": "https://example.invalid/"
     }
   },
   {
@@ -31,7 +37,17 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "number": "1234567890"
+      }
+    ],
+    "result": [
+      {
+        "number": "1234567890"
+      }
+    ]
   },
   {
     "name": "checkSenderNumber",
@@ -49,6 +65,14 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -66,6 +90,14 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "smsdenyNumber": "1234567890",
+      "regDT": "fixture"
+    },
+    "result": {
+      "number": "1234567890",
+      "registeredAt": "fixture"
     }
   },
   {
@@ -83,7 +115,17 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [
+      {
+        "number": "1234567890"
+      }
+    ],
+    "result": [
+      {
+        "number": "1234567890"
+      }
+    ]
   },
   {
     "name": "sendShortMessage",
@@ -107,6 +149,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -131,6 +179,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -155,6 +209,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -182,6 +242,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "multipart/form-data; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -210,6 +276,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "multipart/form-data; ",
       "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"snd\":\"01012345678\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"content\":\"fixture\",\"adsYN\":false}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\n\u0000ÿ\u0001\u0002\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
     }
   },
   {
@@ -228,6 +300,14 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -246,6 +326,14 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -265,6 +353,14 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"receiveNum\":\"01012345678\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -284,6 +380,14 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": "{\"receiveNum\":\"01012345678\"}"
+    },
+    "response": {
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture"
     }
   },
   {
@@ -302,7 +406,9 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "getMessagesByRequestNumber",
@@ -320,7 +426,9 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
-    }
+    },
+    "response": [{}],
+    "result": [{}]
   },
   {
     "name": "getMessageStatesByReceiptNumbers",
@@ -338,6 +446,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": "[\"1234567890\"]"
+    },
+    "response": {
+      "states": ["future", null, 42]
+    },
+    "result": {
+      "states": ["future", null, 42]
     }
   },
   {
@@ -358,6 +472,24 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [{}]
     }
   },
   {
@@ -375,6 +507,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "url": "https://example.invalid/"
+    },
+    "result": {
+      "url": "https://example.invalid/"
     }
   },
   {
@@ -393,6 +531,12 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40"
+    },
+    "result": {
+      "unitCost": "123.40"
     }
   },
   {
@@ -411,6 +555,204 @@
       "scopes": ["member", "150", "151", "152"],
       "contentType": "application/json;charset=utf-8",
       "body": null
+    },
+    "response": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "fixture"
+    },
+    "result": {
+      "unitCost": "123.40",
+      "chargeMethod": "연동",
+      "rateSystem": "fixture"
+    }
+  },
+  {
+    "name": "sendShortMessage#options",
+    "input": {
+      "requestNumber": "1234567890",
+      "senderNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "subject": "fixture",
+      "body": "fixture",
+      "isAdvertisement": false,
+      "reservedAt": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/SMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"subject\":\"fixture\",\"content\":\"fixture\",\"adsYN\":false,\"sndDT\":\"fixture\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
+    }
+  },
+  {
+    "name": "sendLongMessage#options",
+    "input": {
+      "requestNumber": "1234567890",
+      "senderNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "subject": "fixture",
+      "body": "fixture",
+      "isAdvertisement": false,
+      "reservedAt": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/LMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"subject\":\"fixture\",\"content\":\"fixture\",\"adsYN\":false,\"sndDT\":\"fixture\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
+    }
+  },
+  {
+    "name": "sendAutoLengthMessage#options",
+    "input": {
+      "requestNumber": "1234567890",
+      "senderNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "subject": "fixture",
+      "body": "fixture",
+      "isAdvertisement": false,
+      "reservedAt": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/XMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": "{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"subject\":\"fixture\",\"content\":\"fixture\",\"adsYN\":false,\"sndDT\":\"fixture\"}"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
+    }
+  },
+  {
+    "name": "sendImageMessage#options",
+    "input": {
+      "image": {
+        "filePath": "__file__"
+      },
+      "requestNumber": "1234567890",
+      "senderNumber": "01012345678",
+      "senderName": "fixture",
+      "recipients": [
+        {
+          "receiverNumber": "01012345678"
+        }
+      ],
+      "subject": "fixture",
+      "body": "fixture",
+      "isAdvertisement": false,
+      "reservedAt": "fixture",
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/MMS",
+      "verb": "POST",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "multipart/form-data; ",
+      "body": "--BOUNDARY\r\nContent-Disposition: form-data; name=\"form\"\r\n\r\n{\"requestNum\":\"1234567890\",\"snd\":\"01012345678\",\"sndnm\":\"fixture\",\"msgs\":[{\"rcv\":\"01012345678\"}],\"subject\":\"fixture\",\"content\":\"fixture\",\"adsYN\":false,\"sndDT\":\"fixture\"}\r\n--BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"; filename=\"fixture.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nsample attachment\n\r\n--BOUNDARY--\r\n"
+    },
+    "response": {
+      "receiptNum": "fixture"
+    },
+    "result": {
+      "receiptNumber": "fixture"
+    }
+  },
+  {
+    "name": "searchMessages#options",
+    "input": {
+      "startDate": "20260101",
+      "endDate": "20260101",
+      "stateCodes": ["fixture"],
+      "messageTypes": ["SMS"],
+      "isReserved": false,
+      "sentByCurrentUserOnly": false,
+      "queryText": "fixture",
+      "sortOrder": "A",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "businessNumber": "1234567890"
+    },
+    "expected": {
+      "route": "popbill-test.linkhub.co.kr/Message/Search?SDate=20260101&EDate=20260101&State=fixture&Item=SMS&ReserveYN=0&SenderOnly=0&Order=A&Page=1&PerPage=1&QString=fixture",
+      "verb": "GET",
+      "override": null,
+      "user": "operator",
+      "submitId": null,
+      "digest": null,
+      "scopes": ["member", "150", "151", "152"],
+      "contentType": "application/json;charset=utf-8",
+      "body": null
+    },
+    "response": {
+      "pageNum": 1,
+      "perPage": 1,
+      "pageCount": 1,
+      "total": 1,
+      "list": [{}],
+      "code": 1,
+      "message": "fixture"
+    },
+    "result": {
+      "code": 1,
+      "message": "fixture",
+      "pageNumber": 1,
+      "pageSize": 1,
+      "pageCount": 1,
+      "totalCount": 1,
+      "items": [{}]
     }
   }
 ]

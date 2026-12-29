@@ -2,17 +2,19 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/README.md#회원포인트-예제) · [API 레퍼런스](../sdk/popbill/common/index.md)
 
-`client.services.common`에서 회원·담당자·회사정보와 포인트 조회·결제·환불 API를 제공합니다. [modern SDK 설정](../../packages/popbill/README.md)의 기본 사용자 ID와 별개로, 신규회원·담당자·ID 중복조회 대상은 각 요청에 지정합니다.
+`@connextable/popbill/common`에서 회원·담당자·회사정보와 포인트 조회·결제·환불 API를 제공합니다. [modern SDK 설정](../../packages/popbill/README.md)의 기본 사용자 ID와 별개로, 신규회원·담당자·ID 중복조회 대상은 각 요청에 지정합니다.
 
 ## 회원 확인과 포인트 조회
 
 다음 예제는 이미 생성한 클라이언트로 회원 여부를 확인하고, 가입된 사업자의 잔액을 조회합니다. 사업자번호는 조회할 회원의 값으로 바꿉니다.
 
 ```ts
+import { checkMemberRegistration } from '@connextable/popbill/common/check-member-registration'
+import { getMemberPointBalance } from '@connextable/popbill/common/get-member-point-balance'
 const input = { businessNumber: '1234567890' }
-const membership = await client.services.common.checkMemberRegistration(input)
+const membership = await checkMemberRegistration(client, input)
 if (membership.isMember === true) {
-  const balance = await client.services.common.getMemberPointBalance(input)
+  const balance = await getMemberPointBalance(client, input)
   console.log(balance.remainingPoints)
 }
 ```

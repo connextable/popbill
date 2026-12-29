@@ -1,10 +1,11 @@
+import { getTaxCertificateRegistrationURL } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
 describeTaxInvoiceIntegration('popbill tax-invoice integration: getTaxCertificateRegistrationURL', () => {
   test('getTaxCertificateRegistrationURL succeeds', async () => {
     const context = testkit.createTaxInvoiceMethodContext()
-    const response = await context.service.getTaxCertificateRegistrationURL({
+    const response = await getTaxCertificateRegistrationURL(context.client, {
       businessNumber: context.businessNumber,
     })
 

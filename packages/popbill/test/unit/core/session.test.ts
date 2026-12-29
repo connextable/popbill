@@ -14,11 +14,12 @@ test('normalizes once, has no exposed state and constructs no transports eagerly
   expect(fetch).not.toHaveBeenCalled()
   expect(Object.keys(client)).toEqual([])
   expect(() => getState({ ...client })).toThrow(TypeError)
-  for (const timeout of [0, 1.1, 2147483648, NaN]) expect(() => createPopbillClient({ ...config, requestTimeoutMs: timeout })).toThrow()
+  for (const timeout of [0, 1.1, 2147483648, NaN])
+    expect(() => createPopbillClient({ ...config, requestTimeoutMs: timeout })).toThrow('requestTimeoutMs')
 })
 
 test('joins only identical authority, purpose and business keys', async () => {
-  const fetch = vi.fn<typeof globalThis.fetch>(async (url) => (String(url).endsWith('/Token') ? token('ok') : Response.json({})))
+  const fetch = vi.fn<typeof globalThis.fetch>(async (url) => (new Request(url).url.endsWith('/Token') ? token('ok') : Response.json({})))
   const session = getSession(getState(createPopbillClient({ ...config, fetch, useStaticIp: true, useGaIp: true })))
   const api = session.api(['member', '170'])
   expect(api).toBe(session.api(['170', 'member', '170']))
@@ -30,12 +31,12 @@ test('joins only identical authority, purpose and business keys', async () => {
     session.api(['member']).requestJson(input),
     session.points.getToken(input.corpNum),
   ])
-  expect(fetch.mock.calls.filter(([u]) => String(u).endsWith('/Token'))).toHaveLength(4)
-  expect(fetch.mock.calls.some(([u]) => String(u).includes('ga-'))).toBe(true)
+  expect(fetch.mock.calls.filter(([u]) => new Request(u).url.endsWith('/Token'))).toHaveLength(4)
+  expect(fetch.mock.calls.some(([u]) => new Request(u).url.includes('ga-'))).toBe(true)
   session.invalidate(input.corpNum)
   await api.requestJson(input)
   await session.points.getToken(input.corpNum)
-  expect(fetch.mock.calls.filter(([u]) => String(u).endsWith('/Token'))).toHaveLength(6)
+  expect(fetch.mock.calls.filter(([u]) => new Request(u).url.endsWith('/Token'))).toHaveLength(6)
 })
 
 test('invalidation suppresses both pending and acquired tokens before dispatch', async () => {
@@ -58,5 +59,5 @@ test('invalidation suppresses both pending and acquired tokens before dispatch',
       beforeSend()
     })
   ).rejects.toMatchObject({ requestStage: 'issue_token' })
-  expect(fetch.mock.calls.filter(([u]) => String(u).endsWith('/test'))).toHaveLength(0)
+  expect(fetch.mock.calls.filter(([u]) => new Request(u).url.endsWith('/test'))).toHaveLength(0)
 })

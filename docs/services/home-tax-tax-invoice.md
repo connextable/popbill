@@ -2,7 +2,7 @@
 
 [문서 목록](../README.md) · [실행 예제](../../examples/src/home-tax-tax-invoice/README.md) · [API 레퍼런스](../sdk/popbill/home-tax-tax-invoice/index.md)
 
-`client.services.homeTaxTaxInvoice`에서 홈택스 세금계산서를 수집하고 검색·합계·상세를 조회합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마친 뒤 `getAuthenticationRegistrationUrl`로 공동인증서를 등록하거나 `registerDepartmentUser`로 홈택스 부서사용자를 등록합니다. 정액제 신청과 상태 확인은 [API 레퍼런스](../sdk/popbill/home-tax-tax-invoice/index.md)를 확인합니다.
+`@connextable/popbill/home-tax-tax-invoice`에서 홈택스 세금계산서를 수집하고 검색·합계·상세를 조회합니다. [modern SDK 설정](../../packages/popbill/README.md)을 마친 뒤 `getAuthenticationRegistrationUrl`로 공동인증서를 등록하거나 `registerDepartmentUser`로 홈택스 부서사용자를 등록합니다. 정액제 신청과 상태 확인은 [API 레퍼런스](../sdk/popbill/home-tax-tax-invoice/index.md)를 확인합니다.
 
 ## 수집 흐름
 
@@ -14,17 +14,19 @@
 다음 예제는 매출 세금계산서를 작성일자 기준으로 수집합니다. 상태가 아직 진행 중이면 같은 `jobId`로 나중에 다시 확인합니다.
 
 ```ts
-const service = client.services.homeTaxTaxInvoice
-const { jobId } = await service.requestCollection({
+import { requestCollection } from '@connextable/popbill/home-tax-tax-invoice/request-collection'
+import { getCollectionState } from '@connextable/popbill/home-tax-tax-invoice/get-collection-state'
+import { searchTaxInvoices } from '@connextable/popbill/home-tax-tax-invoice/search-tax-invoices'
+const { jobId } = await requestCollection(client, {
   businessNumber: '1234567890',
   startDate: '20260901',
   endDate: '20260930',
   invoiceDirection: 'SELL',
   searchDateType: 'W',
 })
-const state = await service.getCollectionState({ businessNumber: '1234567890', jobId })
+const state = await getCollectionState(client, { businessNumber: '1234567890', jobId })
 if (state.isSearchable === true) {
-  const result = await service.searchTaxInvoices({ businessNumber: '1234567890', jobId })
+  const result = await searchTaxInvoices(client, { businessNumber: '1234567890', jobId })
   console.log(result)
 }
 ```

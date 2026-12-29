@@ -117,7 +117,7 @@ for (const event of message.events) {
 | `INVALID_HEADERS`          | 필수 메타 누락·중복·형식 오류        | HTTP 400                   |
 | `INVALID_PAYLOAD`          | 깨진 JSON·필수 식별값·배치 구조 오류 | HTTP 400                   |
 
-이 오류는 외부 API 호출의 `PopbillApiError`와 별도입니다. 저장소·큐 장애는 애플리케이션 오류로 처리하며 성공 응답을 보내지 않습니다. 팝빌은 실패 응답도 재전송 대상으로 처리합니다.
+이 오류는 외부 API 호출의 `PopbillError`와 별도입니다. 저장소·큐 장애는 애플리케이션 오류로 처리하며 성공 응답을 보내지 않습니다. 팝빌은 실패 응답도 재전송 대상으로 처리합니다.
 
 `createSuccessResponse()`는 HTTP 200, JSON 본문 `{"result":"OK"}`와 Content-Type을 반환합니다. 파싱만 끝난 시점이 아니라 전체 메시지를 영속 저장하거나 업무 처리를 완료한 뒤 전송합니다. 이미 저장된 중복도 안전하게 확인한 뒤 같은 성공 응답을 반환합니다.
 

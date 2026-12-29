@@ -1,5 +1,7 @@
+import { getStatementInfo } from '@/services/statement'
+import { getMemberPointBalance, quitMember } from '@/services/common'
 import { afterEach, expect, it, vi } from 'vitest'
-import { createPopbillClient } from '@/client'
+import { createPopbillClient } from '@/index'
 
 afterEach(() => vi.unstubAllGlobals())
 it('modern services share withdrawal invalidation within one client and keep other clients isolated', async () => {
@@ -29,15 +31,15 @@ it('modern services share withdrawal invalidation within one client and keep oth
   const second = createPopbillClient(config)
   const business = { businessNumber: '1234567890' }
   const document = { ...business, documentTypeCode: 121 as const, managementKey: 'KEY' }
-  await first.services.statement.getStatementInfo(document)
-  await first.services.common.getMemberPointBalance(business)
-  await second.services.statement.getStatementInfo(document)
-  await second.services.common.getMemberPointBalance(business)
-  await first.services.common.quitMember({ ...business, reason: '사용 종료' })
-  await first.services.statement.getStatementInfo(document)
-  await first.services.common.getMemberPointBalance(business)
-  await second.services.statement.getStatementInfo(document)
-  await second.services.common.getMemberPointBalance(business)
+  await getStatementInfo(first, document)
+  await getMemberPointBalance(first, business)
+  await getStatementInfo(second, document)
+  await getMemberPointBalance(second, business)
+  await quitMember(first, { ...business, reason: '사용 종료' })
+  await getStatementInfo(first, document)
+  await getMemberPointBalance(first, business)
+  await getStatementInfo(second, document)
+  await getMemberPointBalance(second, business)
   expect(sequence).toBe(7)
   expect(documentTokens).toEqual(['Bearer token-1', 'Bearer token-3', 'Bearer token-6', 'Bearer token-3'])
   expect(pointTokens).toEqual(['Bearer token-2', 'Bearer token-4', 'Bearer token-7', 'Bearer token-4'])

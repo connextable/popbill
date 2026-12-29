@@ -1,3 +1,4 @@
+import { requestCollection, getCollectionState, searchTaxInvoices, getTaxInvoiceTotals } from '@connextable/popbill/home-tax-tax-invoice'
 import { createPopbillClient } from '@connextable/popbill'
 import { parseBooleanValue, readEnvironmentString } from '../shared/environment.ts'
 
@@ -30,13 +31,12 @@ async function main(): Promise<void> {
     userId: required('POPBILL_USER_ID'),
     isTest: true,
   })
-  const service = client.services.homeTaxTaxInvoice
   const businessNumber = required('POPBILL_CORP_NUM')
   if (mode === 'request') {
     const invoiceDirection = required('POPBILL_HTTAXINVOICE_DIRECTION')
     if (invoiceDirection !== 'SELL' && invoiceDirection !== 'BUY' && invoiceDirection !== 'TRUSTEE')
       throw new Error('POPBILL_HTTAXINVOICE_DIRECTION must be SELL, BUY, or TRUSTEE.')
-    const receipt = await service.requestCollection({
+    const receipt = await requestCollection(client, {
       businessNumber,
       invoiceDirection,
       searchDateType: 'S',
@@ -47,14 +47,14 @@ async function main(): Promise<void> {
     return
   }
   const request = { businessNumber, jobId: required('POPBILL_HTTAXINVOICE_JOB_ID') }
-  const state = await service.getCollectionState(request)
+  const state = await getCollectionState(client, request)
   console.log(state)
   if (mode === 'state') return
   if (!state.isSearchable)
     throw new Error(
       'Search requires stateCode=3 and resultCode=1. Check a pending job again; resolve failed authentication or request a new job after expiration.'
     )
-  console.log(mode === 'search' ? await service.searchTaxInvoices({ ...request, pageSize: 100 }) : await service.getTaxInvoiceTotals(request))
+  console.log(mode === 'search' ? await searchTaxInvoices(client, { ...request, pageSize: 100 }) : await getTaxInvoiceTotals(client, request))
 }
 
 await main()

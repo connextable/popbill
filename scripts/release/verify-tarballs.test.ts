@@ -25,18 +25,8 @@ const webhookRuntime = `export function createPopbillWebhookReceiver() {
 const declarations: Record<string, string> = {
   popbill: `
   export interface PopbillCallOptions { signal?: AbortSignal }
-  export interface PopbillApiError { abort?: { source: 'signal' | 'request_timeout'; reason: unknown } }
-  export declare function createPopbillClient(config: { linkId: string; secretKey: string; userId: string; fetch?: typeof globalThis.fetch }): {
-    services: {
-      common: {
-        getMemberPointBalance(input: { businessNumber: string }): Promise<{ remainingPoints: string }>
-        getCompanyInfo(input: { businessNumber: string }, options?: PopbillCallOptions): Promise<{ companyName: string }>
-      }
-      taxInvoice: {
-        downloadInvoicePDF(input: { businessNumber: string; invoiceDocumentKeyType: 'SELL'; invoiceManagementKey: string }, options?: PopbillCallOptions): Promise<{ content: Uint8Array }>
-      }
-    }
-  }`,
+  export interface PopbillError { abort?: { source: 'signal' | 'request_timeout'; reason: unknown } }
+  export declare function createPopbillClient(config: { linkId: string; secretKey: string; userId: string; fetch?: typeof globalThis.fetch }): object`,
   'popbill-compat': `export declare function createTaxinvoicePromiseService(): {
     getUnitCost(businessNumber: string): Promise<string>
   }`,
@@ -79,6 +69,18 @@ function createFixture(
       `
     }
 
+    if (alias === 'popbill') {
+      for (const [name, types] of Object.entries({
+        common: `export declare function getMemberPointBalance(client: object,input: { businessNumber: string }): Promise<{ remainingPoints: string }>
+export declare function getCompanyInfo(client:object,input:{businessNumber:string},options?:import('./index.mjs').PopbillCallOptions): Promise<{companyName:string}>`,
+        'tax-invoice/download-invoice-pdf': `export declare function downloadInvoicePDF(client:object,input:{businessNumber:string;invoiceDocumentKeyType:'SELL';invoiceManagementKey:string},options?:import('./index.mjs').PopbillCallOptions):Promise<{fileData:Uint8Array}>`,
+      })) {
+        const file = name.split('/').at(-1)!
+        files[file + '.d.mts'] = types
+        files[file + '.mjs'] = 'export {}'
+        exports['./' + name] = { types: './' + file + '.d.mts', import: './' + file + '.mjs' }
+      }
+    }
     if (alias === 'popbill-compat') {
       for (const entry of ['index', 'factory', 'errors']) {
         files[`${entry}.mjs`] = 'export {}'

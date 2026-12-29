@@ -1,3 +1,4 @@
+import { cancelReverseIssueRequest } from '@/services/tax-invoice'
 import { describeTaxInvoiceIntegration } from './integration-context'
 import * as testkit from './method-testkit'
 
@@ -7,7 +8,7 @@ describeTaxInvoiceIntegration('popbill tax-invoice integration: cancelReverseIss
     const keys = await testkit.createReverseRequestedInvoice(context, 'RCR')
 
     testkit.expectApiSuccess(
-      await context.service.cancelReverseIssueRequest({
+      await cancelReverseIssueRequest(context.client, {
         businessNumber: context.businessNumber,
         invoiceDocumentKeyType: 'BUY',
         invoiceManagementKey: keys.requestManagementKey,

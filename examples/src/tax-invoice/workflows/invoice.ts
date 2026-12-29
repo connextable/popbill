@@ -1,3 +1,4 @@
+import { registerInvoice, updateInvoice, issueInvoice, requestReverseIssue } from '@connextable/popbill/tax-invoice'
 import { createManagementKey, createTaxInvoiceDocument } from '../taxinvoice-fixtures.ts'
 import type { TaxInvoiceLineItem } from '../taxinvoice-fixtures.ts'
 import type { ExampleContext, Runner } from '../types.ts'
@@ -30,7 +31,7 @@ export async function createDraftInvoice(
   const registerResult = await runner.run(
     `registerInvoice (${prefix})`,
     registerInvoiceInput,
-    () => context.service.registerInvoice(registerInvoiceInput),
+    () => registerInvoice(context.client, registerInvoiceInput),
     summarizeOperationResult
   )
 
@@ -80,7 +81,7 @@ export async function createIssuedInvoice(context: ExampleContext, runner: Runne
   const updateResult = await runner.run(
     `updateInvoice (${prefix})`,
     updateInvoiceInput,
-    () => context.service.updateInvoice(updateInvoiceInput),
+    () => updateInvoice(context.client, updateInvoiceInput),
     summarizeOperationResult
   )
   if (!updateResult.ok) {
@@ -98,7 +99,7 @@ export async function createIssuedInvoice(context: ExampleContext, runner: Runne
   const issueResult = await runner.run(
     `issueInvoice (${prefix})`,
     issueInvoiceInput,
-    () => context.service.issueInvoice(issueInvoiceInput),
+    () => issueInvoice(context.client, issueInvoiceInput),
     summarizeOperationResult
   )
 
@@ -132,7 +133,7 @@ export async function createReverseRequestedInvoice(
   const requestReverseResult = await runner.run(
     `requestReverseIssue (${prefix})`,
     requestReverseInput,
-    () => context.service.requestReverseIssue(requestReverseInput),
+    () => requestReverseIssue(context.client, requestReverseInput),
     summarizeOperationResult
   )
 
