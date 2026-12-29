@@ -205,7 +205,7 @@ function measure(chunks: Chunk[], graph: Graph, key: string) {
 }
 
 export async function measureSDK(cwd: string, graph: Graph, limits: Limits) {
-  assertCondition(esbuildVersion === '0.27.7' && rolldownVersion === '1.2.16', 'Bundle tool versions changed. Recheck both baselines.')
+  assertCondition(esbuildVersion === '0.28.2' && rolldownVersion === '1.6.0', 'Bundle tool versions changed. Recheck both baselines.')
   const sizes: Limits = {}
   const failures: string[] = []
   const modules = path.join(cwd, 'node_modules')

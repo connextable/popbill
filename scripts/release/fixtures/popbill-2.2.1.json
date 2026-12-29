@@ -18,27 +18,27 @@
   "sizes": {
     "client": {
       "esbuild": 524174,
-      "rolldown": 521817
+      "rolldown": 518844
     },
     "webhook": {
       "esbuild": 166089,
-      "rolldown": 165879
+      "rolldown": 165161
     },
     "checkBusinessStatus": {
       "esbuild": 524220,
-      "rolldown": 521865
+      "rolldown": 518887
     },
     "getInvoiceInfo": {
       "esbuild": 524216,
-      "rolldown": 521861
+      "rolldown": 518883
     },
     "issueInvoiceImmediately": {
       "esbuild": 524225,
-      "rolldown": 521870
+      "rolldown": 518892
     },
     "sendShortMessage": {
       "esbuild": 524215,
-      "rolldown": 521860
+      "rolldown": 518882
     }
   }
 }

@@ -2,14 +2,14 @@ packages:
   - packages/*
   - examples
 
-allowBuilds:
-  esbuild: false
-  simple-git-hooks: false
+permissions:
+  esbuild:
+    build: false
+  simple-git-hooks:
+    build: false
+  tsdown:
+    skills: false
 
-ignoredBuiltDependencies:
-  - esbuild
-  - simple-git-hooks
-
-updateConfig:
-  ignoreDependencies:
+update:
+  ignoreDeps:
     - '@types/node'

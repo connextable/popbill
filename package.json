@@ -23,21 +23,20 @@
     "@dotenvx/dotenvx": "2.38.2",
     "@types/node": "22",
     "@typescript/typescript6": "6.0.2",
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.2",
     "del-cli": "8.0.1",
-    "esbuild": "0.27.7",
-    "globals": "17.14.0",
+    "esbuild": "0.28.2",
     "jiti": "2.7.0",
     "nano-staged": "1.0.2",
-    "oxfmt": "0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
-    "rolldown": "1.2.16",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "rolldown": "1.6.0",
     "simple-git-hooks": "2.14.0",
-    "tsdown": "0.23.4",
-    "turbo": "2.11.10",
-    "typescript": "7.0.2",
-    "vitest": "5.0.5"
+    "tsdown": "0.23.13",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   },
   "simple-git-hooks": {
     "pre-commit": "nano-staged"
@@ -45,5 +44,5 @@
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
-  "packageManager": "pnpm@12.16.1+sha512.091d1dee7927575661b25dab3c2ae31cafc1c54d6b71ed6a6600cf0c1cb10434a447eae14015f1b23e2e6bedeed79df94a932e2164d2832280dce3fb32f656d1"
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }
