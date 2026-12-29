@@ -3,14 +3,11 @@ import { invokeUserCallback } from '@/index'
 describe('invokeUserCallback', () => {
   test('delivers the original value once and ignores an absent callback', () => {
     const value = { code: 1 }
-    let receiver: unknown = 'not called'
-    const callback = vi.fn(function (this: unknown) {
-      receiver = this
-    })
+    const callback = vi.fn<(arg: typeof value) => void>()
     expect(invokeUserCallback(undefined, value)).toBeUndefined()
     expect(invokeUserCallback(callback, value)).toBeUndefined()
     expect(callback).toHaveBeenCalledExactlyOnceWith(value)
-    expect(receiver).toBeUndefined()
+    expect(callback.mock.contexts).toEqual([undefined])
   })
 
   test('isolates synchronous callback failures', () => {
@@ -28,18 +25,24 @@ describe('invokeUserCallback', () => {
   })
 
   test('assimilates rejecting thenables and throwing then accessors', async () => {
-    const then = vi.fn((_resolve: unknown, reject: (error: Error) => void) => reject(new Error('user thenable rejected')))
-    invokeUserCallback(() => ({ then }), undefined)
-    invokeUserCallback(
-      () => ({
-        get then(): never {
-          throw new Error('then accessor failed')
-        },
-      }),
-      undefined
+    const then = vi.fn<(resolve: unknown, reject: (error: Error) => void) => void>((_resolve, reject) => reject(new Error('user thenable rejected')))
+    const getThen = vi
+      .fn<() => typeof then>()
+      .mockReturnValueOnce(then)
+      .mockImplementationOnce(() => {
+        throw new Error('then accessor failed')
+      })
+    const lazyResult = new Proxy(
+      {},
+      {
+        has: (_, key) => key === 'then',
+        get: (_, key) => (key === 'then' ? getThen() : undefined),
+      }
     )
-    await Promise.resolve()
-    await Promise.resolve()
+    invokeUserCallback(() => lazyResult, undefined)
+    invokeUserCallback(() => lazyResult, undefined)
+    await new Promise<void>((resolve) => setImmediate(resolve))
     expect(then).toHaveBeenCalledOnce()
+    expect(getThen).toHaveBeenCalledTimes(2)
   })
 })

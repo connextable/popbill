@@ -1,5 +1,9 @@
 import { createLinkhubAuthClient, type IssueTokenRequest } from '@/auth'
 
+function requestPath(target: Parameters<typeof globalThis.fetch>[0]) {
+  return new URL(target instanceof Request ? target.url : target).pathname
+}
+
 describe('createLinkhubAuthClient', () => {
   afterEach(() => {
     vi.restoreAllMocks()
@@ -7,7 +11,7 @@ describe('createLinkhubAuthClient', () => {
 
   test('retains local-time fallback when the server time request itself times out', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async (target, init) => {
-      if (String(target).endsWith('/Time'))
+      if (requestPath(target) === '/Time')
         return await new Promise<Response>((_resolve, reject) => {
           init?.signal?.addEventListener('abort', () => reject(init.signal?.reason), { once: true })
         })
@@ -24,8 +28,7 @@ describe('createLinkhubAuthClient', () => {
       sessionToken: 'session',
     })
     expect(fetch).toHaveBeenCalledTimes(2)
-    expect(String(fetch.mock.calls[0]![0])).toMatch(/\/Time$/)
-    expect(String(fetch.mock.calls[1]![0])).toMatch(/\/Token$/)
+    expect(fetch.mock.calls.map(([target]) => requestPath(target))).toEqual(['/Time', '/POPBILL_TEST/Token'])
   })
 
   test.each([
