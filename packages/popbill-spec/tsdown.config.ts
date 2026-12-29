@@ -3,6 +3,9 @@ import { defineConfig } from 'tsdown'
 export default defineConfig({
   entry: [
     'src/index.ts',
+    'src/auth.ts',
+    'src/headers.ts',
+    'src/error-codes.ts',
     'src/common/index.ts',
     'src/tax-invoice/index.ts',
     'src/tax-invoice/shims/index.ts',

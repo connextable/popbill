@@ -18,6 +18,18 @@
   "types": "./dist/index.d.mts",
   "exports": {
     ".": "./dist/index.mjs",
+    "./auth": {
+      "types": "./dist/auth.d.mts",
+      "import": "./dist/auth.mjs"
+    },
+    "./headers": {
+      "types": "./dist/headers.d.mts",
+      "import": "./dist/headers.mjs"
+    },
+    "./error-codes": {
+      "types": "./dist/error-codes.d.mts",
+      "import": "./dist/error-codes.mjs"
+    },
     "./common": "./dist/common/index.mjs",
     "./tax-invoice": "./dist/tax-invoice/index.mjs",
     "./tax-invoice/shims": "./dist/tax-invoice/shims/index.mjs",
